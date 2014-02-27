@@ -129,8 +129,7 @@ patch and get it pushed into our current master. To do this:
 
 * Set up your platform to develop with SymPy and PyDy (install git, clone
   https://github.com/sympy/sympy.git, execute tests). The page on our
-  [[https://github.com/sympy/sympy/wiki/Development-workflow
-Development-workflow]] will walk you through setting up git and lays out
+  `Development-workflow<https://github.com/sympy/sympy/wiki/Development-workflow>`_ will walk you through setting up git and lays out
   our preferred way of development.
 
 * Create an account at GitHub and fork SymPy (https://github.com/sympy/sympy) and/or the PyDy packages (https://github.com/pydy/pydy-code-gen, https://github.com/pydy/pydy-viz).
@@ -138,8 +137,7 @@ Development-workflow]] will walk you through setting up git and lays out
 * Find something in SymPy or PyDy that doesn't work or needs improvement and send us a
   git patch fixing it. If you need inspiration, feel free to fix any issue
   from SymPy's `easy to fix issues list
-  <http://code.google.com/p/sympy/issues/list?q=label:EasyToFix>`_ or in pydy-code-gen and pydy-viz. Aside from
-  the issues, search for ``FIXME`` or ``TODO`` in the code. You can grep from
+  <http://code.google.com/p/sympy/issues/list?q=label:EasyToFix>`_ or in pydy-code-gen and pydy-viz. Aside from the issues, search for ``FIXME`` or ``TODO`` in the code. You can grep from
   the command line with the following: ``grep -r -H "TODO"`` . You could also
   search for NotImplementedErrors and XFAILs).  You could also play with SymPy
   and find something that needs fixing or that could be implemented, and do
