@@ -8,7 +8,7 @@ https://pydy.org/google_summer_of_code
 
 ## 2014
 
-* [[GSoC 2014 Application Template]]
+* [[Google Summer of Code 2014 Application Template]]
 * Applications
-  * <Your application here>
+  * [[Your application here]]
 
