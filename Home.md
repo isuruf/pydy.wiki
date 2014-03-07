@@ -10,5 +10,6 @@ https://pydy.org/google_summer_of_code
 
 * [[Google Summer of Code 2014 Application Template]]
 * Applications
+  * [[GSoC 2014 Application: srjoglekar246: sympy.vector module]]
   * [[Your application here]]
 
