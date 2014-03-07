@@ -20,9 +20,9 @@ This submodule, undoubtedly, has proven its power and flexibility in dealing wit
 
 2) Speed. The main boon of the module, the mutability, is its biggest problem in terms of computational speed. Immutability would make the system a _little_ less flexible, but _faster_ and _stabler_. Having a system that has all 3 is what is needed.
 
-To this end, I decided to take up this project for GSoC 2014. Having a common vector calculus module for all of SymPy would make it a basis for other sub-modules, each extending it and making it stronger as needed. 
+To this end, I decided to take up this project for GSoC 2014. Having a common vector calculus module for all of SymPy would make it a basis for other sub-modules, each extending it and making it stronger as needed.
 
-It would undoubtedly benefit PyDy, bringing their work closer to the rest of SymPy and giving them a sleeker framework to work on. The proposed module, as can be seen in the **Implementation** section, would support all the current functionality, and some more. My work on `sympy.physics.vector` over the past year, along with my interaction with Prasoon and his work (and writing some code in that direction for last GSoC), will make it easier for me to get to work and start coding without too much of delay in understanding the system.  
+It would undoubtedly benefit PyDy, bringing their work closer to the rest of SymPy and giving them a sleeker framework to work on. The proposed module, as can be seen in the **Implementation** section, would support all the current functionality, and some more, especially for field-related calculations. My work on `sympy.physics.vector` over the past year, along with my interaction with Prasoon and his work (and writing some code in that direction for last GSoC), will make it easier for me to get to work and start coding without too much of delay in understanding the system.  
 
 ## Implementation
 
