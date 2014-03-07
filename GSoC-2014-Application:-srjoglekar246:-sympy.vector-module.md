@@ -12,17 +12,77 @@ Github: srjoglekar246
 
 ### Why this project?
 
+Currently, `sympy.physics.mechanics` uses a vector calculus framework that was first developed by Gilbert during his GSoC and then extended by Luke, Angadh and me over the next few years. It remained in the mechanics submodule for a long time, until we realized that other applications like electromagnetism would require the same framework for their needs. Hence, with Jason's help, I was able to bring it out into a submodule of its own - `sympy.physics.vector`.
+
+This submodule, undoubtedly, has proven its power and flexibility in dealing with a variety of mechanics-related tasks. However, there are a few things that it lacks-
+
+1) Compatibility with the rest of SymPy. All of `sympy.physics.vector` neglects the global SymPy constraint of immutability, making it an 'outsider' to the rest of the main project. Hence, it is essential to 'bring it in' into the mainframe, especially for other applications to be able to use a common vector framework throughout SymPy.
+
+2) Speed. The main boon of the module, the mutability, is its biggest problem in terms of computational speed. Immutability would make the system a _little_ less flexible, but _faster_ and _stabler_. Having a system that has all 3 is what is needed.
+
+To this end, I decided to take up this project for GSoC 2014. Having a common vector calculus module for all of SymPy would make it a basis for other sub-modules, each extending it and making it stronger as needed. 
+
+It would undoubtedly benefit PyDy, bringing their work closer to the rest of SymPy and giving them a sleeker framework to work on. The proposed module, as can be seen in the **Implementation** section, would support all the current functionality, and some more. My work on `sympy.physics.vector` over the past year, along with my interaction with Prasoon and his work (and writing some code in that direction for last GSoC), will make it easier for me to get to work and start coding without too much of delay in understanding the system.  
+
 ## Implementation
 
-This is a sketch of how the proposed module would be implemented. Since most of the stuff described in this section derives from work already done by me (with Gilbert's help) last year or by Prasoon, the level of ambiguity is likely to be quite less.
+This is a sketch of how the proposed module would be implemented. Since the basic parts of the stuff described in this section derive from work already done by Prasoon or me (with help from Gilbert and Stefan), the level of ambiguity is likely to be quite less.
 
 The first focus would be to create a stable vector calculus framework for use by any existing/future vector-dependent module in SymPy. Once the core is ready, I will get to work on basing the `sympy.physics.mechanics` code on this module, in a separate branch.
 
-(This part will contain information about restructuring of Prasoon's work, coming soon...)
+### I) The Coordinate Systems + Vector framework
+
+This part of the implementation would involve restructuring Prasoon's work, refactoring it wherever needed, to build a good foundation for the vector module to work on. I am not _fully_ familiar with Prasoon's implementations, but I am familiar with his API and some parts of his code which Gilbert and I helped him with last summer. The new module would deal with 3D spaces _only_, since implementations of n-dimensional spaces in terms of different coordinate systems and motion is beyond the scope of this project.
+
+His code, produced during last year's GSoC, can be seen at https://github.com/prasoon2211/sympy/blob/vector/sympy/vector.
+
+#### The CoordSys classes
+
+These classes represent coordinate systems in 3-dimensional spaces. At the top of the hierarchy is the `CoordSys` class, which acts as the super-class for all types of coordinate systems implemented by Prasoon - `CoordSysRect` (rectangular systems), `CoordSysSph` (spherical systems) and `CoordSysCyl` (cylindrical systems).
+
+At this juncture, it is essential to describe the difference between a coordinate system and a reference frame - something that Gilbert, Stefan, Prasoon and I debated/discussed for quite some time before Gilbert found the solution. A coordinate system is a mathematical concept that helps one describe points in space. A reference frame, on the other hand, is the extension of this concept to involve motion. Coordinate Systems may be rotated/translated with respect to each other, _but_ they are stationary.
+
+All of the aforementioned classes would support the standard methods present in the `ReferenceFrame` class, such as `orientnew`, `locatenew` (for translation), and `dcm`. However, they would _not_ have those methods that require mutability, such as the `orient` method. There will be extra methods to convert between different types of coordinate systems, and to obtain the base scalars/vectors associated wrt the concerned system.
+
+#### The Vector class structure
+
+This subsection gives a high-level description of how the vector framework would be built on top of SymPy's architecture. It does _not_ give the full description of the functioning of the vector classes; it also deviates from Prasoon's implementation at some points. Some parts of this will be clearer to me once I have studied the relevant parts of SymPy's core in greater detail.
+
+#### `Vector` class
+
+This denotes the super class for all vectors, and implements all the methods necessary for basic functionality associated with them. Thus, every 'vector' would be an instance of a _subclass_ of this class. The user would never initialize any instance of the `Vector` class or its subclasses. Vectors, like in the current architecture, would be initialized only by the necessary methods/helper functions. Extends the `Expr` class from the SymPy core.
+
+**API**-
+
+a. `cross`, `rcross`, `dot`, `rdot` are self-descriptive, and implement the corresponding vector functionality.
+
+b. The `components()` method returns a dict mapping every `Basevector` to the corresponding measure number (this is implemented by every subclass in its own way- its a part of the API to maintain OOP consistency).
+
+c. All the operational methods- `mul`, `rmul`, `add`, etc. would initialize the corresponding sub-class. The sub-class' `new` method would then take care of the details. For example, the multiplication method would just return `VectorMul(self, other)` (though not necessarily an instance of `VectorMul`). This is in tune with the rest of SymPy's architecture, which just calls the required subclass of `Expr` for any given operation.
+
+d. `dt` - Returns another vector, similar to current vector framework.
+
+This class' instances would raise Exceptions for all unsupported operations on them, for example, dividing a vector by a vector.
+
+#### `ZeroVector` class
+
+This represents a special case of `VectorMul` in which the measure number = 0. The `components` method for this one returns an empty dict. Its `new` method implements a kind of caching to ensure only one instance of `ZeroVector` exists per session.
+
+#### `BaseVector` class
+
+This denotes the _basic_ unit of all vector expressions, of the type N.x. I plan to implement caching for `Basevector`s (not implemented as of now). This would ensure that any `BaseVector` denoting a particular basis vector is created only _once_ in every session. 
+
+The `components` method for this one returns itself, mapped to the scalar '1'.
+
+#### `VectorMul` and `VectorAdd` classes
+
+The `VectorMul` class denotes any vector of the type 'some_scalar * some_Basevector' (except when the scalar is Zero). A `VectorAdd` instance corresponds to the sum of any vectors (differences would just be `VectorAdd`s with negative numbers as the `components()` return dict values) (Again, exception being evaluation to a `ZeroVector`). 
+
+The `new` method of these classes does all the heavy-duty processing - hence, if you multiply a `VectorMul` instance with a `VectorAdd`, a `VectorAdd` is returned instead of a `VectorMul`. 
 
 ### II) The MovingRefFrame class
 
-This is an extension of the stationary `CoordSysRect` class. While the coordinate system is just a mathematical way of denoting points in space (the same point can be denoted differently by different frames that have arbitrary rotations wrt each other), the `MovingRefFrame` class would extend it to bring in the concept of motion.
+This is an extension of the stationary `CoordSysRect` class to extend it to bring in the concept of motion. (The user would still be able to calculate coordinates in other systems with the methods inherited from `CoordSys` by `CoordSysRect`)
 
 This class would be a merger of the `ReferenceFrame` class with the `Point` class from `sympy.physics.vector`. Unlike a `ReferenceFrame`, a `MovingRefFrame` instance would have translational _as well as_ rotational properties, wrt a parent `MovingRefFrame` (The 'root', or the first instance, will have parentframe=None). The 'origin' associated wrt each `MovingRefFrame` can be thought of as a `Point`, hence avoiding the need for an extra class.
 
@@ -34,7 +94,7 @@ This class was already implemented by me with regular inputs by Gilbert, last su
 
 This would take in as inputs information about the parent frame, and the motion properties in terms of translation and rotation. Each of these can be given as a vectorial function of time, with relevant boundary cases. For example, a user could provide a velocity (as a function of time) and the position vector of the frame wrt the parent at any time 't1'. Using the velocity and the position boundary condition, the translational motion of the frame's origin could be perfectly defined wrt the parent. Similarly, the rotational motion can be set either by giving explicit orientation or by providing a vectorial function of time with relevant boundary conditions. The initializer, as per Gilbert's suggestion, also allows a frame to define it's translational motion wrt _itself_. This would be done by providing a tuple as the relevant parameter instead of a vector (Such a vector will not be possible to generate, since the frame itself hasn't been initialized yet. Internally, this is done by first initializing a temporary 'fixed' frame inside the initializer itself, and then using this frame as a parent to define the actual frame's translational motion.
 
-(The exact API, with the relevant parameters can be seen in the aforementioned PR. Ot is also to be noted that the first `MovingRefFrame`, with parent `None` will define its own variable for time. All `MovingRefFrame` instances in the resulting frame tree will _share_ this time variable, to maintain consistency. The time parameter can be obtained by `framename.time`)
+(The exact API, with the relevant parameters can be seen in the aforementioned PR. It is also to be noted that the first `MovingRefFrame`, with parent `None` will define its own variable for time. All `MovingRefFrame` instances in the resulting frame tree will _share_ this time variable, to maintain consistency. The time parameter can be obtained by `framename.time`)
 
 2. `convert_pos_vector(pos_vector, frame)` - Convert a position vector defined in another frame to this frame
 
@@ -43,11 +103,11 @@ This would take in as inputs information about the parent frame, and the motion 
 
 ### III) Helper functions
 
-The following would be similar in functioning to the corresponding functions implemented in `sympy.physics.vector.functions`.
+The following would be similar in functioning to the corresponding functions implemented in `sympy.physics.vector.functions`. A few of them have been implemented in #2187, others will need to be done afresh.
 
 1. `get_motion_params`
 
-2. `express`
+2. `express` - would support different coordinate systems.
 
 3. `time_derivative`
 
@@ -81,39 +141,7 @@ Also included would be some basic vector field functions, as in PR #2922.
 
 ### IV) The Dyadic implementation
 
-Dyadics were implemented using the SymPy architecture in PR #2306 (https://github.com/sympy/sympy/pull/2306). The basic class structure is as follows-
-
-#### `Dyadic` class
-
-This denotes the super class for all dyadics, and implements all the methods necessary for basic functionality associated with them. Thus, every 'dyadic' would be an instance of a _subclass_ of this class. The user would never initialize any instance of the `Dyadic` class or its subclasses. Dyadics, like in the current architecture, would be initialized only by the necessary methods/helper functions. Extends the `Expr` class from the SymPy core.
-
-**API**-
-
-a. `cross`, `rcross`, `dot`, `rdot` are self-descriptive, and implement the corresponding dyadic tensor functionality.
-
-b. The `components()` method returns a dict mapping every `BaseDyadic` to the corresponding measure number (this is implemented by every subclass in its own way- its a part of the API to maintain OOP consistency).
-
-c. All the operational methods- `mul`, `rmul`, `add`, etc. would initialize the corresponding sub-class. The sub-class' initializer would then take care of the details. For example, the multiplication method would just return `DyadicMul(self, other)`. This is in tune with the rest of SymPy's architecture, which just calls the required subclass of `Expr` for any given operation.
-
-d. `dt` - Returns another dyadic, similar to current vector framework.
-
-This class' instances would raise Exceptions for all unsupported operations on them, for e.g. factoring, which `Expr` _does_ support.
-
-#### `ZeroDyadic` class
-
-This represents a special case of `DyadicMul` in which the measure number = 0. The `components` method for this one returns an empty dict. Its `new` method implements a kind of caching to ensure only one instance of `ZeroDyadic` exists per session. This class has not been implemented in the PR.
-
-#### `BaseDyadic` class
-
-This denotes the _basic_ unit of all dyadic expressions, of the type (N1.x | N2.y). I plan to implement caching for `BaseDyadic`s (not implemented in the PR). This would ensure that any BaseDyadic denoting a particular outer product of basis vectors is created only _once_ in every session. 
-
-The `components` method for this one returns itself, mapped to the scalar '1'.
-
-#### `DyadicMul` and `DyadicAdd` classes
-
-The `DyadicMul` class denotes any dyadic of the type 'some_scalar * some_BaseDyadic' (except when the scalar is Zero). A `DyadicAdd` instance corresponds to the sum of any dyadics (differences would just be `DyadicAdd`s with negative numbers as the `components()` return dict values) (Again, exception being evaluation to a `ZeroDyadic`). 
-
-The `new` method of these classes does all the heavy-duty processing - hence, if you multiply a `DyadicMul` instance with a `DyadicAdd`, a `DyadicAdd` is returned instead of a `DyadicMul`.
+Dyadics were implemented using the SymPy architecture in PR #2306 (https://github.com/sympy/sympy/pull/2306). The class structure would be similar to `Vector`'s as seen in the PR.
 
 ### V) The Particle class
 
