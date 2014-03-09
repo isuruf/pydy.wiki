@@ -12,17 +12,19 @@ Github: srjoglekar246
 
 ### Why this project?
 
-Currently, `sympy.physics.mechanics` uses a vector calculus framework that was first developed by Gilbert during his GSoC and then extended by Luke, Angadh and me over the next two years. It remained in the mechanics submodule for a long time, until we realized that other applications like electromagnetism would require the same framework for their needs. Hence, with Jason's help, I was able to bring it out into a submodule of its own - `sympy.physics.vector`.
+Currently, the only hard-core vector calculus package that exists in SymPy, is the `sympy.physics.vector` submodule. Its development began during Gilbert's GSoC, and was then extended by Luke, Angadh and me over the next two years. This submodule, undoubtedly, has proven its power and flexibility in dealing with a variety of mechanics-related tasks. However, there are a few things that it lacks-
 
-This submodule, undoubtedly, has proven its power and flexibility in dealing with a variety of mechanics-related tasks. However, there are a few things that it lacks-
+1) _Compatibility with the rest of SymPy_. All of `sympy.physics.vector` neglects the global SymPy constraint of immutability, making it an 'outsider' to the rest of the main project. Hence, it is essential to 'bring it in' into the mainframe, _especially_ for other applications to be able to use a common vector framework throughout SymPy. Having the current core inside `sympy.physics` prevents a user, not acquainted with the physics module, from doing general calculations with vector spaces. 
 
-1) Compatibility with the rest of SymPy. All of `sympy.physics.vector` neglects the global SymPy constraint of immutability, making it an 'outsider' to the rest of the main project. Hence, it is essential to 'bring it in' into the mainframe, _especially_ for other applications to be able to use a common vector framework throughout SymPy. Having the current core inside `sympy.physics` prevents a SymPy user, not acquainted with the physics module, from doing general calculations with vector spaces. Moreover, compatibility with the SymPy mainframe would also mean easier and more 'natural' (SymPy-style) calculus operations with vectors.
+Compatibility with the SymPy mainframe would also mean easier and more 'natural' (SymPy-style) calculus operations with vectors - making them as natural as the SymPy `Expr`.
 
-2) Speed. The main boon of the module, the mutability, is its biggest problem in terms of computational speed. Immutability would make the system a _little_ less flexible, but _faster_ and _stabler_. Having a system that has all 3 is what is needed.
+2) _Speed_. The main boon of the module, the mutability, is its biggest problem in terms of computational speed. Immutability would make the system a _little_ less flexible, but _faster_ and _stabler_. Having a system that has all 3 is what is needed.
 
-To this end, I decided to take up this project for GSoC 2014. Having a common vector calculus module for all of SymPy would make it a basis for other sub-modules, each extending it and making it stronger as needed.
+To this end, I decided to take up this project for GSoC 2014. Having a common vector calculus module for all of SymPy would make it a basis for other sub-modules, each extending it and making it stronger as needed. As I mentioned earlier, the aim of this project is to make the concept of vectors as natural to SymPy as an `Expr` or any of its subclasses.
 
-It would also undoubtedly benefit PyDy, bringing their work closer to the rest of SymPy and giving them a sleeker core to work on. The proposed module, as can be seen in the **Implementation** section, would support all the current functionality, and some more, especially for field-related calculations. My work on `sympy.physics.vector` over the past year, along with my interaction with Prasoon and his work (and writing some code in that direction for last GSoC), will make it easier for me to get to work and start coding without too much of delay in understanding the system.  
+It would also undoubtedly benefit PyDy, bringing their work closer to the rest of SymPy and giving them a sleeker core to work on (Stefan had mentioned last year, that the physics module of SymPy sort of exists as a 'separate entity' - this is a step in the direction  of bridging that gap). 
+
+The proposed module, as can be seen in the **Implementation** section, would support all the current functionality, and some more, especially for field-related calculations. My work on `sympy.physics.vector` over the past year, along with my interaction with Prasoon and his work (and writing some code in that direction for last GSoC), will make it easier for me to get to work and start coding without too much of delay in understanding the system.  
 
 ## Implementation
 
