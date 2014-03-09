@@ -220,7 +220,7 @@ Work on the Sphinx docs for the mechanics module, and change them to reflect the
 
 # Example of working (Prototype)
 
-This is a rough mock-session of what the proposed module's working will look like. Parts of the simulation were done using the aforementioned _hackmechanics_ branch and code from my current PRs. The API is nox final, so open to suggestions from my mentor and the PyDy/SymPy community.
+This is a rough mock-session with the proposed module. Parts of the simulation were done using the aforementioned _hackedmechanics_ branch and code from my current PRs. The API is non-final, so open to suggestions from my mentor and the PyDy/SymPy community.
 
     # Assume all necessary imports
 
