@@ -26,7 +26,7 @@ It would also undoubtedly benefit PyDy, bringing their work closer to the rest o
 
 ## Implementation
 
-This is a sketch of how the proposed module would be implemented. Since the basic parts of the stuff described in this section derive from work already done by Prasoon or me (with help from Gilbert and Stefan), the level of ambiguity is likely to be quite less.
+This is a sketch of how the proposed module would be implemented. Since the basic parts of the stuff described in this section derive from work already done by Prasoon or me (with help from Gilbert and Stefan), the level of ambiguity is likely to be quite less. However, the main challenge would be to bring all these fragments of code together into one package, and make them work with each other seamlessly.
 
 The first focus would be to create a stable vector calculus framework for use by any existing/future vector-dependent module in SymPy. Once the core is ready, I will get to work on basing the `sympy.physics.mechanics` code on this module, in a separate branch.
 
@@ -100,7 +100,7 @@ This would take in as inputs information about the parent frame, and the motion 
 
 3. Relative motion methods - `pos_vector_in`, `trans_vel_in`, `trans_acc_in`, `ang_vel_in`, `ang_acc_in`, `dcm` (`dcm` would be inherited from `CoordSysRect`).
 
-(Note - Since Prasoon's mainframe wasn't ready by the time I implemented this class last summer, I had hacked the current mechanics core to support the initializer and other methods of `MovingRefFrame`. It had worked, providing the whole setup a proof of concept)
+(Note - Since Prasoon's mainframe wasn't ready by the time I implemented this class last summer, I had hacked the current mechanics core to support the initializer and other methods of `MovingRefFrame`. It had worked, providing the whole setup a proof of concept. The resultant code can be seen in my SymPy fork's 'hackedmechanics' branch.)
 
 ### III) Helper functions
 
@@ -216,7 +216,9 @@ Work on the `physics.mechanics` module and ensure it runs on the new module. Deb
 
 _Objectives_-
 
-Work on the Sphinx docs for the mechanics module, and change them to reflect the new framework's working. 
+Work on the Sphinx docs for the mechanics module, and change them to reflect the new framework's working.
+
+# Example of working (Prototype) 
 
 
 #Notes
