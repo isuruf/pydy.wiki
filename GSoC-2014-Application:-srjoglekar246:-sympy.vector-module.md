@@ -40,7 +40,7 @@ His code, produced during last year's GSoC, can be seen at https://github.com/pr
 
 These classes represent coordinate systems in 3-dimensional spaces. At the top of the hierarchy is the `CoordSys` class, which acts as the super-class for all types of coordinate systems implemented by Prasoon - `CoordSysRect` (rectangular systems), `CoordSysSph` (spherical systems) and `CoordSysCyl` (cylindrical systems).
 
-At this juncture, it is essential to describe the difference between a coordinate system and a reference frame - something that Gilbert, Stefan, Prasoon and I debated/discussed for quite some time before Gilbert found the solution. A coordinate system is a mathematical concept that helps one describe points or vectors(directions) in space. A reference frame, on the other hand, is the extension of this concept to involve motion (time-concept). Coordinate Systems may be rotated/translated with respect to each other, _but_ they are stationary.
+At this juncture, it is essential to describe the difference between a coordinate system and a reference frame - something that Gilbert, Stefan, Prasoon and I debated/discussed for quite some time before Gilbert found the solution. A coordinate system is a mathematical concept that helps one describe points or vectors(directions) in space. A reference frame, on the other hand, is the extension of this concept to involve motion (time-dependent quantities). Coordinate Systems may be rotated/translated with respect to each other, _but_ they are stationary.
 
 All of the aforementioned classes would support the standard methods present in the `ReferenceFrame` class, such as `orientnew`, `locatenew` (for translation), and `dcm`. However, they will _not_ have those methods that require mutability, such as the `orient` method. Every functionality will leave the original instance intact, returning new instances when needed. There will be extra methods to convert between different types of coordinate systems, and to obtain the base scalars/vectors associated wrt the concerned system.
 
@@ -58,31 +58,31 @@ a. `cross`, `rcross`, `dot`, `rdot` are self-descriptive, and implement the corr
 
 b. The `components()` method returns a dict mapping every `Basevector` to the corresponding measure number (this is implemented by every subclass in its own way- its a part of the API to maintain OOP consistency).
 
-c. All the operational methods- `mul`, `rmul`, `add`, etc. would initialize the corresponding sub-class. The sub-class' `new` method would then take care of the details. For example, the multiplication method would just return `VectorMul(self, other)` (though not necessarily an instance of `VectorMul`). This is in tune with the rest of SymPy's architecture, which just calls the required subclass of `Expr` for any given operation.
+c. All the operational methods- `mul`, `rmul`, `add`, etc. would initialize the corresponding sub-class. The sub-class' `new` method would then take care of the details. For example, the multiplication method would just return `VectorMul(self, other)` (though not necessarily an instance of `VectorMul`). This is in tune with the rest of SymPy's architecture, which just initializes the required subclass of `Expr` for any given operation.
 
-d. `dt` - Returns another vector, similar to current vector framework.
+d. `dt` - Returns another time-differentiated Vector, similar to current vector framework.
 
 This class' instances would raise Exceptions for all unsupported operations on them, for example, dividing a vector by a vector.
 
 #### `ZeroVector` class
 
-This represents a special case of `VectorMul` in which the measure number = 0. The `components` method for this one returns an empty dict. Its `new` method implements a kind of caching to ensure only one instance of `ZeroVector` exists per session.
+This represents a special case of `VectorMul` in which the measure number = 0. The `components` method for this one returns an empty dict. Its `new` method would implement a kind of memoization to ensure only one instance of `ZeroVector` exists per session.
 
 #### `BaseVector` class
 
-This denotes the _basic_ unit of all vector expressions, of the type N.x. I plan to implement caching for `Basevector`s (not implemented as of now). This would ensure that any `BaseVector` denoting a particular basis vector is created only _once_ in every session. 
+This denotes the _basic_ unit of all vector expressions, of the type `N.x`. I plan to implement memoization for `Basevector`s as well (not implemented as of now). This would ensure that any `BaseVector` denoting a particular basis vector is created only _once_ in every session. 
 
 The `components` method for this one returns itself, mapped to the scalar '1'.
 
 #### `VectorMul` and `VectorAdd` classes
 
-The `VectorMul` class denotes any vector of the type 'some_scalar * some_Basevector' (except when the scalar is Zero). A `VectorAdd` instance corresponds to the sum of any vectors (differences would just be `VectorAdd`s with negative numbers as the `components()` return dict values) (Again, exception being evaluation to a `ZeroVector`). 
+The `VectorMul` class denotes any vector of the type 'some_scalar * some_Basevector' (except when the scalar is Zero). A `VectorAdd` instance corresponds to the sum of any vectors (differences between Vectors would just be also `VectorAdd`s) (Again, exception being evaluation to a `ZeroVector`). 
 
 The `new` method of these classes does all the heavy-duty processing - hence, if you multiply a `VectorMul` instance with a `VectorAdd`, a `VectorAdd` is returned instead of a `VectorMul`. 
 
 ### II) The MovingRefFrame class
 
-This is an extension of the stationary `CoordSysRect` class to extend it to bring in the concept of motion. (The user would still be able to calculate coordinates in other systems with helper methods)
+This is an extension of the stationary `CoordSysRect` class to bring in the concept of motion. (The user would still be able to calculate coordinates in other types of systems apart from rectangular ones, with helper functions)
 
 This class would be a merger of the `ReferenceFrame` class with the `Point` class from `sympy.physics.vector`. Unlike a `ReferenceFrame`, a `MovingRefFrame` instance would have translational _as well as_ rotational properties, wrt a parent `MovingRefFrame` (The 'root', or the first instance, will have parentframe=None). The 'origin' associated wrt each `MovingRefFrame` can be thought of as a `Point`, hence avoiding the need for an extra class.
 
@@ -100,6 +100,7 @@ This would take in as inputs information about the parent frame, and the motion 
 
 3. Relative motion methods - `pos_vector_in`, `trans_vel_in`, `trans_acc_in`, `ang_vel_in`, `ang_acc_in`, `dcm` (`dcm` would be inherited from `CoordSysRect`).
 
+(Note - Since Prasoon's mainframe wasn't ready by the time I implemented this class last summer, I had hacked the current mechanics core to support the initializer and other methods of `MovingRefFrame`. It had worked, providing the whole setup a proof of concept)
 
 ### III) Helper functions
 
@@ -141,7 +142,7 @@ Also included would be some basic vector field functions, as in PR #2922.
 
 ### IV) The Dyadic implementation
 
-Dyadics were implemented using the SymPy architecture in PR #2306 (https://github.com/sympy/sympy/pull/2306). The class structure would be similar to `Vector`'s as seen in the PR.
+Dyadics were implemented using the SymPy architecture in PR #2306 (https://github.com/sympy/sympy/pull/2306). The class structure would be similar to `Vector`'s, as can be seen in the PR.
 
 ### V) The Particle class
 
@@ -169,49 +170,53 @@ _Objectives_-
 
 Restructure/Refactor and debug Prasoon's code. Make sure that the work is neatly arranged into not-very-large files as in `sympy.physics.vector`. Ensure that the `CoordSys` class and its subclasses work well, along with the `Vector` class framework.
 
-### Week 3-4
+### Week 3
 
 _Objectives_-
 
 Test the work done so far thoroughly, write proper test cases (some long tests also), to ensure that every boundary case is also accounted for. Debug whenever needed.
 
-### Week 5-6
+### Week 4-5
 
 _Objectives_-
 
 Interface the `MovingRefFrame` code (along with the helper functions) with the module built till now. Giving this some extra time because the initializer in itself is a little tricky, would require considerable debugging. Merge the helper functions into the module, ensure all of them run without problems. Write tests.
 
-### MID-TERM EVALUATION
-
-### Week 7
+### Week 6
 
 _Objectives_-
 
 Implement the Dyadic framework, with the Vector framework as a reference. Implement all necessary helper functions also. Add tests.
 
-### Week 8-9
+### MID-TERM EVALUATION
+
+### Week 7-8
 
 _Objectives_-
 
 1. Implement the Particle class, write tests for it.
 2. Glance through all work done till now, write some big tests to stress-test the module.
 
-### Week 10
+### Week 9
 
 _Objectives_-
 
 1. Work on the Sphinx documentation for the new module.
 2. Start looking at the `mechanics` code, and start planning on how to modify the work to make it run on the new framework.
 
-### Week 11-12
+### Week 10-12
 
 _Objectives_-
 
-Work on the `physics.mechanics` module and ensure it runs on the new module. Debug, with mentor's help, wherever needed. Add appropriate deprecation signs wherever necessary. Decide the fate of the current `sympy.physics.vector` module, if everythings been smooth so far.
+Work on the `physics.mechanics` module and ensure it runs on the new module. Debug, with mentor's help, wherever needed. Add appropriate deprecation signs wherever necessary. Decide the fate of the current `sympy.physics.vector` module, if everything's been smooth so far.
+
+(This part is likely to take some time, hence 3 weeks to it)
 
 ### Week 13
 
-Buffer period.
+_Objectives_-
+
+Work on the Sphinx docs for the mechanics module, and change them to reflect the new framework's working. 
 
 
 #Notes
