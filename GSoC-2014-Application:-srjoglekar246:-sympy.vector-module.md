@@ -218,9 +218,65 @@ _Objectives_-
 
 Work on the Sphinx docs for the mechanics module, and change them to reflect the new framework's working.
 
-# Example of working (Prototype) 
+# Example of working (Prototype)
 
+This is a rough mock-session of what the proposed module's working will look like. Parts of the simulation were done using the aforementioned _hackmechanics_ branch and code from my current PRs. The API is nox final, so open to suggestions from my mentor and the PyDy/SymPy community.
+
+    # Assume all necessary imports
+
+    >>> F1 = MovingRefFrame('F1')
+
+    # Initialize a new MovingRefFrame whose origin starts from (2, 0, 0) in F1, with velocity F1.x
+    # In the API below, since boundary value for time is not provided, it is assumed to be zero.
+
+    >>> F2 = MovingRefFrame('F2', parentframe = F1, trans_vel = F1.x, pos_vector_b = 2*F1.x)
+
+    # Calculate the position vector of F1's origin, in F2, as a function of time
+
+    >>> F1.pos_vect_in(F2)
+
+    (-t - 2)*F1.x
+
+    >>> v1 = F1.x + 5 * F1.y
+
+    >>> v2 = F2.z + F1.x + F1.y
+
+    >>> v2.dot(v1)
+
+    6
+
+    # Calculate the gradient of 3*F1_x**2*F1_z in F1 itself
+
+    >>> gradient(3*F1[0]**2*F1[2], F1)
+
+    6*R_x*R_z*R.x + 3*R_x**2*R.z
+
+    # Initialize a dynamicsymbol using the time variable from F1's frame tree (Remember all frames in
+    # F1's tree follow the same notion of time (i.e. same variable for time)
+
+    >>> q1 = dynamicsymbols(F1, 'q1')
+
+    >>> F3 = F1.orientnew('F3', rot_type='Axis', amounts=[q1, F1.z])
+
+    >>> F3.dcm(F1)
+
+    Matrix([
+    [ cos(q1(t)), sin(q1(t)), 0],
+    [-sin(q1(t)), cos(q1(t)), 0],
+    [          0,          0, 1]])
+
+    # Initialize a new spherical coordinate system coinciding with F1
+
+    >>> C = CoordSysSph('C', parentframe='F1')
+
+    # Find the spherical coordinates of cartesian point (3,4,5)
+
+    >>> express(3*F1.x + 4*F1.y + 5*F1.z, C)
+
+    7.0710678118655*C.r + 0.78539816339745*C.theta + 0.92729521800161*C.phi
 
 #Notes
 
-* Wherever possible, function memoization would be used to speed up things, and to avoid re-computations as far as possible. This will mostly be accomplished using SymPy's `@cacheit` decorator.
+1. If my timeline gets speeded up, I would like to start implmenting basic electrostatics code (which is currently based on `sympy.physics.vector` in one of my branches) using the new framework.
+
+2. I have my university end sems from May 5- May 16, so I would prefer doing a big part of the study of the current core+Prasoons code, till first week of May. So April 21- May 5 may involve quite a lot of discussions with my mentor(s) regarding architectural, API-related stuff.
