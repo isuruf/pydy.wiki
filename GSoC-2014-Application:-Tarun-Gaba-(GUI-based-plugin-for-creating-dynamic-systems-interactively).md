@@ -20,7 +20,7 @@ PythonDynamics is developing as a framework for analyizing multibody dynamics sy
 
 This project aims to provide enhancement to the existing package. It would allow creating dynamic multibody systems interactively in a browser, define forces on them and then saving them as python objects.
 
-It would facilitate creating dynamic systems in a convenient manner, and less prone to conceptual errors while defining the dynamics systems.
+It would facilitate creating dynamic systems in a convenient manner, and less prone to conceptual errors while defining the dynamics systems. User should be able to create systems by dragging/dropping elements on a canvas, which are catched by the javascript code.Upon completion of the system(saving!) the data is sent to backend for creating python objects, which can be used for carrying out further processing on the objects.
 
 ##About the Applicant##
 
