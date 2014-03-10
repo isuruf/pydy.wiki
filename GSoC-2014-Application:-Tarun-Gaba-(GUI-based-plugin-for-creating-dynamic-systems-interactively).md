@@ -49,6 +49,6 @@ The project would consist of three parts:
 
 3. Creating a bridge between GUI and python backend, for receiving the input from the GUI and converting them into python objects.
 
-
+###Description of work(by timeline): ###
 
 
