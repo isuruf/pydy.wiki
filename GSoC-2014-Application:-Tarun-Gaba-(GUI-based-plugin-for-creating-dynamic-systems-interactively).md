@@ -26,7 +26,9 @@ It would facilitate creating dynamic systems in a convenient manner, and less pr
 
 I am currently pursuing my Bachelors in Technology(Part 4), from Metallurgical Engineering at Indian Institute of Technology(BHU), Varanasi. I have been indulged in open source for about two years now.
 
-I had participated in GSoC 2013, in which I had worked on pydy-viz. pydy-viz is a visualization module for PyDy. The project involved use of Python, as well as Javascripts/HTML/css for visualizing dynamics systems in a browser based UI. `pydy-viz` is hosted here: https://github.com/pydy/pydy-viz/
+I had participated in GSoC 2013, in which I had worked on pydy-viz. pydy-viz is a visualization module for PyDy. The project involved use of Python, as well as Javascripts/HTML/css for visualizing dynamics systems in a browser based UI. 
+
+`pydy-viz` is hosted here: https://github.com/pydy/pydy-viz/
 
 ## The Project ##
 
