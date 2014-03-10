@@ -40,8 +40,11 @@ I had participated in GSoC 2013, in which I had worked on pydy-viz. pydy-viz is 
 ###Implementation:###
 
 The project would consist of three parts:
+
 1. Creating a robust server for communication between GUI(frontend) and Python backend.
+
 2. Creating the interactive GUI with draggable/droppable elements and a Canvas for creating the systems.
+
 3. Creating a bridge between GUI and python backend, for receiving the input from the GUI and converting them into python objects.
 
 
