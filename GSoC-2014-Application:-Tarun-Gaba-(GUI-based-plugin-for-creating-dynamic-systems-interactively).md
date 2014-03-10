@@ -28,6 +28,22 @@ I am currently pursuing my Bachelors in Technology(Part 4), from Metallurgical E
 
 I had participated in GSoC 2013, in which I had worked on pydy-viz. pydy-viz is a visualization module for PyDy. The project involved use of Python, as well as Javascripts/HTML/css for visualizing dynamics systems in a browser based UI.
 
+## The Project ##
+
+###Utility:###
+
+ -  This project would provide assistance to people who do not have a coding background, but are interested in working on dynamics systems for experimental purposes. They can create dynamics systems from an interactive GUI, with lesser concerns on defining various elements(forces and inertias etc.) programmatically.
+
+ - It would be helpful for those who are already familiar with SymPy and PyDy, in a way that it would allow quick bug detection and system fixes and creation. It is less error prone to draw systems through an interactive GUI rather than writing statements for the same.
+
+
+###Implementation:###
+
+The project would consist of three parts:
+1. Creating a robust server for communication between GUI(frontend) and Python backend.
+2. Creating the interactive GUI with draggable/droppable elements and a Canvas for creating the systems.
+3. Creating a bridge between GUI and python backend, for receiving the input from the GUI and converting them into python objects.
+
 
 
 
