@@ -20,6 +20,14 @@ PythonDynamics is developing as a framework for analyizing multibody dynamics sy
 
 This project aims to provide enhancement to the existing package. It would allow creating dynamic multibody systems interactively in a browser, define forces on them and then saving them as python objects.
 
+It would facilitate creating dynamic systems in a convenient manner, and less prone to conceptual errors while defining the dynamics systems.
+
+##About the Applicant##
+
+I am currently pursuing my Bachelors in Technology(Part 4), from Metallurgical Engineering at Indian Institute of Technology(BHU), Varanasi. I have been indulged in open source since about two years now.
+
+I had participated in GSoC 2013, in which I had worked on pydy-viz. pydy-viz is a visualization module for PyDy. The project involved use of Python, as well as Javascripts/HTML/css for visualizing dynamics systems in a browser based UI.
+
 
 
 
