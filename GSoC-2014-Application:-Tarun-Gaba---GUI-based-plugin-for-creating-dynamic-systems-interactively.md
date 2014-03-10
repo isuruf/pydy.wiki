@@ -1,23 +1,15 @@
-AIM :
+## AIM: ##
+To write a GUI based plugin for enhancing capabilities of PyDy in creating dynamic systems, using an interactive GUI.
 
-To write a module using dynamics module (PyDy) for visualization of Newtonian Mechanics.
+## Name and contact info: ##
 
-Name and contact info :
-
+###Name:
 Tarun Gaba
-
-Email :
-
+###Email:
 tarun.gaba7@gmail.com
-
-IRC :
-
-tarzzz on FreeNode
-
-GitHub Username :
-
+###IRC:
+@tarzzz on FreeNode
+###GitHub Handle:
 tarzzz
-
-Blog :
-
+###Blog:
 tarzzz-pydy.blogspot.com
