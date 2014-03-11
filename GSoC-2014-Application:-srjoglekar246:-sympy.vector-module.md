@@ -32,7 +32,7 @@ To this end, I decided to take up this project for GSoC 2014. Having a common ve
 
 It would also undoubtedly benefit PyDy, bringing their work closer to the rest of SymPy and giving them a sleeker core to work on (Stefan had mentioned last year, that the physics module of SymPy sort of exists as a 'separate entity' - this is a step in the direction  of bridging that gap). 
 
-The proposed module, as can be seen in the **Implementation** section, would support all the current functionality, and some more, especially for field-related calculations. My work on `sympy.physics.vector` over the past year, along with my interaction with Prasoon and his work (and writing some code in that direction for last GSoC), will make it easier for me to get to work and start coding without too much of delay in understanding the system.  
+The proposed module, as can be seen in the **Implementation** section, would support all the current functionality, and some more, especially for field-related calculations. My work on `sympy.physics.vector` over the past year, along with my interaction with Prasoon and his work (and writing some code in that direction for last GSoC), will make it easier for me to get to work and start coding without too much of a delay in understanding the system.  
 
 ## Implementation
 
@@ -76,19 +76,25 @@ This class' instances would raise Exceptions for all unsupported operations on t
 
 #### `ZeroVector` class
 
-This represents a special case of `VectorMul` in which the measure number = 0. The `components` method for this one returns an empty dict. Its `new` method would implement a kind of memoization to ensure only one instance of `ZeroVector` exists per session.
+This represents a special case of `VectorMul` in which the measure number = 0. The `components` method for this one returns an empty dict.
 
 #### `BaseVector` class
 
-This denotes the _basic_ unit of all vector expressions, of the type `N.x`. I plan to implement memoization for `Basevector`s as well (not implemented as of now). This would ensure that any `BaseVector` denoting a particular basis vector is created only _once_ in every session. 
+This denotes the _basic_ unit of all vector expressions, of the type `N.x`. In Prasoon's implementation, this subclasses `AtomicExpr`.
 
 The `components` method for this one returns itself, mapped to the scalar '1'.
 
 #### `VectorMul` and `VectorAdd` classes
 
-The `VectorMul` class denotes any vector of the type 'some_scalar * some_Basevector' (except when the scalar is Zero). A `VectorAdd` instance corresponds to the sum of any vectors (differences between Vectors would just be also `VectorAdd`s) (Again, exception being evaluation to a `ZeroVector`). 
+The `VectorMul` class (subclass of `Mul`) denotes any vector of the type 'some_scalar * some_Basevector' (except when the scalar is Zero). A `VectorAdd` (subclass of `Add`) instance corresponds to the sum of any vectors (differences between Vectors would just be also `VectorAdd`s) (Again, exception being evaluation to a `ZeroVector`). 
 
-The `new` method of these classes does all the heavy-duty processing - hence, if you multiply a `Symbol` instance with a `VectorAdd`, a `VectorAdd` is returned instead of a `VectorMul`. 
+The `new` method of these classes does all the heavy-duty processing - hence, if you multiply a `Symbol` instance with a `VectorAdd`, a `VectorAdd` is returned instead of a `VectorMul`.
+
+#### Why go for this architecture?
+
+First off, this architecture is natural to the rest of the SymPy core, and would integrate well with it. For example, the current Vector architecture defines a custom `diff` method for differentiation of vectors wrt any given `Symbol`. All such kinks would be ironed out once the `Vector` framework becomes a part of the mainframe itself.
+
+Secondly, the class structure as described above, is needed to ensure seamless calculations and evaluation. To put it plainly, we need VectorMul/VectorAdd for the same reason we need Mul/Add. Much of the calculations will thus be handled by the SymPy core itself - leaving the vector module to do just the vector-specific stuff (like ensuring VectorAdd * scalar returns a VectorAdd).
 
 ### II) The MovingRefFrame class
 
@@ -160,6 +166,20 @@ This has been implemented in PR #2187. This class would mimic the entire API of 
 
 Internally, every `Particle` instance would have a `MovingRefFrame` instance associated with it, with no rotational motion present (This can be visualized as a reference frame fixed to the particle, moving with it). The origin of the internal frame would denote this particle's position.
 
+### VI) The caching/'world' system
+
+This is a concept that was suggested by Gilbert after going through the first draft of my proposal. The 'managed-world' system (name not finalized yet), would add a level of memoization/caching over the rest of the `sympy.vector` immutable architecture - essentially, a mutable entity to help make the immutable structures work more smoothly with each other.
+
+It would store information about the frame tree (frame-to-frame DCMs, velocities etc) for every tree existing in any given session. The way I see it, every frame with parentframe=None (logically, the root of a frame tree), would create a new 'sub-world' in the 'managed world' framework. As new frames get added to the tree, the managed world would keep storing the relevant information. This would mean an organized way of caching, instead of simple function memoization.
+
+I myself haven't figured out the exact details of this yet, but two things would have to be ensured -
+
+1. The rest of the system would work even if this 'managed world' information were emptied somehow - that would mean same calculations again, but it _should_ work.
+
+2. The framework should store only the relevant parts - neither memory nor processing power should be misused.
+
+I may use the caching work Gilbert has been doing for the SymPy core to help me with building this framework.
+
 # Timeline
 
 This is a rough estimate of the timeline I intend to follow during the GSoC period. I have purposely made it a little pessimistic. This is essentially in light of all the delays that we experienced last year, and to respect the fact that the creation of such a module with SymPy's core as the base will be quite tricky at times. 
@@ -170,7 +190,7 @@ _Objectives_-
 
 Read Prasoon's code thoroughly, draw a basic map of all the classes and their API for the entire module. This would ensure that all the future architectural problems, if possible, would be foreseen early and resolved at the design stage itself.
 
-Study the relevant parts of SymPy's core, play around with it to get comfortable with how things are one internally.
+Study the relevant parts of SymPy's core, play around with it to get comfortable with how things are one internally. Figure out the exact details of the 'managed world' system.
 
 This stage may involve getting in touch with Stefan/Prasoon if needed, to clarify any doubts - or with Aaron, if I can't understand something in the core.
 
@@ -190,7 +210,7 @@ Test the work done so far thoroughly, write proper test cases (some long tests a
 
 _Objectives_-
 
-Interface the `MovingRefFrame` code (along with the helper functions) with the module built till now. Giving this some extra time because the initializer in itself is a little tricky, would require considerable debugging. Merge the helper functions into the module, ensure all of them run without problems. Write tests.
+Interface the `MovingRefFrame` code (along with the helper functions) with the module built till now. Merge the helper functions into the module, ensure all of them run without problems. Write tests.
 
 ### Week 6
 
@@ -200,12 +220,18 @@ Implement the Dyadic framework, with the Vector framework as a reference. Implem
 
 ### MID-TERM EVALUATION
 
-### Week 7-8
+### Week 7
 
 _Objectives_-
 
-1. Implement the Particle class, write tests for it.
-2. Glance through all work done till now, write some big tests to stress-test the module.
+1. Implement the 'managed world' caching system. Make sure that this gels well with the rest of the system. Do some tests to ensure that timing improves. In the unfortunate case that this doesn't work that well, use simple memoization.
+
+Week 8
+
+_Objectives_-
+
+1. Add the Particle class, add tests too.
+2. Write some heavy, long test cases for the vector module, to make sure everythings working well together.
 
 ### Week 9
 
