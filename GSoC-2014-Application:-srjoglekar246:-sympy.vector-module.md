@@ -88,7 +88,7 @@ The `components` method for this one returns itself, mapped to the scalar '1'.
 
 The `VectorMul` class denotes any vector of the type 'some_scalar * some_Basevector' (except when the scalar is Zero). A `VectorAdd` instance corresponds to the sum of any vectors (differences between Vectors would just be also `VectorAdd`s) (Again, exception being evaluation to a `ZeroVector`). 
 
-The `new` method of these classes does all the heavy-duty processing - hence, if you multiply a `VectorMul` instance with a `VectorAdd`, a `VectorAdd` is returned instead of a `VectorMul`. 
+The `new` method of these classes does all the heavy-duty processing - hence, if you multiply a `Symbol` instance with a `VectorAdd`, a `VectorAdd` is returned instead of a `VectorMul`. 
 
 ### II) The MovingRefFrame class
 
