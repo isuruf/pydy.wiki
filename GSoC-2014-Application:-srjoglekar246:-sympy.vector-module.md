@@ -104,6 +104,8 @@ This class would be a merger of the `ReferenceFrame` class with the `Point` clas
 
 This class was already implemented by me with regular inputs by Gilbert, last summer. The PR can be seen at - https://github.com/sympy/sympy/pull/2187 (It also contains code for some helper functions and a `Particle` class).
 
+**Jason**: All of the mechanics package currently works around the notion of ReferenceFrames for understanding rotational relations and Points for translational. How will this new MovingReferenceFrame class be able to seamlessly replace what is already in sympy.physics.vector? Will we have to have API breaks in mechanics because of this?
+
 **API**-
 
 1. _The initializer_
