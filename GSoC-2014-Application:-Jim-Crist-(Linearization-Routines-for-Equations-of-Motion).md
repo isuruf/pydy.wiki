@@ -9,31 +9,12 @@
 ## Bio
 
 I'm a master's student at the University of Minnesota studying Mechanical Engineering.
-My research is focussed on dynamic systems and controls, and makes heavy use of the
+My research is focused on dynamic systems and controls, and makes heavy use of the
 scientific python stack. A common workflow I use is to derive the system dynamics
-in sympy, simulate in scipy, collect data for system identification using a custom
-python tool, and then develop a controller using python-control. I find it exciting
+in `sympy`, simulate in `scipy`, collect data for system identification using a custom
+python tool, and then develop a controller using `python-control`. I find it exciting
 that most of my work can be done using such excellent open source tools, and would
-love to contribute to the developement and improvement of this system.
-
-## Programming Background
-
-I have been coding in Python for ~4 years. I also have experience in C++, C,
-Matlab, and recently Julia. I worked as a Python developer for Seagate for
-a summer, developing interfaces to manufacturing and test log tools, as well
-as implementing a real-time data analysis application.
-
-As mentioned above, I use the scientific python stack heavily in my work, and am
-currently developing software that uses python and a usb microcontroller to 
-implement an open-source data acquisition device. Python is used to generate 
-the run-time code for the microcontroller (data acquisition routines, controller
-calculations, etc...). Data is then streamed from the microcontroller via USB
-to the computer, where a python script runs real-time analytics and plots
-the data using pyqtgraph. The goal is to eventually produce a fairly full-
-featured alternative to LABVIEW or Matlab's xPC Target.
-
-I'm just getting started with version control, but am slowly becoming comfortable
-with git and the general github workflow.
+love to contribute to the development and improvement of this system.
 
 # The Project
 
@@ -208,6 +189,24 @@ Add tests and documentation for the new features. An example showing the workflo
 starting with EOM derivation, and ending with linearization, as well as one doing
 pre-linearization for comparison will be added.
 
+## Programming Background
+
+I have been coding in Python for ~4 years. I also have experience in C++, C,
+Matlab, and recently Julia. I worked as a Python developer for Seagate for
+a summer, developing interfaces to manufacturing and test log tools, as well
+as implementing a real-time data analysis application.
+
+As mentioned in my bio, I use the scientific python stack heavily in my research.
+A project I am currently developing uses python and a usb microcontroller to 
+implement an open-source data acquisition device. Python is used to generate 
+the run-time code for the microcontroller (data acquisition routines, controller
+calculations, etc...). Data is then streamed from the microcontroller via USB
+to the computer, where a python script runs real-time analytics and plots
+the data using pyqtgraph. The goal is to eventually produce a fairly full-
+featured alternative to LABVIEW or Matlab's xPC Target.
+
+I'm just getting started with version control, but am slowly becoming comfortable
+with git and the general github workflow.
 
 ## Patch requirement
 
