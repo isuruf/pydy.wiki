@@ -11,5 +11,5 @@ https://pydy.org/google_summer_of_code
 * [[Google Summer of Code 2014 Application Template]]
 * Applications
   * [[GSoC 2014 Application: srjoglekar246: sympy.vector module]]
-  * [[GSoC 2014 Application: Tarun Gaba (GUI based plugin for creating dynamic systems interactively)]]
+  * [[GSOC 2014: Tarun Gaba(PyDy) - PyDy-Viz Improvements and Enhancements]]
 
