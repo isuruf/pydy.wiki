@@ -109,9 +109,9 @@ A `linearize` method will also be added to the `LagrangesMethod` class.
 **3.) Linearized EOM Generation**
 
 A `linearized_eom` method will be added to the `KanesMethod` and `LagrangesMethod`
-classes. This will the linearization process before the EOM are fully solved for. 
-This will result in reduced computation time, and should result in similar equations
-to linearizing the fully solved nonlinear EOM. 
+classes. This will start the linearization process before the EOM are fully solved for. 
+This will reduce computation time due to the simpler equations, and should result in 
+similar equations to linearizing the fully solved nonlinear EOM.
 
 ## Timeline
 
