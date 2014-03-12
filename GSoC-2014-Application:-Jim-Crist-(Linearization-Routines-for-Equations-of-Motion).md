@@ -250,8 +250,8 @@ References
 [1] Peterson, Dale, Gilbert Gede, and Mont Hubard. "A linearization procedure for 
     constrained multibody systems." (2014): Manuscript. 
 
-[2] Meijaard, J.P., Papadopoulos, J.M., Ruina, A., Schwab, A.L.: Linearized dynamics equa-
-    tions for the balance and steer of a bicycle: a benchmark and review. Proceedings of the
+[2] Meijaard, J.P., Papadopoulos, J.M., Ruina, A., Schwab, A.L.: Linearized dynamics equations 
+    for the balance and steer of a bicycle: a benchmark and review. Proceedings of the
     Royal Society A: Mathematical, Physical and Engineering Sciences 463(2084), 1955{1982
     (2007) 
 
