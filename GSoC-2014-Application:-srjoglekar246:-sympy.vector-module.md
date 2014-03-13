@@ -8,6 +8,14 @@ IRC: srjoglekar246 (occasionally online)
 
 Github: srjoglekar246
 
+# About Me
+
+I am Sachin Joglekar, a third year undergrad at Birla Institute of Technology and Science. I was a GSoC 2013 student for SymPy, and have been working with the community for about 1.5 years now. My major contributions include bug fixes and enhancements to the logic module and then to the sympy.physics.mechanics module.
+
+For the past year, I have been working on enhancing the functionality of the vector framework in the physics package, adding basic vector-field capabilities to it. One of the major changes included bringing out the core one level up into the sympy.physics.vector package.
+
+I have been using Python for a long time now, and due to my project work and open source contributions, I have come to know many of its 'magical' intricacies. I am also quite familiar with Git, and I use Python IDLE on an Ubuntu machine for all my coding tasks.
+
 # Brief Overview
 
 Last year, Prasoon Shukla had done a Google Summer of Code project on writing a vector calculus module for SymPy. I, on my part, had to extend his coordinate system-code to involve motion and functions of time. Prasoon's code still has a lot of work to be done, and it does not support motion. Since Gilbert and I had spent quite a bit of time last GSoC trying to build up on it (we wrote quite a bit of code in that direction), I am quite comfortable with the system and its intricacies. I want take up this project, a logical continuation of our last year's work, to finally help it end up as a 'vector' package in the top-level sympy hierarchy- instead of in the physics package.
@@ -325,10 +333,11 @@ About replacing the functionality of both `Point` and `ReferenceFrame`, a user c
 
     frame2 = frame1.orientnew(...)
 
-Talking about the `Point` functionality, the user can use a `MovingRefFrame` instance as a point (its origin being the point being talked about)
+Talking about the `Point` functionality, the user can use a `MovingRefFrame` instance as a point (its origin being the point being talked about) - ignoring the rotational capabilities.
 
 Hence, initialization using a velocity and the boundary condition of position at a certain time would be like
 
     point2 = MovingRefFrame(parentframe=point1, trans_vel = v, pos_vect_b = p, time=t1)
 
-Here, v would be a function of time, but not p or t1.    
+Here, v would be a function of time, but not p or t1.
+The main idea behind the MovingRefFrame supporting both rotation+translation is to be consistent with the classical notion of frames that move in both the aforementioned ways. Moreover, this would also mean that all the information contained in the frame tree about motion of the frames, would be totally consistent.
