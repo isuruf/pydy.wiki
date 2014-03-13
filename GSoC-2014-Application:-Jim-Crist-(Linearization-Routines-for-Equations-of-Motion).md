@@ -60,7 +60,7 @@ types. It be able to handle the following system types:
 - Systems with holonomic constraints
 - Systems with non-holonomic constraints
 - EOM presented in forms other than `Derivative(x, t) = f(t, x, u)`
-- Linearization about set points that aren't included in the state vector [4]
+- Linearization about subsets of the state vector [4]
 - PDEs (if time permits)
 
 The call signature will be similar to:
