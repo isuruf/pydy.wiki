@@ -94,7 +94,7 @@ its current configuration, and M, K, C, and Q are the mass, stiffness, damping, 
 forcing matrices. As such, a tuple of  M, K, C, Q, and q will be returned 
 from the linearization function:
 
-`M, K, C, Q, q` = linearize(expression)`
+`M, K, C, Q, q = linearize(expression)`
 
 A kwarg may be added as well to return instead the standard state space form
 
@@ -164,7 +164,7 @@ avoiding a "code-dump" at the end of the semester.
 ### Week 4
 
 Research general linearization methods (some work has been done on this already,
-the methods proposed in [3] and [4] look promising). Plan out the interface and 
+the methods proposed in [1], [3] and [4] look promising). Plan out the interface and 
 control flow for `linearize`.
 
 ### Week 5-6
