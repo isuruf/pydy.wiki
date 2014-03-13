@@ -23,11 +23,11 @@ love to contribute to the development and improvement of this system.
 The code provided in `sympy.physics.mechanics` currently makes it very easy to
 generate the equations of motion (EOM) for the dynamics of rigid, multibody systems.
 However, these EOM are typically nonlinear in nature, and can be quite lengthy.
-For analysis, linearizing the equations about equilibria, or varying states
+For analysis, linearizing the equations about equilibrium points, or varying states
 is desired. Linearized equations are exceptionally useful because:
 
-- They reduce the computational complexity of simulation
-- They allow for traditional stability analysis
+- They reduce the computational complexity of analysis and simulation
+- They allow for traditional stability analysis via eigenvalue decomposition
 - They are often used in control theory for controller design and analysis
 
 Nonlinear equations can typically be written in the following form:
@@ -48,7 +48,7 @@ of equations correctly, in a way transparent to the user.
 
 ## Implementation
 
-The project would compromise the developement of three things:
+The project would comprise of the development of three things:
 
 **1.) A Linearization function**
 
@@ -60,15 +60,25 @@ types. It be able to handle the following system types:
 - Systems with holonomic constraints
 - Systems with non-holonomic constraints
 - EOM presented in forms other than `Derivative(x, t) = f(t, x, u)`
+- Linearization about set points that aren't included in the state vector [4]
 - PDEs (if time permits)
 
 The call signature will be similar to:
 
 `linearize(expression, *args, **kwargs)`
 
-This would allow for different types (just a state vector, state and input, etc...),
+This would allow for input of different types (just a vector of ODEs, ODEs and a state vector, etc...),
 as well as hints if facts about the system are known (nature of constraints, etc). 
-The hints should not be necessary, but may reduce computation time.
+The hints would be kwargs, and should not be necessary but may reduce computation time.
+
+For example, suppose the user has a system of ODEs and DAEs (constraints), as well as a state
+vector (x) and input vector (u). `linearize` would then be called as:
+
+`linearize(expression, x, u)`
+
+If the linearization point is known (x_eq, u_eq), this could also be specified:
+
+`linearize(expression, (x, x_eq), (u, u_eq))`
 
 Note that this function need not be specific to `sympy.physics.mechanics`. Ideally
 the function should be robust enough to handle systems of equations provided by
@@ -77,17 +87,25 @@ it appropriately.
 
 In general, a linearized system can be expressed as:
 
-`M*Derivative(x, t, t) + K*Derivative(x, t) + C*x = Q`
+`M*Derivative(q, t, t) + K*Derivative(q, t) + C*q = Q`
 
-where q is a vector containing all the states and inputs necessary to describe
-the system in its current configuration, and M, K, C, and Q are the mass, stiffness,
-damping, and forcing matrices. As such, M, K, C, Q, and q will be returned from the
-linearization function. A kwarg may be added as well to return instead the common
+where q is a vector containing all the states necessary to describe the system in 
+its current configuration, and M, K, C, and Q are the mass, stiffness, damping, and 
+forcing matrices. As such, a tuple of  M, K, C, Q, and q will be returned 
+from the linearization function:
+
+`M, K, C, Q, q` = linearize(expression)`
+
+A kwarg may be added as well to return instead the standard state space form
 
 `Derivative(x, t) = A*x + B*u`
 
-equation, which is used often in control theory. In that case, A, B, x, and u would
-be returned. Note that given M, K, C, and Q, A and B can easily be solved for, so this
+which is used often in control theory. In that case, a tuple of A, B, x, and 
+u would be returned:
+
+`A, B, x, u = linearize(expression, state_space=True)`
+
+Note that given M, K, C, and Q, A and B can easily be solved for, so this
 may not be necessary.
 
 **2.) Linearization methods**
@@ -102,9 +120,13 @@ A `linearize` method will also be added to the `LagrangesMethod` class.
 **3.) Linearized EOM Generation**
 
 A `linearized_eom` method will be added to the `KanesMethod` and `LagrangesMethod`
-classes. This will start the linearization process before the EOM are fully solved for. 
+classes. This will start the linearization process before the EOM are fully solved for.
 This will reduce computation time due to the simpler equations, and should result in 
 similar equations to linearizing the fully solved nonlinear EOM.
+
+*Note that the previously described interface is only a rough model, and will most likely
+change as problems are encountered. The basic functionality though should remain consistent
+with the above description.*
 
 ## Timeline
 
@@ -112,9 +134,9 @@ Below is a proposed timeline for this project.
 
 ### Community Bonding Period
 
-Familiarize myself with Kanes Method for solving multibody dynamic systems. This
-was never taught during my dynamics course, as most work focused on Lagranges
-Method and Hamiltonian Mechanics.
+Familiarize myself with Kane's Method for solving multibody dynamic systems. This
+was never taught during my graduate multibody dynamics course, as most work focused 
+on Lagrange's Method and Hamiltonian Mechanics.
 
 Read through the current methods for generating EOM in using both Kanes and Lagranges
 methods. This will be beneficial later on when implementing the `linearized_eom`
@@ -124,7 +146,7 @@ methods.
 
 Develop a set of benchmark tests of nonlinear and linearized EOM. These will be
 used to validate the code produced. Possible benchmarks include a Rolling Disk
-with dependant velocities and coordinates, as well as the Whipple Bicycle Model [2].
+with dependent velocities and coordinates, as well as the Whipple Bicycle Model [2].
 
 
 ### Week 3
@@ -142,8 +164,8 @@ avoiding a "code-dump" at the end of the semester.
 ### Week 4
 
 Research general linearization methods (some work has been done on this already,
-the methods proposed in [3] and [4] look promising). Plan out the control flow
-for `linearize`.
+the methods proposed in [3] and [4] look promising). Plan out the interface and 
+control flow for `linearize`.
 
 ### Week 5-6
 
@@ -195,7 +217,7 @@ implement an open-source data acquisition device. Python is used to generate
 the run-time code for the microcontroller (data acquisition routines, controller
 calculations, etc...). Data is then streamed from the microcontroller via USB
 to the computer, where a python script runs real-time analytics and plots
-the data using pyqtgraph. The goal is to eventually produce a fairly full-
+the data using `pyqtgraph`. The goal is to eventually produce a fairly full-
 featured alternative to LABVIEW or Matlab's xPC Target.
 
 I'm just getting started with version control, but am slowly becoming comfortable
@@ -258,3 +280,7 @@ References
     Constrained Multibody Dynamics Equations. Journal of Computational
     and Nonlinear Dynamics 1(3), 230 (2006). DOI 10.1115/1.2198876. URL
     http://computationalnonlinear.asmedigitalcollection.asme.org/article.aspx?articleid=1393955
+
+## Notes
+
+1.) If the project finishes ahead of schedule, one clear next step would be to start work on model order reduction. Model order reduction is another way of simplifying the computational load of a model. Using techniques such as balanced realization, a reduced number of states that are "most important" can be determined, and the model simplified to include only those states. This is useful in the design and implementation of controllers that need to run in small embedded computers, or for modeling systems with a large number of states. However, this is inherently a numerical task, and would probably belong in the `pydy` repository, rather than in `sympy`.
