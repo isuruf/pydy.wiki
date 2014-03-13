@@ -32,17 +32,14 @@ is desired. Linearized equations are exceptionally useful because:
 
 Nonlinear equations can typically be written in the following form:
 
-$ \dot{x} = f(t, x, u) $
+`Derivative(x, t) = f(t, x, u)`
 
 where t is time, x is the system state, and u is the input to the system. For
 unconstrained systems (systems, where the states are only functions of time, and
-not of each other), linearization is as simple as taking the jacobian of $f$ with
-respect to $x$ and $u$:
+not of each other), linearization is as simple as taking the jacobian of `f(t, x, u)` with
+respect to x and u:
 
-$$
-\dot{x} \approx \frac{\partial f}{\partial x}|_{x_{eq}}*(x-x_{eq}) + 
-\frac{\partial f}{\partial u}|_{u_{eq}}*(u-u_{eq})
-$$
+`Derivative(x, t) = diff(f, x).subs((x, u), (x_eq, u_eq))*(x-x_eq) + diff(f, u).subs((x, u), (x_eq, u_eq))*(u-u_eq)`
 
 However, if there are constraints, then linearization becomes more complicated, due
 to the need to implement the chain rule [1]. The intent of this project is to
@@ -62,7 +59,7 @@ types. It be able to handle the following system types:
 - Unconstrained systems
 - Systems with holonomic constraints
 - Systems with non-holonomic constraints
-- EOM presented in forms other than $\dot{x} = f(t, x, u)$
+- EOM presented in forms other than `Derivative(x, t) = f(t, x, u)`
 - PDEs (if time permits)
 
 The call signature will be similar to:
@@ -80,18 +77,14 @@ it appropriately.
 
 In general, a linearized system can be expressed as:
 
-$$
-M \ddot{x} + K \dot{x} + C x = Q
-$$
+`M*Derivative(x, t, t) + K*Derivative(x, t) + C*x = Q`
 
-where $q$ is a vector containing all the states and inputs necessary to describe
+where q is a vector containing all the states and inputs necessary to describe
 the system in its current configuration, and M, K, C, and Q are the mass, stiffness,
 damping, and forcing matrices. As such, M, K, C, Q, and q will be returned from the
 linearization function. A kwarg may be added as well to return instead the common
 
-$$
-\dot{x} = Ax + Bu
-$$
+`Derivative(x, t) = A*x + B*u`
 
 equation, which is used often in control theory. In that case, A, B, x, and u would
 be returned. Note that given M, K, C, and Q, A and B can easily be solved for, so this
@@ -235,8 +228,9 @@ for Pydy/Sympy.physics.mechanics.
 
 - [PR 7252](https://github.com/sympy/sympy/pull/7252):
 
-  Modified `LagrangesMethod.rhs` to use `_mat_inv_mul`, keeping it consistent
-  with the `KanesMethod` class. This was a TODO in the code.
+  Refactored `KanesMethod._mat_inv_mul` into a separate function, and modified
+  the code in `LagrangesMethod.rhs` to use it. This made the two classes consistent
+  with each other, providing a more uniform interface.
 
 **In Progress:**
 
@@ -252,7 +246,7 @@ References
 
 [2] Meijaard, J.P., Papadopoulos, J.M., Ruina, A., Schwab, A.L.: Linearized dynamics equations 
     for the balance and steer of a bicycle: a benchmark and review. Proceedings of the
-    Royal Society A: Mathematical, Physical and Engineering Sciences 463(2084), 1955{1982
+    Royal Society A: Mathematical, Physical and Engineering Sciences 463(2084), 1955-1982
     (2007) 
 
 [3] Kang, J.S., Bae, S., Lee, J.M., Tak, T.O.: Force Equilibrium Approach
