@@ -226,7 +226,7 @@ _Objectives_-
 
 1. Implement the 'managed world' caching system. Make sure that this gels well with the rest of the system. Do some tests to ensure that timing improves. In the unfortunate case that this doesn't work that well, use simple memoization.
 
-Week 10-11
+### Week 10-11
 
 _Objectives_-
 
@@ -304,20 +304,3 @@ This is a rough mock-session with the proposed module. Parts of the simulation w
 1. If my timeline gets speeded up, I would like to start implmenting basic electrostatics code (which is currently based on `sympy.physics.vector` in one of my branches) using the new framework.
 
 2. I have my university end sems from May 5- May 16, so I would prefer doing a big part of the study of the current core+Prasoons code, till first week of May. So April 21- May 5 may involve quite a lot of discussions with my mentor(s) regarding architectural, API-related stuff.
-
-3. **Jason**: All of the mechanics package currently works around the notion of ReferenceFrames for understanding rotational relations and Points for translational. How will this new MovingReferenceFrame class be able to seamlessly replace what is already in sympy.physics.vector? Will we have to have API breaks in mechanics because of this?
-
-**Sachin**: I don't think so. In most places, the changes would be as simple as replacing `ReferenceFrame` with `MovingRefFrame`. We will have to refactor code at some places though, where mutability-dependent methods like `orient`, `set_ang_vel` etc are called. In such cases, we would be initializing a new instance instead of modifying the old one.
-
-About replacing the functionality of both `Point` and `ReferenceFrame`, a user can ignore the translational-motion methods and params if he just wants to deal with rotation. For eg,
-
-    frame2 = frame1.orientnew(...)
-
-Talking about the `Point` functionality, the user can use a `MovingRefFrame` instance as a point (its origin being the point being talked about) - ignoring the rotational capabilities.
-
-Hence, initialization using a velocity and the boundary condition of position at a certain time would be like
-
-    point2 = MovingRefFrame(parentframe=point1, trans_vel = v, pos_vect_b = p, time=t1)
-
-Here, v would be a function of time, but not p or t1.
-The main idea behind the MovingRefFrame supporting both rotation+translation is to be consistent with the classical notion of frames that move in both the aforementioned ways. Moreover, this would also mean that all the information contained in the frame tree about motion of the frames, would be totally consistent.
