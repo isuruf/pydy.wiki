@@ -114,10 +114,10 @@ it appropriately.
 
 In general, a linearized system can be expressed as:
 
-`M*Derivative(q, t, t) + K*Derivative(q, t) + C*q = Q`
+`M*Derivative(q, t, t) + C*Derivative(q, t) + K*q = Q`
 
 where q is a vector containing all the states necessary to describe the system in 
-its current configuration, and M, K, C, and Q are the mass, stiffness, damping, and 
+its current configuration, and M, C, K and Q are the mass, damping, stiffness, and 
 forcing matrices. As such, a tuple of  M, K, C, Q, and q will be returned 
 from the linearization function:
 
