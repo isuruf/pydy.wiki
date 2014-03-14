@@ -244,60 +244,30 @@ Work on the Sphinx docs for the mechanics module, and change them to reflect the
 
 # Example of working (Prototype)
 
-This is a rough mock-session with the proposed module. Parts of the simulation were done using the aforementioned _hackedmechanics_ branch and code from my current PRs. The API is non-final, so open to suggestions from my mentor and the PyDy/SymPy community.
+This is a rough mock-session with the proposed module. The example has been taken from the initialization part of the PyDy example 'A rolling disc, with Kane’s method and constraint forces' (the mechanics part of the API will likely remain the same, since immutability isn't an issue there)
 
-    # Assume all necessary imports
-
-    >>> F1 = MovingRefFrame('F1')
-
-    # Initialize a new MovingRefFrame whose origin starts from (2, 0, 0) in F1, with velocity F1.x
-    # In the API below, since boundary value for time is not provided, it is assumed to be zero.
-
-    >>> F2 = MovingRefFrame('F2', parentframe = F1, trans_vel = F1.x, pos_vector_b = 2*F1.x)
-
-    # Calculate the position vector of F1's origin, in F2, as a function of time
-
-    >>> F1.pos_vect_in(F2)
-
-    (-t - 2)*F1.x
-
-    >>> v1 = F1.x + 5 * F1.y
-
-    >>> v2 = F2.z + F1.x + F1.y
-
-    >>> v2.dot(v1)
-
-    6
-
-    # Calculate the gradient of 3*F1_x**2*F1_z in F1 itself
-
-    >>> gradient(3*F1[0]**2*F1[2], F1)
-
-    6*R_x*R_z*R.x + 3*R_x**2*R.z
-
-    # Initialize a dynamicsymbol using the time variable from F1's frame tree (Remember all frames in
-    # F1's tree follow the same notion of time (i.e. same variable for time)
-
-    >>> q1 = dynamicsymbols(F1, 'q1')
-
-    >>> F3 = F1.orientnew('F3', rot_type='Axis', amounts=[q1, F1.z])
-
-    >>> F3.dcm(F1)
-
-    Matrix([
-    [ cos(q1(t)), sin(q1(t)), 0],
-    [-sin(q1(t)), cos(q1(t)), 0],
-    [          0,          0, 1]])
-
-    # Initialize a new spherical coordinate system coinciding with F1
-
-    >>> C = CoordSysSph('C', parentframe='F1')
-
-    # Find the spherical coordinates of cartesian point (3,4,5)
-
-    >>> express(3*F1.x + 4*F1.y + 5*F1.z, C)
-
-    7.0710678118655*C.r + 0.78539816339745*C.theta + 0.92729521800161*C.phi
+    #dynamicsymbols will be configured to use the global symbol for time,
+    #stored in the managed world system
+    >>> q1, q2, q3, u1, u2, u3  = dynamicsymbols('q1 q2 q3 u1 u2 u3')
+    >>> q1d, q2d, q3d, u1d, u2d, u3d = dynamicsymbols('q1 q2 q3 u1 u2 u3', 1)
+    >>> r, m, g = symbols('r m g')
+    
+    >>> u4, u5, u6, f1, f2, f3 = dynamicsymbols('u4 u5 u6 f1 f2 f3')
+    
+    >>> N = ReferenceFrame('N')
+    >>> Y = N.orientnew('Y', 'Axis', [q1, N.z])
+    >>> L = Y.orientnew('L', 'Axis', [q2, Y.x])
+    #This is the tricky part
+    #Since R needs rotation info wrt three different frames, it will
+    #be initialized in phases
+    >>> R_trans1 = L.orientnew('R_trans1', orient_type = 'Axis', orient_amount = [q3, L.y])
+    >>> R_trans2 = R_trans1.orientnew('R_trans2', orient_type = 'Velocity', orient_amount = [N, u1 * L.x + u2 * L.y + u3 * L.z])
+    >>> R = R_trans2.orientnew('R', orient_type = 'Accln', \
+                                              orient_amount = [N, R.ang_vel_in(N).dt(R) + (R.ang_vel_in(N) ^ R.ang_vel_in(N)])
+    >>> C = N.origin.locatenew('C', locate_type = 'Vel', locate_amount = u4 * L.x + u5 * (Y.z ^ L.x) + u6 * Y.z)
+    >>> D = C.locatenew('Dmc', locate_type = 'Pos', locate_amount = r * L.z)
+    >>> vel = Dmc.v2pt_theory(C, N, R)
+    >>> acc = Dmc.a2pt_theory(C, N, R)
 
 #Notes
 
