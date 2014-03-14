@@ -50,7 +50,7 @@ of equations correctly, in a way transparent to the user.
 
 The project would comprise of the development of three things:
 
-**1.) A Linearization Function, and Class**
+**1.) A Linearization Function**
 
 A `linearize` function will be developed. It will work much like the current `solve`
 function does, having multiple sub methods and control paths for different system
