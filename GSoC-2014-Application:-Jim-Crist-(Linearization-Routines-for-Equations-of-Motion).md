@@ -39,7 +39,7 @@ unconstrained systems (systems, where the states are only functions of time, and
 not of each other), linearization is as simple as taking the jacobian of `f(t, x, u)` with
 respect to x and u:
 
-`Derivative(x, t) = diff(f, x).subs((x, u), (x_eq, u_eq))*(x-x_eq) + diff(f, u).subs((x, u), (x_eq, u_eq))*(u-u_eq)`
+`Derivative(x, t) = f(t, x_eq, u_eq) + f.jacobian(x).subs(zip(x.row_join(u), x_eq.row_join(u_eq)))*(x-x_eq) + f.jacobian(u).subs(zip(x.row_join(u), x_eq.row_join(u_eq)))*(u-u_eq)`
 
 However, if there are constraints, then linearization becomes more complicated, due
 to the need to implement the chain rule [1]. The intent of this project is to
@@ -50,18 +50,45 @@ of equations correctly, in a way transparent to the user.
 
 The project would comprise of the development of three things:
 
-**1.) A Linearization function**
+**1.) A Linearization Function, and Class**
 
 A `linearize` function will be developed. It will work much like the current `solve`
 function does, having multiple sub methods and control paths for different system
 types. It be able to handle the following system types:
 
-- Unconstrained systems
-- Systems with holonomic constraints
-- Systems with non-holonomic constraints
-- EOM presented in forms other than `Derivative(x, t) = f(t, x, u)`
-- Linearization about subsets of the state vector [4]
-- PDEs (if time permits)
+1. Unconstrained systems
+
+    These are systems that have no constraints, and can be solved using the traditional Taylor series and
+    jacobian method.
+
+2. Systems with holonomic constraints
+3. Systems with non-holonomic constraints
+
+    #2 and #3 are systems that are include relations between the states, and require a more rigorous 
+    approach to linearize properly. Methods for doing this are discussed in length in [1], [3], and [4].
+
+4. EOM presented in forms other than `Derivative(x, t) = f(t, x, u)`
+
+    In general, the EOM shouldn't need to be presented in this form to be properly linearized, and in many
+    cases it may be easier to solve for a different form. For example, the derived EOM may be found as
+    `M*Derivative(x, t) = F`. For large systems, the symbolic inversion of `M` into 
+    `Derivative(x,t) = M.inv()*F` would be time consuming. Thus, it would be desirable to develop a robust
+    linearization method that could handle this case, as well as many other different forms.
+
+5. Linearization about subsets of the state vector [4]
+   
+    In some cases, linearization about just a subset of a state vector, or about a user defined state
+    vector that differs from the internal model state held in sympy may be desirable. For example, suppose
+    the EOM were derived in terms of x and y coordinates, but the user would like to linearize about the
+    state vector `Matrix([rho, theta])`, where `rho = sqrt(x**2 + y**2` and `theta = atan2(y, x)`.
+    Methods for linearization about state vector subsets, and transformed states is discussed in [4].
+
+6. Piecewise Nonlinearities
+    
+    A real world example of these would be motion constraints due to collisions. Consider for example the
+    EOM for a bouncing ball. The force acting on the ball from the floor is a piecewise nonlinear function,
+    as it changes discretely depending on if the ball is currently making contact. These may be difficult
+    to generalize for, and some research would need to be done to handle these properly in a robust manner.
 
 The call signature will be similar to:
 
@@ -105,9 +132,6 @@ u would be returned:
 
 `A, B, x, u = linearize(expression, state_space=True)`
 
-Note that given M, K, C, and Q, A and B can easily be solved for, so this
-may not be necessary.
-
 **2.) Linearization methods**
 
 Currently the `KanesMethod` class has a `linearize` method. This will be refactored
@@ -127,6 +151,22 @@ similar equations to linearizing the fully solved nonlinear EOM.
 *Note that the previously described interface is only a rough model, and will most likely
 change as problems are encountered. The basic functionality though should remain consistent
 with the above description.*
+
+If time permits, the following will also be implemented:
+
+**1.) Improved Code Generation for Linear Systems**
+
+    One potential use of the linearization functionality would be to solve for a linearized system of
+    equations about a general equilibrium point, and then generate code to run simulations based off of
+    that. For this system to work, the `sympy.utilities.codegen` or `pydy-code-gen` module will need 
+    to be improved to better handle the matrix operations used in calculations for linear systems.
+
+**2.) Improve EOM Efficiency of Symbolic Derivation**
+
+    As discussed in [this example](http://nbviewer.ipython.org/github/jcrist/pydy_examples/blob/master/differential_drive/Differential%20Drive.ipynb), the derivation of EOM can be time consuming, and often
+    rather lengthy expressions. Possible speed improvements can come from fixes to the differentiation
+    routines, as well as the simplification routines. Further, changes in the derivation algorithm may
+    allow for equation simplification along the way, resulting in a simpler final output.
 
 ## Timeline
 
@@ -185,8 +225,9 @@ Finish up the work from weeks 5 and 6 (if any). Implement class methods in
 
 Add a method to `KanesMethod` and 'LagrangesMethod' that linearizes the equations 
 before solving for the EOM. This should result in a faster solution time, as 
-well as similiar results to the "post-linearization" approach. 
-Test for accuracy with the benchmarks.
+well as similiar results to the "post-linearization" approach. Methods for accomplishing
+this are discussed in detail in [5] (Kane's Method), and [6] (Lagrange's Method).
+The results will be tested for accuracy with the benchmarks.
 
 ### Week 11-12
 
@@ -200,7 +241,7 @@ to be human readable.
 
 ### Week 13
 
-Add tests and documentation for the new features. An example showing the workflow,
+Finish adding tests and documentation for the new features. An example showing the workflow,
 starting with EOM derivation, and ending with linearization, as well as one doing
 pre-linearization for comparison will be added.
 
@@ -281,6 +322,6 @@ References
     and Nonlinear Dynamics 1(3), 230 (2006). DOI 10.1115/1.2198876. URL
     http://computationalnonlinear.asmedigitalcollection.asme.org/article.aspx?articleid=1393955
 
-## Notes
+[5] Kane, Thomas, and David Levinson. Dynamics, Theory, and Applications. McGraw-Hill, 1985. Print. 
 
-1.) If the project finishes ahead of schedule, one clear next step would be to start work on model order reduction. Model order reduction is another way of simplifying the computational load of a model. Using techniques such as balanced realization, a reduced number of states that are "most important" can be determined, and the model simplified to include only those states. This is useful in the design and implementation of controllers that need to run in small embedded computers, or for modeling systems with a large number of states. However, this is inherently a numerical task, and would probably belong in the `pydy` repository, rather than in `sympy`.
+[6] Baruh, Haim. Analytical Dynamics. McGraw-Hill. 1998. Print.
