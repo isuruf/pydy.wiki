@@ -118,6 +118,8 @@ The code for the aforementioned class can be seen here - https://github.com/symp
 
 4. In tune with 3., if a user did `frame2 = frame1.orientnew(...)`, it would initialize frame2 as a reference frame with some rotation wrt frame1, but frame2's origin would have zero displacement vector wrt that of frame1.
 
+5. Any `ReferenceFrame` initialized like `frame = ReferenceFrame('frame')` would define a new frame tree in the cache - since neither its rotation nor its origin have any relationship with those of some other frame.
+
 ### III) Helper functions
 
 The following would be similar in functioning to the corresponding functions implemented in `sympy.physics.vector.functions`. A few of them have been implemented in #2187, others will need to be done afresh.
@@ -160,17 +162,11 @@ Also included would be some basic vector field functions, as in PR #2922.
 
 Dyadics were implemented using the SymPy architecture in PR #2306 (https://github.com/sympy/sympy/pull/2306). The class structure would be similar to `Vector`'s, as can be seen in the PR.
 
-### V) The Particle class
-
-This has been implemented in PR #2187. This class would mimic the entire API of the current Particle class, with one small change - its initializer, instead of taking a Point (which would not exist in the new framework), would take translational motion parameters (wrt a parent frame) similar to the `MovingRefFrame` class.
-
-Internally, every `Particle` instance would have a `MovingRefFrame` instance associated with it, with no rotational motion present (This can be visualized as a reference frame fixed to the particle, moving with it). The origin of the internal frame would denote this particle's position.
-
 ### VI) The caching/'world' system
 
 This is a concept that was suggested by Gilbert after going through the first draft of my proposal. The 'managed-world' system (name not finalized yet), would add a level of memoization/caching over the rest of the `sympy.vector` immutable architecture - essentially, a mutable entity to help make the immutable structures work more smoothly with each other.
 
-It would store information about the frame tree (frame-to-frame DCMs, velocities etc) for every tree existing in any given session. The way I see it, every frame with parentframe=None (logically, the root of a frame tree), would create a new 'sub-world' in the 'managed world' framework. As new frames get added to the tree, the managed world would keep storing the relevant information. This would mean an organized way of caching, instead of simple function memoization.
+It would store information about the frame tree (frame-to-frame DCMs, velocities etc) for every tree existing in any given session. The way I see it, every frame initialized as `R = ReferenceFrame('R')` (logically, the root of a frame tree), would create a new 'sub-world' in the 'managed world' framework. As new frames get added to the tree, the managed world would keep storing the relevant information. This would mean an organized way of caching, instead of simple function memoization.
 
 I myself haven't figured out the exact details of this yet, but two things would have to be ensured -
 
@@ -206,17 +202,15 @@ _Objectives_-
 
 Test the work done so far thoroughly, write proper test cases (some long tests also), to ensure that every boundary case is also accounted for. Debug whenever needed.
 
-### Week 4-5
+Write tutorials and Sphinx docs for Prasoon's work.
+
+### Week 4-6
 
 _Objectives_-
 
-Interface the `MovingRefFrame` code (along with the helper functions) with the module built till now. Merge the helper functions into the module, ensure all of them run without problems. Write tests.
+Write the ReferenceFrame + Point code. Assume no caching system (Since it will logically be one layer above the core, and the core should work even without the cache)
 
-### Week 6
-
-_Objectives_-
-
-Implement the Dyadic framework, with the Vector framework as a reference. Implement all necessary helper functions also. Add tests.
+Write extensive tests, and documentation.
 
 ### MID-TERM EVALUATION
 
@@ -224,33 +218,27 @@ Implement the Dyadic framework, with the Vector framework as a reference. Implem
 
 _Objectives_-
 
+Implement the Dyadic framework, with the Vector framework as a reference. Implement all necessary helper functions also. Add tests.
+
+### Week 8-9
+
+_Objectives_-
+
 1. Implement the 'managed world' caching system. Make sure that this gels well with the rest of the system. Do some tests to ensure that timing improves. In the unfortunate case that this doesn't work that well, use simple memoization.
 
-Week 8
+Week 10-11
 
 _Objectives_-
 
-1. Add the Particle class, add tests too.
-2. Write some heavy, long test cases for the vector module, to make sure everythings working well together.
+1. Write some heavy, long test cases for the vector module, to make sure everything's working well together and polish the Sphinx documentation for the new module.
 
-### Week 9
-
-_Objectives_-
-
-1. Work on the Sphinx documentation for the new module.
 2. Start looking at the `mechanics` code, and start planning on how to modify the work to make it run on the new framework.
 
-### Week 10-12
+### Week 12-13 and Post GSoC
 
 _Objectives_-
 
 Work on the `physics.mechanics` module and ensure it runs on the new module. Debug, with mentor's help, wherever needed. Add appropriate deprecation signs wherever necessary. Decide the fate of the current `sympy.physics.vector` module, if everything's been smooth so far.
-
-(This part is likely to take some time, hence 3 weeks to it)
-
-### Week 13
-
-_Objectives_-
 
 Work on the Sphinx docs for the mechanics module, and change them to reflect the new framework's working.
 
