@@ -64,7 +64,7 @@ types. It be able to handle the following system types:
 2. Systems with holonomic constraints
 3. Systems with non-holonomic constraints
 
-    #2 and #3 are systems that are include relations between the states, and require a more rigorous 
+    \#2 and \#3 are systems that are include relations between the states, and require a more rigorous 
     approach to linearize properly. Methods for doing this are discussed in length in [1], [3], and [4].
 
 4. EOM presented in forms other than `Derivative(x, t) = f(t, x, u)`
