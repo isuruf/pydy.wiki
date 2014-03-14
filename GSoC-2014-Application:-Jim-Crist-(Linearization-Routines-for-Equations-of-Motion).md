@@ -64,7 +64,7 @@ types. It be able to handle the following system types:
 2. Systems with holonomic constraints
 3. Systems with non-holonomic constraints
 
-    \#2 and \#3 are systems that are include relations between the states, and require a more rigorous 
+    \#2 and \#3 are systems that include relations between the states, and require a more rigorous 
     approach to linearize properly. Methods for doing this are discussed in length in [1], [3], and [4].
 
 4. EOM presented in forms other than `Derivative(x, t) = f(t, x, u)`
@@ -81,7 +81,7 @@ types. It be able to handle the following system types:
     vector that differs from the internal model state held in sympy may be desirable. For example, suppose
     the EOM were derived in terms of x and y coordinates, but the user would like to linearize about the
     state vector `Matrix([rho, theta])`, where `rho = sqrt(x**2 + y**2` and `theta = atan2(y, x)`.
-    Methods for linearization about state vector subsets, and transformed states is discussed in [4].
+    Methods for linearization about state vector subsets, and transformed states are discussed in [4].
 
 6. Piecewise Nonlinearities
     
