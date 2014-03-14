@@ -164,11 +164,9 @@ Dyadics were implemented using the SymPy architecture in PR #2306 (https://githu
 
 ### VI) The caching/'world' system
 
-This is a concept that was suggested by Gilbert after going through the first draft of my proposal. The 'managed-world' system (name not finalized yet), would add a level of memoization/caching over the rest of the `sympy.vector` immutable architecture - essentially, a mutable entity to help make the immutable structures work more smoothly with each other. It will allow the vector module to demonstrate some amount of mutability - wrt _motion_ of frames. The objects remain non-mutated, but the updated information about velocities and motion would be stored in this global cache.
+The 'managed-world' system (name not finalized yet), would add a level of memoization/caching over the rest of the `sympy.vector` immutable architecture - essentially, a mutable entity to help make the immutable structures work more smoothly with each other. It will allow the vector module to demonstrate some amount of mutability - wrt _motion_ of frames. The objects would remain non-mutated, but the updated information about velocities and motion would be stored in this global cache. It is to be noted that this cache will not really deal much with coordinate systems - since they do not need to update information about motion.
 
-It is to be noted that this cache will not really deal much with coordinate systems - since they do not need to update information about motion.
-
-The cache would store information about the frame tree (frame-to-frame DCMs, velocities etc) for every tree existing in any given session. The way I see it, every frame initialized as `R = ReferenceFrame('R')` (logically, the root of a frame tree), would create a new 'sub-world' in the 'managed world' framework. As new frames get added to the tree, the managed world would keep storing the relevant information. This would mean an organized way of caching, instead of simple function memoization.
+The cache would store information about the frame tree (frame-to-frame DCMs, velocities etc) for every tree existing in any given session. The way I see it, every frame initialized as `R = ReferenceFrame('R')` (logically, the root of a frame tree), would create a new 'sub-world' in the 'managed world' framework. As new frames get added to the tree, and their velocity/acceleration information gets updated by the user, the managed world would keep storing the relevant information. This would mean an organized way of caching, instead of simple function memoization.
 
 I myself haven't figured out the exact details of this yet, but one thing would have to be ensured -
 
