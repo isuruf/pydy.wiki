@@ -164,15 +164,15 @@ Dyadics were implemented using the SymPy architecture in PR #2306 (https://githu
 
 ### VI) The caching/'world' system
 
-This is a concept that was suggested by Gilbert after going through the first draft of my proposal. The 'managed-world' system (name not finalized yet), would add a level of memoization/caching over the rest of the `sympy.vector` immutable architecture - essentially, a mutable entity to help make the immutable structures work more smoothly with each other.
+This is a concept that was suggested by Gilbert after going through the first draft of my proposal. The 'managed-world' system (name not finalized yet), would add a level of memoization/caching over the rest of the `sympy.vector` immutable architecture - essentially, a mutable entity to help make the immutable structures work more smoothly with each other. It will allow the vector module to demonstrate some amount of mutability - wrt _motion_ of frames. The objects remain non-mutated, but the updated information about velocities and motion would be stored in this global cache.
 
-It would store information about the frame tree (frame-to-frame DCMs, velocities etc) for every tree existing in any given session. The way I see it, every frame initialized as `R = ReferenceFrame('R')` (logically, the root of a frame tree), would create a new 'sub-world' in the 'managed world' framework. As new frames get added to the tree, the managed world would keep storing the relevant information. This would mean an organized way of caching, instead of simple function memoization.
+It is to be noted that this cache will not really deal much with coordinate systems - since they do not need to update information about motion.
 
-I myself haven't figured out the exact details of this yet, but two things would have to be ensured -
+The cache would store information about the frame tree (frame-to-frame DCMs, velocities etc) for every tree existing in any given session. The way I see it, every frame initialized as `R = ReferenceFrame('R')` (logically, the root of a frame tree), would create a new 'sub-world' in the 'managed world' framework. As new frames get added to the tree, the managed world would keep storing the relevant information. This would mean an organized way of caching, instead of simple function memoization.
 
-1. The rest of the system would work even if this 'managed world' information were emptied somehow - that would mean same calculations again, but it _should_ work.
+I myself haven't figured out the exact details of this yet, but one thing would have to be ensured -
 
-2. The framework should store only the relevant parts - neither memory nor processing power should be misused.
+The framework should store only the relevant parts - neither memory nor processing power should be misused.
 
 I may use the caching work Gilbert has been doing for the SymPy core to help me with building this framework.
 
@@ -224,7 +224,7 @@ Implement the Dyadic framework, with the Vector framework as a reference. Implem
 
 _Objectives_-
 
-1. Implement the 'managed world' caching system. Make sure that this gels well with the rest of the system. Do some tests to ensure that timing improves. In the unfortunate case that this doesn't work that well, use simple memoization.
+1. Implement the 'managed world' caching system. Make sure that this gels well with the rest of the system. Do some tests to ensure that timing improves.
 
 ### Week 10-11
 
@@ -244,7 +244,7 @@ Work on the Sphinx docs for the mechanics module, and change them to reflect the
 
 # Example of working (Prototype)
 
-This is a rough mock-session with the proposed module. The example has been taken from the initialization part of the PyDy example 'A rolling disc, with Kane’s method and constraint forces' (the mechanics part of the API will likely remain the same, since immutability isn't an issue there)
+This is a rough mock-session with the proposed module. The example has been taken from the initialization part of the PyDy example 'A rolling disc, with Kane’s method and constraint forces' (the mechanics part of the API will likely remain the same, since immutability isn't an issue there). With the managed world design in mind (Thats going to be the most important part of the project), most of the API remains same. The objects essentially remain the same - the world system will update things as and when needed.
 
     #dynamicsymbols will be configured to use the global symbol for time,
     #stored in the managed world system
@@ -257,15 +257,14 @@ This is a rough mock-session with the proposed module. The example has been take
     >>> N = ReferenceFrame('N')
     >>> Y = N.orientnew('Y', 'Axis', [q1, N.z])
     >>> L = Y.orientnew('L', 'Axis', [q2, Y.x])
-    #This is the tricky part
-    #Since R needs rotation info wrt three different frames, it will
-    #be initialized in phases
-    >>> R_trans1 = L.orientnew('R_trans1', orient_type = 'Axis', orient_amount = [q3, L.y])
-    >>> R_trans2 = R_trans1.orientnew('R_trans2', orient_type = 'Velocity', orient_amount = [N, u1 * L.x + u2 * L.y + u3 * L.z])
-    >>> R = R_trans2.orientnew('R', orient_type = 'Accln', \
-                                              orient_amount = [N, R.ang_vel_in(N).dt(R) + (R.ang_vel_in(N) ^ R.ang_vel_in(N)])
+    >>> R = L.orientnew('R', 'Axis', [q3, L.y])
+    #This may seem like its allowing mutability, but these methods will be
+    #adding information to the managed world cache - instead of to the objects.
+    >>> R.set_ang_vel(N, u1 * L.x + u2 * L.y + u3 * L.z)
+    >>> R.set_ang_acc(N, R.ang_vel_in(N).dt(R) + (R.ang_vel_in(N) ^ R.ang_vel_in(N)))
+    #Now the part that changes - regarding Points
     >>> C = N.origin.locatenew('C', locate_type = 'Vel', locate_amount = u4 * L.x + u5 * (Y.z ^ L.x) + u6 * Y.z)
-    >>> D = C.locatenew('Dmc', locate_type = 'Pos', locate_amount = r * L.z)
+    >>> Dmc = C.locatenew('Dmc', locate_type = 'Pos', locate_amount = r * L.z)
     >>> vel = Dmc.v2pt_theory(C, N, R)
     >>> acc = Dmc.a2pt_theory(C, N, R)
 
