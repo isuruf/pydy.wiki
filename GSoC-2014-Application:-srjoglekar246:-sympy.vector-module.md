@@ -104,27 +104,19 @@ First off, this architecture is natural to the rest of the SymPy core, and would
 
 Secondly, the class structure as described above, is needed to ensure seamless calculations and evaluation. To put it plainly, we need VectorMul/VectorAdd for the same reason we need Mul/Add. Much of the calculations will thus be handled by the SymPy core itself - leaving the vector module to do just the vector-specific stuff (like ensuring VectorAdd * scalar returns a VectorAdd).
 
-### II) The MovingRefFrame class
+### II) The ReferenceFrame and Point class
 
-This is an extension of the stationary `CoordSysRect` class to bring in the concept of motion. (The user would still be able to calculate coordinates in other types of systems apart from rectangular ones, with helper functions)
+Last summer, I had written a `MovingRefFrame` class that could support both rotation and translation. However, it may be more advantageous _and_ flexible to separate the rotational and translational functionality into two different classes - `ReferenceFrame` and `Point`.
 
-This class would be a merger of the `ReferenceFrame` class with the `Point` class from `sympy.physics.vector`. Unlike a `ReferenceFrame`, a `MovingRefFrame` instance would have translational _as well as_ rotational properties, wrt a parent `MovingRefFrame` (The 'root', or the first instance, will have parentframe=None). The 'origin' associated wrt each `MovingRefFrame` can be thought of as a `Point`, hence avoiding the need for an extra class.
+The code for the aforementioned class can be seen here - https://github.com/sympy/sympy/pull/2187. The major part of this portion's implementation would be to break the code I had written in this PR into two logical classes, similar to the current structure - with a few changes (Thank god for all the in-line comments I put into the code last GSoC). The changes that would occur, would be-
 
-This class was already implemented by me with regular inputs by Gilbert, last summer. The PR can be seen at - https://github.com/sympy/sympy/pull/2187 (It also contains code for some helper functions and a `Particle` class).
+1. Every `ReferenceFrame` instance would have a default `Point` attached to it. This `Point` would essentially define it's origin.
 
-**API**-
+2. A user will _no longer_ be able to initialize new Points without a 'parent' point. Hence, initializations of type `p = Point('P')` will no longer be supported. To initialize a point, A user would either have to define it's position wrt a frame's origin as `p = frame.origin.locatenew(...)` or wrt another point as `p2 = p1.locatenew(...)` (such that at the root of the tree, you would have points defined wrt the origin of some frame). As with `MovingRefFrame`, even the `Point` class' `locatenew` method would support providing velocities with boundary conditions, to determine translational motion.
 
-1. _The initializer_
+3. Unlike the current system, even `ReferenceFrame` would have some methods that talk about translational motion. However, these methods would actually be dealing with the origin `Point` underneath. For example, doing `frame2 = frame1.locatenew(...)` would actually initialize frame2 as a reference frame that has no rotation wrt frame1, but its origin would be located at the given position wrt that of frame1's. This information, regarding relationships between the frame origins, would be stored in the 'managed-world' cache.
 
-This would take in as inputs information about the parent frame, and the motion properties in terms of translation and rotation. Both of these can be given as a vectorial function of time, with relevant boundary cases. For example, a user could provide a velocity (as a function of time) and the position vector of the frame wrt the parent at any time 't1'. Using the velocity and the position boundary condition, the translational motion of the frame's origin could be perfectly defined wrt the parent. Similarly, the rotational motion can be set either by giving explicit orientation or by providing a vectorial function of time with relevant boundary conditions. The initializer, as per Gilbert's suggestion, also allows a frame to define it's translational motion wrt _itself_. This would be done by providing a tuple as the relevant parameter instead of a vector (Such a vector will not be possible to generate, since the frame itself hasn't been initialized yet). Internally, this is done by first initializing a temporary 'fixed' frame inside the initializer itself, and then using this frame as a parent to define the actual frame's translational motion.
-
-(The exact API, with the relevant parameters can be seen in the aforementioned PR. It is also to be noted that the first `MovingRefFrame`, with parent `None` will define its own variable for time. All `MovingRefFrame` instances in the resulting frame tree will _share_ this time variable, to maintain consistency. The time parameter can be obtained by `framename.time`)
-
-2. `convert_pos_vector(pos_vector, frame)` - Convert a position vector defined in another frame to this frame
-
-3. Relative motion methods - `pos_vector_in`, `trans_vel_in`, `trans_acc_in`, `ang_vel_in`, `ang_acc_in`, `dcm` (`dcm` would be inherited from `CoordSysRect`).
-
-(Note - Since Prasoon's mainframe wasn't ready by the time I implemented this class last summer, I had hacked the current mechanics core to support the initializer and other methods of `MovingRefFrame`. It had worked, providing the whole setup a proof of concept. The resultant code can be seen in my SymPy fork's 'hackedmechanics' branch.)
+4. In tune with 3., if a user did `frame2 = frame1.orientnew(...)`, it would initialize frame2 as a reference frame with some rotation wrt frame1, but frame2's origin would have zero displacement vector wrt that of frame1.
 
 ### III) Helper functions
 
