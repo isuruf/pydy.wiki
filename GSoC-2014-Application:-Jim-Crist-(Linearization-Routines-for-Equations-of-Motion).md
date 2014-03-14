@@ -156,17 +156,17 @@ If time permits, the following will also be implemented:
 
 **1.) Improved Code Generation for Linear Systems**
 
-    One potential use of the linearization functionality would be to solve for a linearized system of
-    equations about a general equilibrium point, and then generate code to run simulations based off of
-    that. For this system to work, the `sympy.utilities.codegen` or `pydy-code-gen` module will need 
-    to be improved to better handle the matrix operations used in calculations for linear systems.
+  One potential use of the linearization functionality would be to solve for a linearized system of
+  equations about a general equilibrium point, and then generate code to run simulations based off of
+  that. For this system to work, the `sympy.utilities.codegen` or `pydy-code-gen` module will need 
+  to be improved to better handle the matrix operations used in calculations for linear systems.
 
 **2.) Improve EOM Efficiency of Symbolic Derivation**
 
-    As discussed in [this example](http://nbviewer.ipython.org/github/jcrist/pydy_examples/blob/master/differential_drive/Differential%20Drive.ipynb), the derivation of EOM can be time consuming, and often
-    rather lengthy expressions. Possible speed improvements can come from fixes to the differentiation
-    routines, as well as the simplification routines. Further, changes in the derivation algorithm may
-    allow for equation simplification along the way, resulting in a simpler final output.
+  As discussed in [this example](http://nbviewer.ipython.org/github/jcrist/pydy_examples/blob/master/differential_drive/Differential%20Drive.ipynb), the derivation of EOM can be time consuming, and often
+  rather lengthy expressions. Possible speed improvements can come from fixes to the differentiation
+  routines, as well as the simplification routines. Further, changes in the derivation algorithm may
+  allow for equation simplification along the way, resulting in a simpler final output.
 
 ## Timeline
 
