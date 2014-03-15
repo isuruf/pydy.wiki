@@ -11,6 +11,6 @@ Before, when I was preparing for the coding challenge, I used C++ in Visual Stud
 ### About the project:
 Based on my background in Physics, Mechanical Engineering and coding, I want to understand PyDy and design several cool examples for demo. 
 
-Sincerely, this is the first Open Source project that I am involved. This project is highly related to my background and is a good learning opportunity for my to 'feel' the real software.
+Sincerely, this is the first Open Source project that I am involved. This project is highly related to my background and is a good learning opportunity for me to 'feel' the real software.
 
 I am going to Asia for the whole May. I can still work for 40h/week, but my time zone will change...
