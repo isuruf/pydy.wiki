@@ -6,5 +6,5 @@
 2. IRC Handle:
 3. GitHub: czhao86
 
-As a programmer:
+### As a programmer:
 Emacs in Linux, Visual studio in Windows
