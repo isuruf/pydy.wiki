@@ -253,18 +253,26 @@ This is a rough mock-session with the proposed module. The example has been take
     >>> u4, u5, u6, f1, f2, f3 = dynamicsymbols('u4 u5 u6 f1 f2 f3')
     
     >>> N = ReferenceFrame('N')
+    #Initialize a new frame tree in the World system, as a new 'root' frame
+    #is created
     >>> Y = N.orientnew('Y', 'Axis', [q1, N.z])
     >>> L = Y.orientnew('L', 'Axis', [q2, Y.x])
     >>> R = L.orientnew('R', 'Axis', [q3, L.y])
+    #Update the frame tree as each frame is initialized with orientation info
     #This may seem like its allowing mutability, but these methods will be
     #adding information to the managed world cache - instead of to the objects.
     >>> R.set_ang_vel(N, u1 * L.x + u2 * L.y + u3 * L.z)
     >>> R.set_ang_acc(N, R.ang_vel_in(N).dt(R) + (R.ang_vel_in(N) ^ R.ang_vel_in(N)))
+    #Memoize the (frame1, frame2) -> relative vel/accln pairs in the cache
+    #A different cache for relative velocities and relative acclns
     #Now the part that changes - regarding Points
     >>> C = N.origin.locatenew('C', locate_type = 'Vel', locate_amount = u4 * L.x + u5 * (Y.z ^ L.x) + u6 * Y.z)
+   #C is a new point thats returned. The user _does not_ initialize points as p = Point('P')
     >>> Dmc = C.locatenew('Dmc', locate_type = 'Pos', locate_amount = r * L.z)
     >>> vel = Dmc.v2pt_theory(C, N, R)
     >>> acc = Dmc.a2pt_theory(C, N, R)
+    #The above methods use the information stored in the Point instances, with the World cache
+    #(the link to which is provided since C is located wrt N's origin)
 
 #Notes
 
