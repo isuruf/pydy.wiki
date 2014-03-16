@@ -88,8 +88,7 @@ The project would consist of four parts:
 ###Description of work(by timeline): ###
 
 **Community Bonding Period**: 
+During this time, I would mainly focus on exploring all the available features available in new IPython(2.0)(Through Mailing lists and experimenting with the new version). Since it is in heavy development stage right now. I would also be looking at various numerical integration techniques and other javascript based packages which have a numerical integrator with them.
 
-    During this time, I would mainly focus on exploring all the available features available in new IPython(2.0)(Through Mailing lists and experimenting with the new version). Since it is in heavy development stage right now. I would also be looking at various numerical integration techniques and other javascript based packages which have a numerical integrator with them.
-
-    Apart from that I would also be interacting with pydy community on what other miscellaneous features they want in the package. I would be dedicating the a few last weeks of my project on the same.
+Apart from that I would also be interacting with pydy community on what other miscellaneous features they want in the package. I would be dedicating the a few last weeks of my project on the same.
 
