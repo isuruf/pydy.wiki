@@ -267,7 +267,7 @@ This is a rough mock-session with the proposed module. The example has been take
     #A different cache for relative velocities and relative acclns
     #Now the part that changes - regarding Points
     >>> C = N.origin.locatenew('C', locate_type = 'Vel', locate_amount = u4 * L.x + u5 * (Y.z ^ L.x) + u6 * Y.z)
-   #C is a new point thats returned. The user _does not_ initialize points as p = Point('P')
+    #C is a new point thats returned. The user _does not_ initialize points as p = Point('P')
     >>> Dmc = C.locatenew('Dmc', locate_type = 'Pos', locate_amount = r * L.z)
     >>> vel = Dmc.v2pt_theory(C, N, R)
     >>> acc = Dmc.a2pt_theory(C, N, R)
