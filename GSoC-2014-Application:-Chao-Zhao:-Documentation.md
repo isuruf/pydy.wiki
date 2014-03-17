@@ -15,7 +15,7 @@
 * Degree: PhD (BS and MS in Physics)
 
 ### Project Proposal Information
-My previous work was mainly on Computational Fluid Dynamics and Discrete Phase Modeling using commercial or opensource software like ANSYS, COMSOL, and OpenFOAM. They are very similar as PyDy in the workflow, which includes the geometry meshing, modeling with PDE, and visualization.
+My previous work was mainly on Computational Fluid Dynamics and Discrete Phase Modeling using commercial software like ANSYS and COMSOL or opensource software like OpenFOAM. They are very similar as PyDy in the workflow, which includes the geometry modeling, calculation with PDE, and visualization.
 
 I am also enthusiastic about coding challenge. When I was preparing for the coding challenge, I used Visual Studio in Windows or Emacs in Linux. I uploaded solutions of about 200 problems written in C++ in GitHub.
 
