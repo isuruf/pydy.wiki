@@ -188,9 +188,9 @@ _Objectives_-
 
 Read Prasoon's code thoroughly, draw a basic map of all the classes and their API for the entire module. This would ensure that all the future architectural problems, if possible, would be foreseen early and resolved at the design stage itself.
 
-Study the relevant parts of SymPy's core, play around with it to get comfortable with how things are one internally. Figure out the exact details of the 'managed world' system. Write a blog post about this.
+Figure out the exact details of the 'managed world' system. Write a blog post about this. Also write one with an example showing how all the basic manipulations will happen, in a mock session.
 
-This stage may involve getting in touch with Stefan/Prasoon if needed, to clarify any doubts - or with Aaron, if I can't understand something in the core.
+Study the relevant parts of SymPy's core, play around with it to get comfortable with how things are one internally. This stage may involve getting in touch with Stefan/Prasoon if needed, to clarify any doubts - or with Aaron, if I can't understand something in the core.
 
 ### Week 1-2
 
