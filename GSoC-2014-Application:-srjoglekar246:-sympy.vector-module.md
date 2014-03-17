@@ -242,7 +242,7 @@ Work on the Sphinx docs for the mechanics module, and change them to reflect the
 
 # Example of working (Prototype)
 
-This is a rough mock-session with the proposed module. The example has been taken from the initialization part of the PyDy example 'A rolling disc, with Kane’s method and constraint forces' (the mechanics part of the API will likely remain the same, since immutability isn't an issue there). With the managed world design in mind (Thats going to be the most important part of the project), most of the API remains same. The objects essentially remain the same - the world system will update things as and when needed.
+This is a rough mock-session with the proposed module. The example has been taken from the initialization part of the PyDy example 'A rolling disc, with Kane’s method and constraint forces' (the mechanics part of the API will likely remain the same, since immutability isn't an issue there). With the managed world design in mind (Thats going to be the most important part of the project), most of the API remains same.
 
     #dynamicsymbols will be configured to use the global symbol for time,
     #stored in the managed world system
