@@ -1,4 +1,4 @@
-GSOC 2014: Tarun Gaba(PyDy) - PyDy-Viz Improvements and Enhancements
+GSOC 2014: Tarun Gaba(PyDy) - PyDy-Viz Improvements and Enhancements(Draft)
 
 ## AIM: ##
 
@@ -15,7 +15,7 @@ To improve the existing codebase of pydy-viz, and to provide certain recommended
 
 **GitHub Handle**: tarzzz
 
-**Blog**: tarzzz-pydy.blogspot.com
+**Blog**: tarun-gaba.blogspot.com
 
 ##Brief Overview##
 
@@ -72,16 +72,16 @@ The main parts of the project would include:
 
 The project would consist of four parts:
 
-1. Integration with IPython and support for MGView
+1. Integration with IPython and support for MGView(4 weeks)
  
-2. Visualizing all pydy examples, and adding them to pydy wiki(as demonstrations)
+2. Visualizing all pydy examples, and adding them to pydy wiki(as demonstrations)(2 weeks)
 
-3. Javascript based numerical integrator
+3. Javascript based numerical integrator(4 weeks)
 
-4. Miscellaneous feature enhancements:
+4. Miscellaneous feature enhancements:(2 weeks)
      - Support for blender/CAD objects in the Mesh Shape class.
      - Support to add backgrounds in Scene, to make it more natural.
-     - 
+     - Improved unit-testing framework(both python and javascript), integrated with travis.
 
 
 
@@ -92,3 +92,48 @@ During this time, I would mainly focus on exploring all the available features a
 
 Apart from that I would also be interacting with pydy community on what other miscellaneous features they want in the package. I would be dedicating the a few last weeks of my project on the same.
 
+**Week 1(19/05 - 25/05):**
+Writing the features, like CAD/blender support for Shape.mesh class. Option to add background to the scene class.
+
+**Week 2(26/05 - 1/06):**
+Start working on Javascript numerical integration module. Developing some basic functions and writing documentation and tests for the same.
+
+**Week 3(2/06 - 8/06):**
+Continue with the javascript numerical integration module.
+
+**Week 4(9/06 - 15/06):**
+Javascript numerical integration.
+
+**Week 5(16/06 - 22/06):**
+Finishing the module. Writing tests and documentation. Cleaning up code for midterm evaluations
+
+**Week 6(23/06 - 29/06):** 
+Submitting code for midterm evaluations. Start writing extensions to integrate pydy-viz with MGView.Writing relevant method extensions to Scene class to export the json in MGView compatible format.
+
+**Week 7(30/06 - 6/07):**
+Finishing MGView integration, with documentation and tests. Polishibg existing code for midterm evaluations. By Midterm evaluations, javascript numerical integration module, and MGView integration should be in place.
+
+
+**Week 8(7/07 - 13/07):**
+Start with IPython integration. Initially design a UI, alongwith the Javascript widgets which can be added to IPython module.
+
+**Week 9(14/07 - 20/07):**
+Complete the UI, start writing python methods, utilizing IPython.core.display methods to render the UI in the output cell.
+
+**Week 10(21/07 - 27/07):**
+Finish writing the methods on the python side. Start writing code for integration with Javascript numerical integration module, to allow rerunning of simulations, by changing parameters.
+
+**Week 11(28/07 - 3/08):**
+Start writing visualization code for pydy examples. Simultaneously posting them to the pydy website's demonstration page.
+
+**Week 12(4/08 - 10/08)(Soft pencil down):**
+Finishing pydy examples, cleaning up code, and finishing documentation.
+
+
+###Resources and References:###
+
+ - I would be using ... for studying numerical integration techniques.
+
+ - IPython(2.0) official documentation for latest features and enhancements.
+
+ - MGView documentation/code for writing the integration module.
