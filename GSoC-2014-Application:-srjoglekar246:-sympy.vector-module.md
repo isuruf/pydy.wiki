@@ -10,9 +10,9 @@ Github: srjoglekar246
 
 # About Me
 
-I am Sachin Joglekar, a third year undergrad at Birla Institute of Technology and Science. I was a GSoC 2013 student for SymPy, and have been working with the community for about 1.5 years now. My major contributions include bug fixes and enhancements to the logic module and then to the sympy.physics.mechanics module.
+I am Sachin Joglekar, a third year undergrad at Birla Institute of Technology and Science. I was a GSoC 2013 student for SymPy, and have been working with the community since October 2012. My major contributions include bug fixes and enhancements to the logic module and then to the sympy.physics.mechanics module.
 
-For the past year, I have been working on enhancing the functionality of the vector framework in the physics package, adding basic vector-field capabilities to it. One of the major changes included bringing out the core one level up into the sympy.physics.vector package.
+For the past year, I have been working on enhancing the functionality of the vector framework in the physics package; adding basic vector-field capabilities to it. One of the major changes included bringing out the core, one level up, into the sympy.physics.vector package.
 
 I have been using Python for a long time now, and due to my project work and open source contributions, I have come to know many of its 'magical' intricacies. I am also quite familiar with Git, and I use Python IDLE on an Ubuntu machine for all my coding tasks.
 
@@ -50,7 +50,7 @@ The first focus would be to create a stable vector calculus framework for use by
 
 ### I) The Coordinate Systems + Vector framework
 
-This part of the implementation would involve restructuring Prasoon's work, refactoring it wherever needed, to build a good foundation for the vector module to work on. I am not _fully_ familiar with Prasoon's implementations, but am familiar with his API and some parts of his code which Gilbert and I helped him with last summer. The new module would deal with 3D spaces _only_, since implementations of n-dimensional spaces in terms of different coordinate systems and motion aspects is beyond the scope of this project.
+This part of the implementation would involve restructuring Prasoon's work, refactoring it wherever needed, to build a good foundation for the vector module to work on. I am not _fully_ familiar with Prasoon's implementations, but am familiar with his API and some parts of his code which Gilbert and I helped him with last summer (especially the API-design of CoordSys and its subclasses, and implementation skeleton of the Vector framework). The new module would deal with 3D spaces _only_, since implementations of n-dimensional spaces in terms of different coordinate systems and motion aspects is beyond the scope of this project.
 
 His code, produced during last year's GSoC, can be seen at https://github.com/prasoon2211/sympy/blob/vector/sympy/vector.
 
@@ -60,7 +60,7 @@ These classes represent coordinate systems in 3-dimensional spaces. At the top o
 
 At this juncture, it is essential to describe the difference between a coordinate system and a reference frame - something that Gilbert, Stefan, Prasoon and I debated/discussed for quite some time before Gilbert found the solution. A coordinate system is a mathematical concept that helps one describe points or vectors(directions) in space. A reference frame, on the other hand, is the extension of this concept to involve motion (time-dependent quantities). Coordinate Systems may be rotated/translated with respect to each other, _but_ they are stationary.
 
-All of the aforementioned classes would support the standard methods present in the `ReferenceFrame` class, such as `orientnew`, `locatenew` (for translation), and `dcm`. However, they will _not_ have those methods that require mutability, such as the `orient` method. Every functionality will leave the original instance intact, returning new instances when needed. There will be extra methods to convert between different types of coordinate systems, and to obtain the base scalars/vectors associated wrt the concerned system.
+All of the aforementioned classes would support the standard methods present in the `ReferenceFrame` class, such as `orientnew`, `locatenew` (for translation), and `dcm`. The `orient` method would not be present, since an equivalent immutability-supporting `orientnew` is already a part of the API. Each method would leave the original instance unchanged. There will be extra methods to convert between different types of coordinate systems, and to obtain the base scalars/vectors associated wrt the concerned system.
 
 #### The Vector class structure
 
@@ -104,7 +104,11 @@ First off, this architecture is natural to the rest of the SymPy core, and would
 
 Secondly, the class structure as described above, is needed to ensure seamless calculations and evaluation. To put it plainly, we need VectorMul/VectorAdd for the same reason we need Mul/Add. Much of the calculations will thus be handled by the SymPy core itself - leaving the vector module to do just the vector-specific stuff (like ensuring VectorAdd * scalar returns a VectorAdd).
 
-### II) The ReferenceFrame and Point class
+### II) The Dyadic implementation
+
+Dyadics were implemented using the SymPy architecture in PR #2306 (https://github.com/sympy/sympy/pull/2306). The class structure would be similar to `Vector`'s, as can be seen in the PR.
+
+### III) The ReferenceFrame and Point class
 
 Last summer, I had written a `MovingRefFrame` class that could support both rotation and translation. However, it may be more advantageous _and_ flexible to separate the rotational and translational functionality into two different classes - `ReferenceFrame` and `Point`.
 
@@ -120,7 +124,7 @@ The code for the aforementioned class can be seen here - https://github.com/symp
 
 5. Any `ReferenceFrame` initialized like `frame = ReferenceFrame('frame')` would define a new frame tree in the cache - since neither its rotation nor its origin have any relationship with those of some other frame.
 
-### III) Helper functions
+### IV) Helper functions
 
 The following would be similar in functioning to the corresponding functions implemented in `sympy.physics.vector.functions`. A few of them have been implemented in #2187, others will need to be done afresh.
 
@@ -158,21 +162,19 @@ Also included would be some basic vector field functions, as in PR #2922.
 
 11. `laplacian`
 
-### IV) The Dyadic implementation
+### V) The caching/'world' system
 
-Dyadics were implemented using the SymPy architecture in PR #2306 (https://github.com/sympy/sympy/pull/2306). The class structure would be similar to `Vector`'s, as can be seen in the PR.
+The 'managed-world' system (name not finalized yet), would add a level of memoization+structured caching over that part of the `sympy.vector` architecture, that requires mutability. Some points about the implementation of this idea -
 
-### VI) The caching/'world' system
+1. The managed world system would be implemented in the form of a `World` class. This would ensure that the entire background framework is explicit, and can be serialized (pickled). We would have helper methods to be able to load a `World` class object, to regenerate the cache/memoization status of a previous session.
 
-The 'managed-world' system (name not finalized yet), would add a level of memoization/caching over the rest of the `sympy.vector` immutable architecture - essentially, a mutable entity to help make the immutable structures work more smoothly with each other. It will allow the vector module to demonstrate some amount of mutability - wrt _motion_ of frames. The objects would remain non-mutated, but the updated information about velocities and motion would be stored in this global cache. It is to be noted that this cache will not really deal much with coordinate systems - since they do not need to update information about motion.
+2. Essentially, it would be a mutable entity to help make the immutable structures work more smoothly with each other. The objects would remain non-mutated, but the updated information about velocities and motion would be stored in this global cache.
 
-The cache would store information about the frame tree (frame-to-frame DCMs, velocities etc) for every tree existing in any given session. The way I see it, every frame initialized as `R = ReferenceFrame('R')` (logically, the root of a frame tree), would create a new 'sub-world' in the 'managed world' framework. As new frames get added to the tree, and their velocity/acceleration information gets updated by the user, the managed world would keep storing the relevant information. This would mean an organized way of caching, instead of simple function memoization.
+3. The cache would store information about the frame tree (frame-to-frame DCMs, origin `Point` locations, etc) for every tree existing in any given session. The way I see it, every frame initialized as `R = ReferenceFrame('R')` (logically, the root of a frame tree), would create a new 'sub-world' in the 'managed world' framework. 
 
-I myself haven't figured out the exact details of this yet, but one thing would have to be ensured -
+4. The information about relative motion that would be updated by the user, would _not_ be stored as a part of the frame tree. We could probably use a memoization framework to store the `(frame1, frame2) : relative vel/accln` pairs of information.
 
-The framework should store only the relevant parts - neither memory nor processing power should be misused.
-
-I may use the caching work Gilbert has been doing for the SymPy core to help me with building this framework.
+Even I have not figured out the complete details of this framework yet, though the basic ideas are clear. I will start planning this out some time in April itself, and put up a blog post about my idea of this design right during the Community bonding period - in the form of handwritten notes, if I have to. I may use the caching work Gilbert has been doing for the SymPy core to help me with building this framework.
 
 # Timeline
 
@@ -184,7 +186,7 @@ _Objectives_-
 
 Read Prasoon's code thoroughly, draw a basic map of all the classes and their API for the entire module. This would ensure that all the future architectural problems, if possible, would be foreseen early and resolved at the design stage itself.
 
-Study the relevant parts of SymPy's core, play around with it to get comfortable with how things are one internally. Figure out the exact details of the 'managed world' system.
+Study the relevant parts of SymPy's core, play around with it to get comfortable with how things are one internally. Figure out the exact details of the 'managed world' system. Write a blog post about this.
 
 This stage may involve getting in touch with Stefan/Prasoon if needed, to clarify any doubts - or with Aaron, if I can't understand something in the core.
 
@@ -198,31 +200,27 @@ Restructure/Refactor and debug Prasoon's code. Make sure that the work is neatly
 
 _Objectives_-
 
+Implement the Dyadic framework, with the Vector framework as a reference.
+
+### Week 4
+
+_Objectives_-
+
 Test the work done so far thoroughly, write proper test cases (some long tests also), to ensure that every boundary case is also accounted for. Debug whenever needed.
 
-Write tutorials and Sphinx docs for Prasoon's work.
+Write tutorials and Sphinx docs for all the code written till now.
 
-### Week 4-6
-
-_Objectives_-
-
-Write the ReferenceFrame + Point code. Assume no caching system (Since it will logically be one layer above the core, and the core should work even without the cache)
-
-Write extensive tests, and documentation.
-
-### MID-TERM EVALUATION
-
-### Week 7
+### Week 5-6
 
 _Objectives_-
 
-Implement the Dyadic framework, with the Vector framework as a reference. Implement all necessary helper functions also. Add tests.
+Start implementing the Reference + Point classes; especially those functionalities that do not require the `World` class. Write function stubs for those that require it. Add tests.
 
-### Week 8-9
+### Week 7-9
 
 _Objectives_-
 
-1. Implement the 'managed world' caching system. Make sure that this gels well with the rest of the system. Do some tests to ensure that timing improves.
+Implement the 'managed world' caching system. Make sure that this gels well with the rest of the system. Write some tests to ensure that the system is foolproof.
 
 ### Week 10-11
 
