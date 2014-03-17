@@ -12,16 +12,21 @@
 * University: Lehigh University, Bethlehem, PA
 * Major: Materials and Mechanical Engineering
 * Current year and expected graduation date: 4th Year, Dec. 2014
-* Degree: PhD
+* Degree: PhD (BS and MS in Physics)
 
 ### Project Proposal Information
-My previous work was focused on Computational Fluid Dynamics and Discrete Phase Modeling. I have some experience on OpenFOAM, which is an open source CFD toolbox written in C++. I am also enthusiastic about coding challenge. I got Bachelor's and Master's degree in Physics.
+My previous work was mainly on Computational Fluid Dynamics and Discrete Phase Modeling using commercial or opensource software like ANSYS, COMSOL, and OpenFOAM. They are very similar as PyDy in the workflow, which includes the geometry meshing, modeling with PDE, and visualization.
 
-Before, when I was preparing for the coding challenge, I used C++ in Visual Studio. Sometimes I use Emacs in Linux. I don't have much experience for making a software package like PyDy, although I know how to code. I was not familiar with software architecture before I studied PyDy. I am not experience with Python, and have just learned it from a tutorial. No need to define variables and use brackets seem cool to me. My previous experience in using ANSYS, COMSOL and OpenFOAM are quite similar as PyDy in several aspects, which include the geometry meshing, modeling with PDE, and visualization. I uploaded my c++ files on GitHub, but that is pretty much all I do with git.
+I am also enthusiastic about coding challenge. When I was preparing for the coding challenge, I used Visual Studio in Windows or Emacs in Linux. I uploaded solutions of about 200 problems written in C++ in GitHub.
+
+PyDy is a good materials for me to learn the software architecture. I am not very experience with Python, but I have learned it from several tutorials. No need to define variables and use brackets seem cool to me.  
 
 ### About the project:
-Based on my background in Physics, Mechanical Engineering and coding, I want to understand PyDy and design several cool examples for demo. 
+Based on my background in Physics, Mechanical Engineering and coding, I want to understand PyDy and design several cool examples for demo. I used Mathematica for projects predicting the transport of species under diffusiophoresis. PyDy has a potential to surpass Mathematica for its open origin, which is quite exciting.
 
 Sincerely, this is the first Open Source project that I am involved. This project is highly related to my background and is a good learning opportunity for me to 'feel' the real software.
 
 I am going to Asia for the whole May. I can still work for 40h/week, but my time zone will change...
+
+### Patch requirement
+I am trying to solve Sympy #7259, but without luck. I will keep working on it.
