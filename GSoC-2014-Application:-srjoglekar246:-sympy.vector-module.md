@@ -124,6 +124,8 @@ The code for the aforementioned class can be seen here - https://github.com/symp
 
 5. Any `ReferenceFrame` initialized like `frame = ReferenceFrame('frame')` would define a new frame tree in the cache - since neither its rotation nor its origin have any relationship with those of some other frame.
 
+6. These classes would also support certain methods that require mutability, like `ReferenceFrame`'s `set_ang_vel`. These would not change the instance itself, but would rather deal with the managed-world/ `World` class instance.
+
 ### IV) Helper functions
 
 The following would be similar in functioning to the corresponding functions implemented in `sympy.physics.vector.functions`. A few of them have been implemented in #2187, others will need to be done afresh.
@@ -164,7 +166,7 @@ Also included would be some basic vector field functions, as in PR #2922.
 
 ### V) The caching/'world' system
 
-The 'managed-world' system (name not finalized yet), would add a level of memoization+structured caching over that part of the `sympy.vector` architecture, that requires mutability. Some points about the implementation of this idea -
+The 'managed-world' system (name not finalized yet), would add a level of memoization+structured caching over the entire `sympy.vector` architecture. In some places, it would allow the module to demonstrate mutability. Some points about the implementation of this idea -
 
 1. The managed world system would be implemented in the form of a `World` class. This would ensure that the entire background framework is explicit, and can be serialized (pickled). We would have helper methods to be able to load a `World` class object, to regenerate the cache/memoization status of a previous session.
 
@@ -262,7 +264,8 @@ This is a rough mock-session with the proposed module. The example has been take
     >>> R.set_ang_vel(N, u1 * L.x + u2 * L.y + u3 * L.z)
     >>> R.set_ang_acc(N, R.ang_vel_in(N).dt(R) + (R.ang_vel_in(N) ^ R.ang_vel_in(N)))
     #Memoize the (frame1, frame2) -> relative vel/accln pairs in the cache
-    #A different cache for relative velocities and relative acclns
+    #A different part of the World class instance would store the info
+    #for relative velocities and relative acclns
     #Now the part that changes - regarding Points
     >>> C = N.origin.locatenew('C', locate_type = 'Vel', locate_amount = u4 * L.x + u5 * (Y.z ^ L.x) + u6 * Y.z)
     #C is a new point thats returned. The user _does not_ initialize points as p = Point('P')
