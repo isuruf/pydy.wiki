@@ -23,7 +23,7 @@ love to contribute to the development and improvement of this system.
 The code provided in `sympy.physics.mechanics` currently makes it very easy to
 generate the equations of motion (EOM) for the dynamics of rigid, multibody systems.
 However, these EOM are typically nonlinear in nature, and can be quite lengthy.
-For analysis, linearizing the equations about equilibrium points, or varying states
+For analysis, linearizing the equations about equilibrium points, or trajectories
 is desired. Linearized equations are exceptionally useful because:
 
 - They reduce the computational complexity of analysis and simulation
@@ -50,11 +50,15 @@ of equations correctly, in a way transparent to the user.
 
 The project would comprise of the development of three things:
 
-**1.) A Linearization Function**
+1.) A linearization function for general problems with/without constraints
+2.) `linearized_eom` methods for "pre-linearizing" the EOM for `KanesMethod` and `LagrangesMethod`
+3.) Code generation capabilities for fast numerical evaluation of the linearized EOM
+
+### 1.) A Linearization Function
 
 A `linearize` function will be developed. It will work much like the current `solve`
 function does, having multiple sub methods and control paths for different system
-types. It be able to handle the following system types:
+types. It should be able to handle the following system types:
 
 1. Unconstrained systems
 
@@ -72,23 +76,25 @@ types. It be able to handle the following system types:
     In general, the EOM shouldn't need to be presented in this form to be properly linearized, and in many
     cases it may be easier to solve for a different form. For example, the derived EOM may be found as
     `M*Derivative(x, t) = F`. For large systems, the symbolic inversion of `M` into 
-    `Derivative(x,t) = M.inv()*F` would be time consuming. Thus, it would be desirable to develop a robust
-    linearization method that could handle this case, as well as many other different forms.
+    `Derivative(x,t) = M.inv()*F` would be time consuming. Common forms are:
+
+    - M(q)q'' = f(q, q', t)
+    - f(q, q', t) = 0
+    - dx = f(x, u, t) 
+
+    A fallback may also be implemented, to attempt to bring systems of equations
+    not input into these forms into one of the above. This would allow this function
+    to be used in places other than `sympy.physics.mechanics`.
+
 
 5. Linearization about subsets of the state vector [4]
    
     In some cases, linearization about just a subset of a state vector, or about a user defined state
-    vector that differs from the internal model state held in sympy may be desirable. For example, suppose
-    the EOM were derived in terms of x and y coordinates, but the user would like to linearize about the
-    state vector `Matrix([rho, theta])`, where `rho = sqrt(x**2 + y**2` and `theta = atan2(y, x)`.
-    Methods for linearization about state vector subsets, and transformed states are discussed in [4].
+    vector that differs from the internal model state held in sympy may be desirable. for example, suppose
+    the eom were derived in terms of x and y coordinates, but the user would like to linearize about the
+    state vector `matrix([rho, theta])`, where `rho = sqrt(x**2 + y**2)` and `theta = atan2(y, x)`.
+    methods for linearization about state vector subsets, and transformed states are discussed in [4].
 
-6. Piecewise Nonlinearities
-    
-    A real world example of these would be motion constraints due to collisions. Consider for example the
-    EOM for a bouncing ball. The force acting on the ball from the floor is a piecewise nonlinear function,
-    as it changes discretely depending on if the ball is currently making contact. These may be difficult
-    to generalize for, and some research would need to be done to handle these properly in a robust manner.
 
 The call signature will be similar to:
 
@@ -132,7 +138,50 @@ u would be returned:
 
 `A, B, x, u = linearize(expression, state_space=True)`
 
-**2.) Linearization methods**
+#### Implementation Design
+
+The above functionality would be implemented as a class `Linearizer` with a function
+`linearize` as a wrapper that initializes a Linearizer object, performs the 
+calculations, and returns the results. This modular design should allow the 
+addition of new functionality without the need to significantly modify the 
+old code. The `Linearizer` class would provide the main functionality, and would
+have an init like:
+
+`linearizer = Linearizer(expression, q, *args, **kwargs)`
+
+The main method is then `Linearizer.linearize_about(q_eq, *args, **kwargs)`, 
+which would handle the calculations. There are 3 ways I can think of using this 
+class:
+
+1.) Linearizer class has submethods for each type. New types could be added with 
+new submethods, and a control path in `linearize_about` that would result in 
+calling that submethod.
+
+2.) Linearizer class would be a base class, and special types would subclass it, 
+and modify `linearize_about` to add the required functionality.
+
+3.) Linearizer class would be an intermediate form, and each system type would 
+be transformed to fit the data structure. `linearize_about` could then be used 
+for all types without modification.
+
+Choice 1 would result in fewer classes, but possibly a more complicated code base. 
+With generality in mind, choice 2 could be implemented using only a couple classes 
+to cover the major types. Choice 3, while desirable, would likely result in a 
+complicated codebase due to the wide variance of system types. With this in mind,
+choice 2 will be initially pursued, but may change as implementation details require.
+The basic workflow would then be:
+
+```# Generate systems of equations first
+   # Initialize a linearizer object
+   # q is a vector containing all the state variables
+   linearizer = Linearizer(expression, q)
+   # Perform the actual linearization
+   # q_eq is a vector containing the values or dummy symbols
+   # for the states at the equilibrium point or trajectory
+   linearized_eom = linearizer.linearize_about(q_eq)
+```
+
+#### Addition of Linearization Class Methods
 
 Currently the `KanesMethod` class has a `linearize` method. This will be refactored
 to call out to the general `linearize` function. As the `KanesMethod` object should
@@ -141,32 +190,68 @@ could be passed to the function.
 
 A `linearize` method will also be added to the `LagrangesMethod` class.
 
-**3.) Linearized EOM Generation**
+### 2.) Linearized EOM Generation
 
-A `linearized_eom` method will be added to the `KanesMethod` and `LagrangesMethod`
+A `linearized\_eom` method will be added to the `KanesMethod` and `LagrangesMethod`
 classes. This will start the linearization process before the EOM are fully solved for.
 This will reduce computation time due to the simpler equations, and should result in 
 similar equations to linearizing the fully solved nonlinear EOM.
 
-*Note that the previously described interface is only a rough model, and will most likely
-change as problems are encountered. The basic functionality though should remain consistent
-with the above description.*
+### 3.) Code Generation
 
-If time permits, the following will also be implemented:
+One potential use of the linearization functionality would be to solve for a 
+linearized system of equations about a general equilibrium point, and then 
+generate code to run simulations based off of that. For this system to work, the 
+`pydy-code-gen` or `sympy.utilities.codegen` module will need to be improved to 
+better handle the matrix operations used in calculations for linear systems. Some
+discussion will have to be had to determine the proper repo location for this
+code.
 
-**1.) Improved Code Generation for Linear Systems**
+The main functionality will be a function for generating the numeric code. 
+The call string will be similar to:
 
-  One potential use of the linearization functionality would be to solve for a linearized system of
-  equations about a general equilibrium point, and then generate code to run simulations based off of
-  that. For this system to work, the `sympy.utilities.codegen` or `pydy-code-gen` module will need 
-  to be improved to better handle the matrix operations used in calculations for linear systems.
+```generate_linear_ode_function(A, B, x, u, constants, generator='lambdify')```
 
-**2.) Improve EOM Efficiency of Symbolic Derivation**
+where A, B, x, and u are the output of the `linearize` function, constants is a
+tuple of system constants, and generator is a kwarg which specifies generator
+that will produce the output. Currently in the `pydy-code-gen` repo generators
+for Cython, Theano, and lambdify are created. Ideally there'd be one for C
+and Fortran as well. This could tie in the with the code in `sympy.utilities.codegen`,
+which already provides some of this functionality. The output of this function is
+a python callable of the form:
 
-  As discussed in [this example](http://nbviewer.ipython.org/github/jcrist/pydy_examples/blob/master/differential_drive/Differential%20Drive.ipynb), the derivation of EOM can be time consuming, and often
-  rather lengthy expressions. Possible speed improvements can come from fixes to the differentiation
-  routines, as well as the simplification routines. Further, changes in the derivation algorithm may
-  allow for equation simplification along the way, resulting in a simpler final output.
+`f(x, u, t)`
+
+which returns the value of the right hand side of the ode. This can then be used in
+numerical integration routines for simulation.
+
+#### Implementation details:
+
+Support for code generation in Cython, Theano, and lambdify as backends will be 
+the first goal. After that, `sympy.utilities.autowrap`, FORTRAN, and C, and numba
+will be implemented. Additional support for calling lapack, eigen, or other numerical
+libraries from the generated Cython code for faster response will also be investigated.
+
+
+**If time permits, the following will also be implemented:**
+
+**1.) Improve EOM Efficiency of Symbolic Derivation**
+
+  As discussed in [this example](http://docs.sympy.org/dev/modules/physics/mechanics/bicycle_example.html), 
+  the derivation of EOM can be time consuming, and often results in rather 
+  lengthy expressions. Possible speed improvements can come from fixes to the 
+  differentiation routines, as well as the simplification routines. Further, 
+  changes in the derivation algorithm may allow for equation simplification 
+  along the way, resulting in a simpler final output.
+
+**2.) Piecewise Nonlinearities**
+    
+  A real world example of these would be motion constraints due to collisions. 
+  Consider for example the EOM for a bouncing ball. The force acting on the ball 
+  from the floor is a piecewise nonlinear function, as it changes discretely 
+  depending on if the ball is currently making contact. These may be difficult 
+  to generalize for, and some research would need to be done to handle these 
+  properly in a robust manner.
 
 ## Timeline
 
@@ -179,17 +264,17 @@ was never taught during my graduate multibody dynamics course, as most work focu
 on Lagrange's Method and Hamiltonian Mechanics.
 
 Read through the current methods for generating EOM in using both Kanes and Lagranges
-methods. This will be beneficial later on when implementing the `linearized_eom`
+methods. This will be beneficial later on when implementing the ```linearized_eom```
 methods.
 
-### Week 1-2
+### Week 1
 
 Develop a set of benchmark tests of nonlinear and linearized EOM. These will be
 used to validate the code produced. Possible benchmarks include a Rolling Disk
 with dependent velocities and coordinates, as well as the Whipple Bicycle Model [2].
 
 
-### Week 3
+### Week 2
 
 Refactor the current `KanesMethod.linearize` code into a separate function.
 Simplify the control flow of the function to reduce complexity, and pull common
@@ -201,27 +286,27 @@ A pull request can then be sent in to use this refactored code. The benefit of
 this method is that as more system cases are added, additional PRs can be sent,
 avoiding a "code-dump" at the end of the semester.
 
-### Week 4
+### Week 3
 
 Research general linearization methods (some work has been done on this already,
 the methods proposed in [1], [3] and [4] look promising). Plan out the interface and 
 control flow for `linearize`.
 
-### Week 5-6
+### Week 4-5
 
 Implement unconstrained, holonomic, and non-holonomic constraint linearization
 procedures. Test using EOM generated by Lagranges and Kanes method using the
 benchmarks.
 
-### Midterm Evaluation
-
-### Week 7
+### Week 6
 
 Finish up the work from weeks 5 and 6 (if any). Implement class methods in 
 `KanesMethod` and `LagrangesMethod` for linearization, calling out to the 
 `linearize` function with hints. Develop tests and examples for documentation.
 
-### Week 8-10
+### Midterm Evaluation
+
+### Week 7-9
 
 Add a method to `KanesMethod` and 'LagrangesMethod' that linearizes the equations 
 before solving for the EOM. This should result in a faster solution time, as 
@@ -229,10 +314,19 @@ well as similiar results to the "post-linearization" approach. Methods for accom
 this are discussed in detail in [5] (Kane's Method), and [6] (Lagrange's Method).
 The results will be tested for accuracy with the benchmarks.
 
-### Week 11-12
+### Week 10-11
 
-Improve algorithm speed and quality. Solving for the EOM of complicated systems currently
-can take some time. A "pre-linearized" approach should speed this up considerably.
+Implement the code generation capability. Benchmark against non-linear equations for the same
+problem. Ideally, the linearized code should run more efficiently. Create an example
+demonstrating the workflow for linearizing the EOM, and generating the code. Benchmark
+the different code-gen backends, and provide some documentation as to why a user would
+choose one over the other.
+
+### Week 12
+
+If previous goals aren't accomplished, this will be a "buffer week" to finish them
+up. Otherwise, work will be done on improving algorithm speed and quality. 
+Solving for the EOM of complicated systems currently can take some time. 
 Possible speed improvements can come from fixes to the differentiation routines,
 as well as the simplification routines. 
 
@@ -243,7 +337,10 @@ to be human readable.
 
 Finish adding tests and documentation for the new features. An example showing the workflow,
 starting with EOM derivation, and ending with linearization, as well as one doing
-pre-linearization for comparison will be added.
+pre-linearization for comparison will be added. Note that this will be done in process
+along the way, and additions to the the documentation and tests will be sent in with
+each pull request. This final week is just to ensure the new features are finished and
+well documented.
 
 ## Programming Background
 
@@ -277,12 +374,20 @@ for Pydy/Sympy.physics.mechanics.
   which dealt with the color printing of vectors and dyadics in the mechanics
   module.
 
-**Waiting Approval:**
-
 - [PR 2987](https://github.com/sympy/sympy/pull/2987):
 
-  Added `use_array` kwarg in `lambdify` to allow conversion into numpy arrays
+  Added ```use_array``` kwarg in `lambdify` to allow conversion into numpy arrays
   instead of matrices
+
+- [PR 18](https://github.com/pydy/pydy_examples/pull/18): 
+
+  Added an example for using sympy mechanics to solve for the equations of 
+  motion of a differential drive robot using `LagrangesMethod`. 
+  As most examples in the codebase are about using `KanesMethod`, 
+  i feel this is a valuable contribution.
+
+**Waiting Approval:**
+
 
 - [PR 7253](https://github.com/sympy/sympy/pull/7253):
 
@@ -291,16 +396,16 @@ for Pydy/Sympy.physics.mechanics.
 
 - [PR 7252](https://github.com/sympy/sympy/pull/7252):
 
-  Refactored `KanesMethod._mat_inv_mul` into a separate function, and modified
+  Refactored ```KanesMethod._mat_inv_mul``` into a separate function, and modified
   the code in `LagrangesMethod.rhs` to use it. This made the two classes consistent
   with each other, providing a more uniform interface.
 
-**In Progress:**
+- [PR 7293](https://github.com/sympy/sympy/pull/7293):
 
-- An [example](https://github.com/jcrist/pydy_examples/tree/master/differential_drive)
-  for using Sympy mechanics to solve for the equations of motion of a differential
-  drive robot using `LagrangesMethod`. As most examples in the codebase are about
-  using `KanesMethod`, I feel this is a valuable contribution.
+  Changes `lambdify` to support numpy arrays as default. Adds support for
+  lambdification of `MatrixSymbol`, and uses numpy's `dot` for matrix multiplication.
+  This fixes [Issue 7284](https://github.com/sympy/sympy/issues/7284). 
+
 
 References
 ----------
