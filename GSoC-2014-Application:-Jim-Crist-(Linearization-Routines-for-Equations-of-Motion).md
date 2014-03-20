@@ -50,9 +50,11 @@ of equations correctly, in a way transparent to the user.
 
 The project would comprise of the development of three things:
 
-1.) A linearization function for general problems with/without constraints
-2.) `linearized_eom` methods for "pre-linearizing" the EOM for `KanesMethod` and `LagrangesMethod`
-3.) Code generation capabilities for fast numerical evaluation of the linearized EOM
+**1.) A linearization function for general problems with/without constraints**
+
+**2.) `linearized_eom` methods for "pre-linearizing" the EOM for `KanesMethod` and `LagrangesMethod`**
+
+**3.) Code generation capabilities for fast numerical evaluation of the linearized EOM**
 
 ### 1.) A Linearization Function
 
@@ -85,7 +87,6 @@ types. It should be able to handle the following system types:
     A fallback may also be implemented, to attempt to bring systems of equations
     not input into these forms into one of the above. This would allow this function
     to be used in places other than `sympy.physics.mechanics`.
-
 
 5. Linearization about subsets of the state vector [4]
    
@@ -171,14 +172,15 @@ complicated codebase due to the wide variance of system types. With this in mind
 choice 2 will be initially pursued, but may change as implementation details require.
 The basic workflow would then be:
 
-```# Generate systems of equations first
-   # Initialize a linearizer object
-   # q is a vector containing all the state variables
-   linearizer = Linearizer(expression, q)
-   # Perform the actual linearization
-   # q_eq is a vector containing the values or dummy symbols
-   # for the states at the equilibrium point or trajectory
-   linearized_eom = linearizer.linearize_about(q_eq)
+```python
+# Generate systems of equations first
+# Initialize a linearizer object
+# q is a vector containing all the state variables
+linearizer = Linearizer(expression, q)
+# Perform the actual linearization
+# q_eq is a vector containing the values or dummy symbols
+# for the states at the equilibrium point or trajectory
+linearized_eom = linearizer.linearize_about(q_eq)
 ```
 
 #### Addition of Linearization Class Methods
@@ -192,7 +194,7 @@ A `linearize` method will also be added to the `LagrangesMethod` class.
 
 ### 2.) Linearized EOM Generation
 
-A `linearized\_eom` method will be added to the `KanesMethod` and `LagrangesMethod`
+A `linearized_eom` method will be added to the `KanesMethod` and `LagrangesMethod`
 classes. This will start the linearization process before the EOM are fully solved for.
 This will reduce computation time due to the simpler equations, and should result in 
 similar equations to linearizing the fully solved nonlinear EOM.
@@ -233,7 +235,7 @@ will be implemented. Additional support for calling lapack, eigen, or other nume
 libraries from the generated Cython code for faster response will also be investigated.
 
 
-**If time permits, the following will also be implemented:**
+### If time permits, the following will also be implemented:
 
 **1.) Improve EOM Efficiency of Symbolic Derivation**
 
