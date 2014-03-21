@@ -108,7 +108,7 @@ types. It should be able to handle the following system types:
     to be used in places other than `sympy.physics.mechanics`.
 
 5. Linearization about subsets of the state vector [4]
-   
+
     In some cases, linearization about just a subset of a state vector, or about a user defined state
     vector that differs from the internal model state held in sympy may be desirable. for example, suppose
     the eom were derived in terms of x and y coordinates, but the user would like to linearize about the
@@ -173,14 +173,14 @@ The main method is then `Linearizer.linearize_about(q_eq, *args, **kwargs)`,
 which would handle the calculations. There are 3 ways I can think of using this 
 class:
 
-1.) Linearizer class has submethods for each type. New types could be added with 
+1. Linearizer class has submethods for each type. New types could be added with 
 new submethods, and a control path in `linearize_about` that would result in 
 calling that submethod.
 
-2.) Linearizer class would be a base class, and special types would subclass it, 
+2. Linearizer class would be a base class, and special types would subclass it, 
 and modify `linearize_about` to add the required functionality.
 
-3.) Linearizer class would be an intermediate form, and each system type would 
+3. Linearizer class would be an intermediate form, and each system type would 
 be transformed to fit the data structure. `linearize_about` could then be used 
 for all types without modification.
 
