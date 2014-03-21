@@ -16,6 +16,25 @@ python tool, and then develop a controller using `python-control`. I find it exc
 that most of my work can be done using such excellent open source tools, and would
 love to contribute to the development and improvement of this system.
 
+## Programming Background
+
+I have been coding in Python for ~4 years. I also have experience in C++, C,
+Matlab, and recently Julia. I worked as a Python developer for Seagate for
+a summer, developing interfaces to manufacturing and test log tools, as well
+as implementing a real-time data analysis application.
+
+As mentioned in my bio, I use the scientific python stack heavily in my research.
+A project I am currently developing uses python and a usb microcontroller to 
+implement an open-source data acquisition device. Python is used to generate 
+the run-time code for the microcontroller (data acquisition routines, controller
+calculations, etc...). Data is then streamed from the microcontroller via USB
+to the computer, where a python script runs real-time analytics and plots
+the data using `pyqtgraph`. The goal is to eventually produce a fairly full-
+featured alternative to LABVIEW or Matlab's xPC Target.
+
+I'm just getting started with version control, but am slowly becoming comfortable
+with git and the general github workflow.
+
 # The Project
 
 ## Overview
@@ -257,7 +276,9 @@ libraries from the generated Cython code for faster response will also be invest
 
 ## Timeline
 
-Below is a proposed timeline for this project.
+Below is a proposed timeline for this project. Note that these are conservative time
+estimates, to ensure everything gets done. I plan to work 40 hrs/week for the entire
+code period.
 
 ### Community Bonding Period
 
@@ -308,6 +329,9 @@ Finish up the work from weeks 5 and 6 (if any). Implement class methods in
 
 ### Midterm Evaluation
 
+At this point the code for `linearize` as well as the class methods for
+`KanesMethod` and `LagrangesMethod` should be complete, tested, and documented.
+
 ### Week 7-9
 
 Add a method to `KanesMethod` and 'LagrangesMethod' that linearizes the equations 
@@ -344,29 +368,23 @@ along the way, and additions to the the documentation and tests will be sent in 
 each pull request. This final week is just to ensure the new features are finished and
 well documented.
 
-## Programming Background
+### Final Evaluation
 
-I have been coding in Python for ~4 years. I also have experience in C++, C,
-Matlab, and recently Julia. I worked as a Python developer for Seagate for
-a summer, developing interfaces to manufacturing and test log tools, as well
-as implementing a real-time data analysis application.
+At this point, the following should have been accomplished:
 
-As mentioned in my bio, I use the scientific python stack heavily in my research.
-A project I am currently developing uses python and a usb microcontroller to 
-implement an open-source data acquisition device. Python is used to generate 
-the run-time code for the microcontroller (data acquisition routines, controller
-calculations, etc...). Data is then streamed from the microcontroller via USB
-to the computer, where a python script runs real-time analytics and plots
-the data using `pyqtgraph`. The goal is to eventually produce a fairly full-
-featured alternative to LABVIEW or Matlab's xPC Target.
+1.) Linearization Routine (`linearize` function and `Linearizer` class)
+2.) Pre-solution linearization routines (`linearized_eom` class methods)
+3.) Code generation for linearized equations (`generate_linear_ode_function`)
+4.) Documentation, testing, and examples
 
-I'm just getting started with version control, but am slowly becoming comfortable
-with git and the general github workflow.
+### After GSoC
+
+As I use this software regularly in both my coursework and research, I plan on 
+staying an active member of the community, and to help improve its capabilities.
 
 ## Patch requirement
 
-I have submitted several patches to Sympy, and am working on an example
-for Pydy/Sympy.physics.mechanics.
+I have submitted several patches to Sympy, as well as an example to PyDy:
 
 **Merged:**
 
@@ -383,13 +401,12 @@ for Pydy/Sympy.physics.mechanics.
 
 - [PR 18](https://github.com/pydy/pydy_examples/pull/18): 
 
-  Added an example for using sympy mechanics to solve for the equations of 
+  Added an example to PyDy for using sympy mechanics to solve for the equations of 
   motion of a differential drive robot using `LagrangesMethod`. 
   As most examples in the codebase are about using `KanesMethod`, 
   i feel this is a valuable contribution.
 
 **Waiting Approval:**
-
 
 - [PR 7253](https://github.com/sympy/sympy/pull/7253):
 
@@ -406,6 +423,7 @@ for Pydy/Sympy.physics.mechanics.
 
   Changes `lambdify` to support numpy arrays as default. Adds support for
   lambdification of `MatrixSymbol`, and uses numpy's `dot` for matrix multiplication.
+  Also added support for matrix inversion and transpose.
   This fixes [Issue 7284](https://github.com/sympy/sympy/issues/7284). 
 
 
