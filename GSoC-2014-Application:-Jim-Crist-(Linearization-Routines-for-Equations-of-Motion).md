@@ -218,6 +218,12 @@ classes. This will start the linearization process before the EOM are fully solv
 This will reduce computation time due to the simpler equations, and should result in 
 similar equations to linearizing the fully solved nonlinear EOM.
 
+The methods for doing this are specific to the method used to derive the EOM. Kane discusses
+how to do this for Kane's Method in [5]. Methods for Lagrange's Method are discussed in [6].
+Both basically amount to applying the linearization routine at a certain point resulting a system
+of matrix equations. These can then be rearranged using linear algebra to get the results in the final
+form.
+
 ### 3.) Code Generation
 
 One potential use of the linearization functionality would be to solve for a 
