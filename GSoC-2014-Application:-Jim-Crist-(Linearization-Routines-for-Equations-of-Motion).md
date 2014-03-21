@@ -107,15 +107,6 @@ types. It should be able to handle the following system types:
     not input into these forms into one of the above. This would allow this function
     to be used in places other than `sympy.physics.mechanics`.
 
-5. Linearization about subsets of the state vector [4]
-
-    In some cases, linearization about just a subset of a state vector, or about a user defined state
-    vector that differs from the internal model state held in sympy may be desirable. for example, suppose
-    the eom were derived in terms of x and y coordinates, but the user would like to linearize about the
-    state vector `matrix([rho, theta])`, where `rho = sqrt(x**2 + y**2)` and `theta = atan2(y, x)`.
-    methods for linearization about state vector subsets, and transformed states are discussed in [4].
-
-
 The call signature will be similar to:
 
 `linearize(expression, *args, **kwargs)`
@@ -280,6 +271,13 @@ libraries from the generated Cython code for faster response will also be invest
   to generalize for, and some research would need to be done to handle these 
   properly in a robust manner.
 
+**3.) Linearization about subsets of the state vector**
+    In some cases, linearization about just a subset of a state vector, or about a user defined state
+    vector that differs from the internal model state held in sympy may be desirable. for example, suppose
+    the eom were derived in terms of x and y coordinates, but the user would like to linearize about the
+    state vector `matrix([rho, theta])`, where `rho = sqrt(x**2 + y**2)` and `theta = atan2(y, x)`.
+    methods for linearization about state vector subsets, and transformed states are discussed in [4].
+
 ## Timeline
 
 Below is a proposed timeline for this project. Note that these are conservative time
@@ -379,8 +377,11 @@ well documented.
 At this point, the following should have been accomplished:
 
 1.) Linearization Routine (`linearize` function and `Linearizer` class)
+
 2.) Pre-solution linearization routines (`linearized_eom` class methods)
+
 3.) Code generation for linearized equations (`generate_linear_ode_function`)
+
 4.) Documentation, testing, and examples
 
 ### After GSoC
