@@ -69,11 +69,11 @@ of equations correctly, in a way transparent to the user.
 
 The project would comprise of the development of three things:
 
-**1.) A linearization function for general problems with/without constraints**
+1. A linearization function for general problems with/without constraints
 
-**2.) `linearized_eom` methods for "pre-linearizing" the EOM for `KanesMethod` and `LagrangesMethod`**
+2. `linearized_eom` methods for "pre-linearizing" the EOM for `KanesMethod` and `LagrangesMethod`
 
-**3.) Code generation capabilities for fast numerical evaluation of the linearized EOM**
+3. Code generation capabilities for fast numerical evaluation of the linearized EOM
 
 ### 1.) A Linearization Function
 
