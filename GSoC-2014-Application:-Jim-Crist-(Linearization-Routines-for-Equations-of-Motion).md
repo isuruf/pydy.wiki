@@ -272,6 +272,7 @@ libraries from the generated Cython code for faster response will also be invest
   properly in a robust manner.
 
 **3.) Linearization about subsets of the state vector**
+
     In some cases, linearization about just a subset of a state vector, or about a user defined state
     vector that differs from the internal model state held in sympy may be desirable. for example, suppose
     the eom were derived in terms of x and y coordinates, but the user would like to linearize about the
