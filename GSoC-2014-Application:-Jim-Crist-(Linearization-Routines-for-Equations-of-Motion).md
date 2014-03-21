@@ -273,11 +273,11 @@ libraries from the generated Cython code for faster response will also be invest
 
 **3.) Linearization about subsets of the state vector**
 
-    In some cases, linearization about just a subset of a state vector, or about a user defined state
-    vector that differs from the internal model state held in sympy may be desirable. for example, suppose
-    the eom were derived in terms of x and y coordinates, but the user would like to linearize about the
-    state vector `matrix([rho, theta])`, where `rho = sqrt(x**2 + y**2)` and `theta = atan2(y, x)`.
-    methods for linearization about state vector subsets, and transformed states are discussed in [4].
+  In some cases, linearization about just a subset of a state vector, or about a user defined state
+  vector that differs from the internal model state held in sympy may be desirable. for example, suppose
+  the eom were derived in terms of x and y coordinates, but the user would like to linearize about the
+  state vector `matrix([rho, theta])`, where `rho = sqrt(x**2 + y**2)` and `theta = atan2(y, x)`.
+  methods for linearization about state vector subsets, and transformed states are discussed in [4].
 
 ## Timeline
 
