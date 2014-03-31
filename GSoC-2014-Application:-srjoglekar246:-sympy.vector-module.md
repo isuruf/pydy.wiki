@@ -275,6 +275,37 @@ This is a rough mock-session with the proposed module. The example has been take
     #The above methods use the information stored in the Point instances, with the World cache
     #(the link to which is provided since C is located wrt N's origin)
 
+Lets try another simple vector math problem - involving only coordinate systems and vectors, no motion functionality.
+
+Consider this problem: OABC is any quadrilateral in 3D space. P is the midpoint of OA, Q is the midpoint of AB, R is the midpoint of BC and S is the midpoint of OC. Prove that PQ is parallel to SR
+
+    #Define a coordinate system
+    >>> Sys = CoordSysRect('Sys')
+    #Point O of the quadrilateral can be defined as the origin of Sys, without loss of generality
+    >>> O = Sys.origin()
+    #Since O is a Point defined wrt a coordinate system(which will be stationary) and not a frame, its motion/velocity-setting methods will return an error if called
+    #Now define point A wrt O
+    >>> a1, a2, a3 = symbols('a1 a2 a3')
+    >>> A = O.locatenew(locate_type='vect', locate_amount=[Sys, a1*Sys.x + a2*Sys.y + a3*Sys.z])
+    #Similarly define points B and C
+    #P is the midpoint of OA
+    #You could define it wrt O
+    >>> P = O.locatenew(locate_type='vect', locate_amount=[Sys, A.pos_from(O) + (B.pos_from(A) / 2)])
+    #Or wrt A
+    >>> P = A.locatenew(locate_type='vect', locate_amount=[Sys, (B.pos_from(A) / 2)])
+    #Another form of API I plan to support
+    >>> P = A.locatenew(locate_type='coord', locate_amount=[(b1-a1)/2, (b2-a2)/2, (b3-a3)/2])
+    #Similarly define points Q, R and S
+    >>> PQ = Q.pos_from(P)
+    >>> PQ.__class___
+    <class 'sympy.vector.vector.VectorAdd'>
+    >>> SR = R.pos_from(S)
+    >>> cross(PQ, SR)
+    0
+    >>> PQ.cross(SR) == Vector(0)
+    True
+    #Vector(0) would define a zero vector
+
 #Notes
 
 1. If my timeline gets speeded up, I would like to start implmenting basic electrostatics code (which is currently based on `sympy.physics.vector` in one of my branches) using the new framework.
