@@ -14,3 +14,5 @@ This page is created to mark the roadmap for `pydy.viz` sub-module.
     - Automated doc tests for benchmark problems included in `pydy.examples`.
     - Writing a specification for the workflow involved in writing pydy examples and testing benchmark problems.
 
+4. JS Numerical Integrator
+    - In case simulations of complex systems are running real slow(we don't know that yet), such that they are unable to support realtime animations, we can move ahead to create our own javascript integrator, which is possible fast enough for generating numerical data and the data can be rendered in realtime, or nearly realtime.
