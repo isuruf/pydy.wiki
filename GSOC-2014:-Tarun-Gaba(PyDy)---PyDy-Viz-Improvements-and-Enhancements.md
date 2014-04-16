@@ -29,10 +29,9 @@ PyDy-Viz is currently a simple visualizing app, which takes simulation data from
 The main aim of this project is to improve PyDy-Viz from a simple visualizing application to an advanced analysis tool for dynamics systems. 
 
 This would be accomplished by:
- - Developing a Javascript based numerical integrator for PyDy-Viz.
- - Providing support for external packages(like IPython and MGView).
- - Extending all pydy examples to include visualizations and animations.
-
+ - Providing support for IPython notebooks using the new IPython2.0 widget functionality. 
+ - Improving upon current pydy examples to include visualizations (wherever feasible) and create an interactive gallery for examples, which will be hosted on pydy website (very similar to matplotlib gallery).
+- writing a browser based generic visualizer,  which should be able to run visualizations using simulation data from multiple dynamic engines, including pydy. 
 In addition, the project also aims to provide some features and enhancements to the existing PyDy-Viz code.
  
 This would be accomplished by adding some relevant modules on both Python side and javascript side.
