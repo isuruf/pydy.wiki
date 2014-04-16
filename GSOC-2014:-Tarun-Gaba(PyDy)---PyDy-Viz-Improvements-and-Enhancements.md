@@ -1,6 +1,6 @@
 #AIM:#
 
-To develop a fast javascript based numerical integration module, provide support for external packages(IPython and MGView) and provide certain feature enhancements(suggested by users) for PyDy-Viz.
+To provide support for IPython notebooks, improve upon pydy examples (and create an interactive gallery) and write a generic visualizer for dynamic engines.Also, provide certain feature enhancements(suggested by users) for PyDy-Viz.
 
 ##Name and Contact Info:##
 
