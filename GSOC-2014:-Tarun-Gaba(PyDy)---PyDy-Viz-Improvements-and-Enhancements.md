@@ -53,8 +53,8 @@ https://github.com/sympy/sympy/pull/1958
 https://github.com/sympy/sympy/pull/1296
  
 ##Utility:##
- 
-Currently PyDy uses numerical integrators from external tools(SciPy etc.). A built-in numerical integrator designed specifically for PyDy would be more powerful and since it would be developed in Javascript, it would be comparatively faster too. It would also allow rerunning of simulations, while changing parameters in the GUI itself, since integration part would be done by Javascript code.
+
+ A browser based generic visualizer will be able to generate visualizations from numerical simulation data generated from fynamics engines (including pydy and Motion Genesis) irrespective of whether the data is generated from which engine. It will also be compatible with all platforms (being browser based).
 
 IPython is developing as a powerful package for carrying out Python based research and analysis work. IPython notebooks are preferably used in scientific community now for their analysis and research work. Providing support for IPython, it would be much convenient to use PyDy-Viz and its GUI interface, inside the notebooks itself.
 
