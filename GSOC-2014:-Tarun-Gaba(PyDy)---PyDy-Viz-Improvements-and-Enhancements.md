@@ -31,7 +31,7 @@ The main aim of this project is to improve PyDy-Viz from a simple visualizing ap
 This would be accomplished by:
  - Providing support for IPython notebooks using the new IPython2.0 widget functionality. 
  - Improving upon current pydy examples to include visualizations (wherever feasible) and create an interactive gallery for examples, which will be hosted on pydy website (very similar to matplotlib gallery).
-- writing a browser based generic visualizer,  which should be able to run visualizations using simulation data from multiple dynamic engines, including pydy. 
+ - writing a browser based generic visualizer,  which should be able to run visualizations using simulation data from multiple dynamic engines, including pydy. 
 In addition, the project also aims to provide some features and enhancements to the existing PyDy-Viz code.
  
 This would be accomplished by adding some relevant modules on both Python side and javascript side.
