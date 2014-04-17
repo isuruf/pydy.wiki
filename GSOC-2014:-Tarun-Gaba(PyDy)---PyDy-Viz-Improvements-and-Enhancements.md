@@ -43,9 +43,7 @@ I am currently pursuing my Bachelors in Technology(Part 4), from Metallurgical E
 I had participated in GSoC 2013, in which I had worked on pydy-viz. pydy-viz is a visualization module for PyDy. The project involved use of Python, as well as Javascripts/HTML/css for visualizing dynamics systems in a browser based UI. 
 
 I have sufficient knowledge of IPython and its kernel structure, to be able to accomplish the deliverables. 
-
-I have also done a 3 credit course on "Introductory Methods on Numerical Analysis". I have some knowledge of solving ODE's using numerically, which I would brush up during the community bonding period.
-
+ 
 `pydy-viz` is hosted here: https://github.com/pydy/pydy-viz
 
 I have also been patched for SymPy, where the symbolic mechanics code of PyDy is currently hosted. Here are the links to the PR:
