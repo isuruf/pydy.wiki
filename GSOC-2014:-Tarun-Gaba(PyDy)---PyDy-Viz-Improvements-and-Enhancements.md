@@ -67,17 +67,17 @@ The Project is sub-divided into following parts:
 
 **A browser based generic Visualizer:**
 
-This part will span about four weeks, and It would focus on writing a generic visualizer for dynamics systems. The visualizer should ideally be able to generate visualizations for all dynamics engines, and should be independent of which dynamics engine is used for generating data.
+This part will span about four weeks, and It would focus on writing a generic visualizer for dynamics systems. The visualizer should ideally be able to generate visualizations for all dynamics engines, and should be independent of which dynamics engine is used for generating data. The visualizer should also have provision for relevant widgets to allow changing the simulation parameters, send the new(changed) parameters to the dynamics engine(running in the backend) and run visualization for the changed parameters.
 
 **Support for IPython notebooks:**
 
-This part will span about another four weeks. It will be focused on writing a UI compatible with IPython2.0's new Javascript widgets feature. In addition to rendering the visualizations inside the notebook, the new UI should be able to change the system parameters and rerun the simulations using the javascript numerical integration module, and render the new results.
+This part will span about another four weeks. It will be focused on writing a UI compatible with IPython2.0's new Javascript widgets feature. In addition to rendering the visualizations inside the notebook, the new UI should be able to change the system parameters and rerun the simulations using the javascript numerical integration module, and render the new results. A call to `scene.display()` should open an output cell
 
 
 
 **Enabling visualizations in all pydy examples:**
 
-It will include extending the code of all pydy examples to visualize the examples. The visualizations would then be hosted on pydy website for demonstration purposes(in a gallery like fashion). This part will span about 4 weeks.
+It will include extending the code of all pydy examples to visualize the examples, and writing specifications for the workflow of new pydy examples, which should be followed by all benchmark problems in the test suite(so that they can be automated). The visualizations would then be hosted on pydy website for demonstration purposes(in a gallery like fashion). This part will span about 4 weeks.
 
 
 ##Description of work(by timeline):##
