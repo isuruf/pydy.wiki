@@ -54,7 +54,7 @@ https://github.com/sympy/sympy/pull/1296
  
 ##Utility:##
 
- A browser based generic visualizer will be able to generate visualizations from numerical simulation data generated from fynamics engines (including pydy and Motion Genesis) irrespective of whether the data is generated from which engine. It will also be compatible with all platforms (being browser based).
+ A browser based generic visualizer will be able to generate visualizations from numerical simulation data generated from dynamics engines (including pydy and Motion Genesis) irrespective of whether the data is generated from which engine. It will also be compatible with all platforms (being browser based).
 
 IPython is developing as a powerful package for carrying out Python based research and analysis work. IPython notebooks are preferably used in scientific community now for their analysis and research work. Providing support for IPython, it would be much convenient to use PyDy-Viz and its GUI interface, inside the notebooks itself.
 
