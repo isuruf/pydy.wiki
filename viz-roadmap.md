@@ -34,7 +34,7 @@ The inputs to code generation are SymPy expressions and the outputs are executab
 ## Integrators
 Most efficient ODE integration routines are written in "server side" languages. Projects like ODEpack and Sundials provide highly efficient and optimized integration routines. As far as I know, there is no equivalent on the client side (i.e. Javascript). We typically use various integrators that have Python bindings to do the "server side" integration.
 
-The integrators typically take a function of the right hand side of the ODEs (optional jacobian), initial conditions, system input values, and a time vector, the outputs are the state trajectories and/or various other outputs which can be a function of the states and system inputs. The trajectories can be provided step by step.
+The integrators typically take a function of the right hand side of the ODEs (optional jacobian), initial conditions, system input values, and a time vector; the outputs are the state trajectories and/or various other outputs which can be a function of the states and system inputs. The trajectories can be provided step by step.
 
 ## Visualizer
 A visualizer can create plots or 3D visualization of the integrator's output either in realtime or after the simulation has been computed. Both are needed because some simulations can't run in real time due to computational costs. A real time integrator can allow real time inputs to the system to be applied. The visualizer consumes the intergrator's output and produces animations of the system's motion.
