@@ -19,6 +19,8 @@ This page is created to mark the roadmap for `pydy.viz` sub-module.
 
 # Motion View Conversation
 
+This is a brief overview of the architecture of the PyDy side which likely has strong similarities to MotionGenesis. Both software packages produce time trajectories of variables as a result of simulation which can be consumed by a visualization application.
+
 ## EoM Derivation
 The symbolic form of the equations of motion of rigid body systems are deriving using tools in SymPy's `physics` package. In particular the `vector` package and `mechanics` packages, provide an API for defining systems and outputting SymPy symbolic expressions representing the equations of motion of a system.
 
@@ -40,6 +42,8 @@ A visualizer can create plots or 3D visualization of the integrator's output eit
 `pydy.viz` takes descriptions of shapes, reference frames, points, and state trajectories to generate the trajectories of 4 x 4 transformation matrices for objects in a three.js scene. The output is a json data structure containing all info needed to instantiate a three.js scene and animate the objects.
 
 ## Client Side Visualizer Desires
+
+The visualization portion of the code base can likely be shared by PyDy and MotionGenesis.
 
 * A modular client side visualizer for animating rigid body systems. The inputs should be the scene's description (3D geometry, colors, textures) and the position/orientation of all bodies in the scene.
 * The user interface should provide the ability to:
