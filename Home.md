@@ -1,3 +1,8 @@
+# Documents
+
+* [[codegen]]
+* [[viz roadmap]]
+
 # Google Summer of Code
 
 PyDy has participated in the Google Summer of Code (2009, 2011, 2012, 2013) under three umbrella organizations: Portland State University, SymPy, and the Python Software foundation. Prospective students should develop their applications on this wiki. Please make a page on the wiki for your proposal and copy the application template to your page. Ask for feedback on the PyDy mailing list. You will ultimately submit this application to one or more umbrella organizations on http://www.google-melange.com/gsoc/homepage/google/gsoc2014
