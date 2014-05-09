@@ -47,3 +47,4 @@ A visualizer can create plots or 3D visualization of the integrator's output eit
   * export to a video format.
   * change system constants and initial conditions.
 * Scenes should be exportable as self contained HTML/CSS/JS code that can be embedded into or hosted as web sites without the need of server side code.
+* It needs to have "hooks" so that we can pass in animation data from the server (or client).
