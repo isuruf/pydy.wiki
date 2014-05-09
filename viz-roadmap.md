@@ -22,7 +22,7 @@ This page is created to mark the roadmap for `pydy.viz` sub-module.
 This is a brief overview of the architecture of the PyDy side which likely has strong similarities to MotionGenesis. Both software packages produce time trajectories of variables as a result of simulation which can be consumed by a visualization application.
 
 ## EoM Derivation
-The symbolic form of the equations of motion of rigid body systems are deriving using tools in SymPy's `physics` package. In particular the `vector` package and `mechanics` packages, provide an API for defining systems and outputting SymPy symbolic expressions representing the equations of motion of a system.
+The symbolic form of the equations of motion of rigid body systems are derived using tools in SymPy's `physics` package. In particular the `vector` package and `mechanics` packages, provide an API for defining systems and outputting SymPy symbolic expressions representing the equations of motion of a system.
 
 The inputs to this step are vector, Point, RigidBody, and Particle objects which contain SymPy symbols and functions, the outputs are SymPy expressions for the equations of motion.
 
