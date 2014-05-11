@@ -1,9 +1,9 @@
 This page is the starting page for all the stuff related to GSOC2014 Project "PyDy: Improvements and Enhancements". It contains links to general details of various parts of the project, timeline details, APIs and future scope and milestones. 
 
 The project consists of following three main parts:
-  - (Generic dynamics visualizer)[www.google.com]
-  - [IPython integration]
-  - [Gallery for PyDy website]
+  - [[Generic dynamics visualizer]]
+  - [[IPython integration]]
+  - [[Gallery for PyDy website]]
 
 Here are the links to the APIs for various implementations:
 
