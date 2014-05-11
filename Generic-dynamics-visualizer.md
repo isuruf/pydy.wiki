@@ -4,5 +4,5 @@ The visualizer should ideally be able to visualize output data from any dynamics
 
 ###Various requirements:
 
-  - [ ] A decent looking UI
+  - A decent looking UI: The visualizer should have a decent User Interface which should be easy to navigate and control the visualizations. It should be simple and intuitive!
   - 
