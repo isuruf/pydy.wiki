@@ -6,7 +6,10 @@ The visualizer should ideally be able to visualize output data from any dynamics
 
   - A decent looking UI: The visualizer should have a decent User Interface which should be easy to navigate and control the visualizations. It should be simple and intuitive!
 
-  - Better parts of both, existing PyDy Visualizer and MGVIew, which include:
+  - Better parts of User Interface of both, existing PyDy Visualizer and MGVIew, which include:
      - Control animations - start, pause, stop and loop.
      - Seek to particular frames with a slider.
-     - 
+     - Switch between different camera frames
+     - Keyboard shortcuts
+     - Displaying axes and directions in the visualization(as in MGVIew)
+     - Interactively modify the shapes and sizes of objects, and re-save them in the JSON file(overwrite or new)
