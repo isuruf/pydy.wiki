@@ -16,3 +16,5 @@ The visualizer should ideally be able to visualize output data from any dynamics
   - Controls/widgets to control/modify the parameters of various objects/bodies, and send the modified controls to Python backend(Via IPython Kernel).
  
   - Slight modification in the UI to allow it to be used as demonstration canvas for the upcoming PyDy gallery, which will host various visualization examples.
+
+  - A widget/DOM element to display the output normally outputted in the STDOUT of the python side. It will be useful for debugging purposes, as well as provide an idea of the progress of the simulations(usually by the use of print statements in the program)
