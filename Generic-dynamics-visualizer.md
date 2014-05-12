@@ -13,3 +13,6 @@ The visualizer should ideally be able to visualize output data from any dynamics
      - Keyboard shortcuts
      - Displaying axes and directions in the visualization(as in MGVIew)
      - Interactively modify the shapes and sizes of objects, and re-save them in the JSON file(overwrite or new)
+  - Controls/widgets to control/modify the parameters of various objects/bodies, and send the modified controls to Python backend(Via IPython Kernel).
+ 
+  - Slight modification in the UI to allow it to be used as demonstration canvas for the upcoming PyDy gallery, which will host various visualization examples.
