@@ -7,5 +7,6 @@ The module should be able to:
 
   - Receive the modified parameters(from the dynamics point of view), rerun the simulations, and present/visualize the results from the new simulations.
 
+  - Interact with `pydy.code_gen` to provide/generate the simulation data for visualizations.
 
 
