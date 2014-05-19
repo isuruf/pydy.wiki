@@ -6,7 +6,7 @@ The project consists of following three main parts:
   - [[Gallery for PyDy website]]
 
 Here is the link to the week-wise timeline for the project:
-    [[ GSoC'14 Tarun Gaba: Project week-wise Timeline ]]
+    [[ GSoC'14 Tarun Gaba: Project weekly Timeline ]]
 
 Here are the links to the APIs for various implementations:
 
