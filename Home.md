@@ -1,7 +1,7 @@
 # Documents
 
 * [[codegen]]
-* [[viz roadmap]]
+* [[pydy.viz roadmap]]
 
 # Google Summer of Code
 
