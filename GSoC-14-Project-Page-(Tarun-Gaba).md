@@ -7,6 +7,7 @@ The project consists of following three main parts:
 
 Here is the link to the week-wise timeline for the project:
     [[ GSoC'14 Tarun Gaba: Project week-wise Timeline ]]
+
 Here are the links to the APIs for various implementations:
 
  - <APIs will be added soon!>
