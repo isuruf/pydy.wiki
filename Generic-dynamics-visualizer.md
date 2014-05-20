@@ -4,9 +4,15 @@ The features and requirements are written in the form of the _use-cases_ and _us
 
 ##Use Cases:
 
-
-
 The visualizer should ideally be able to visualize output data from any dynamics engine. It should be able to be compatible with atleast PyDy Engine and MotionGenesis Engine.
+
+## User Stories:
+
+### Copied from Adam's project:
+
+
+
+======deprecated====================
 
 
 ###Various requirements:
