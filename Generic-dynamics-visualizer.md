@@ -8,7 +8,6 @@ The visualizer should ideally be able to visualize output data from any dynamics
 
 ## User Stories:
 
-### Copied from Adam's project:
 
  - Create base framework:
      - As a developer of the application, I want a basic framework on which to build additional features.
