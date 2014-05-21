@@ -49,9 +49,8 @@ The visualizer should ideally be able to visualize output data from any dynamics
      - As a user, I should be able to read the output text, typically the output of python `print` statements, in the GUI, to 
      figure out any errors or tracebacks, as well as results(symbolic EoMs etc.)
      
-  - Display axes, labels on Canvas:
-     - As a user of this software, I should be able to see the axes, and labels in the GUI itself, so that is is easy for understanding the
-     systemby seeing the visualization.
+ - Display axes, labels on Canvas:
+     - As a user of this software, I should be able to see the axes, and labels in the GUI itself, so that is is easy for understanding the system by seeing the visualization.
      
 
 
