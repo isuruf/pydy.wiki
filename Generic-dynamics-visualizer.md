@@ -24,10 +24,10 @@ The visualizer should ideally be able to visualize output data from any dynamics
  - Load and pre-process data files:
      - As a developer of this software, I want to load and store the motion data in an efficient data structure, so that I can easily query data in other parts of application
 
-  - Create new object geometry from the GUI:
+ - Create new object geometry from the GUI:
      - As a user of the software, I want to be able to add and modify visual geometry to the scene from the GUI so that I can compose my scene without using backend code.
 
-  - 
+ - 
 
 
 
