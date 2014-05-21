@@ -25,10 +25,34 @@ The visualizer should ideally be able to visualize output data from any dynamics
      - As a developer of this software, I want to load and store the motion data in an efficient data structure, so that I can easily query data in other parts of application
 
  - Create new object geometry from the GUI:
-     - As a user of the software, I want to be able to add and modify visual geometry to the scene from the GUI so that I can compose my scene without using backend code.
+     - As a user of the software, I want to be able to add and modify visual geometry to the scene from the GUI so that I can compose my scene without using backend code. I should be able to save the new visual geometry in JSON format.
 
- - 
+ - Keyboard shortcuts:
+     - As a user of the software, I should be able to perform various functions with easy to use/intuitive keyboard shortcuts.
+     
+ - Control Animations: Play, Pause, stop, loop
+     - As a user of the software, I should be able to perform the above mentioned functions, both from GUI buttons, as well as
+     by using keyboard shortcuts
+ 
+ - Seek to particular frame: 
+     - As a user of this software, I should be able to seek to frame at a particular time, using the GUI seek slider.
+     
+ - Switch Cameras:
+     - As a user of this software, I should be able to switch between multiple camera, when the scene involves multiple cameras.
+     
+ - Change Simulation parameters:
+     - As a user of this software, I should be able to change simulation parameters of the system, using the GUI, and then rerun the
+     simulations with new parameters, and then again visualize the new data generated.
+     
 
+ - Display output data from Console(which is sent to stdout):
+     - As a user, I should be able to read the output text, typically the output of python `print` statements, in the GUI, to 
+     figure out any errors or tracebacks, as well as results(symbolic EoMs etc.)
+     
+  - Display axes, labels on Canvas:
+     - As a user of this software, I should be able to see the axes, and labels in the GUI itself, so that is is easy for understanding the
+     systemby seeing the visualization.
+     
 
 
 
