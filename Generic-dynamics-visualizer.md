@@ -14,7 +14,7 @@ Points to be discussed for Thursday meeting:
   - A general UI structure(inclined towards PyDy-visualizer or MGView?).
   - GSoC related deliverables(what needs to be covered in GSoC and
     what can be done after the project duration)
-  - Anything others want to discuss!(includes Soccer, and girlfriends)
+  - Anything others want to discuss!(includes Soccer, and girls!)
 
 ##Use Cases:
 
