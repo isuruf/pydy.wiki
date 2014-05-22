@@ -3,6 +3,19 @@ This page is intended to write down all the requirements and features which will
 The features and requirements are written in the form of the _use-cases_ and _user stories_ format.
 The visualizer should ideally be able to visualize output data from any dynamics engine. It should be able to be compatible with atleast PyDy Engine and MotionGenesis Engine.
 
+
+##Meeting discussion points(Thursday, 22nd May, 2014)
+
+Points to be discussed for Thursday meeting:
+
+  - Which part of MG and PyDy Visualizer is to be kept in the generic visualizer.
+  - What new parts needs to be added, for added functionality.
+  - A general Javascript API structure(Javascript API, should we be using AngularJS?)
+  - A general UI structure(inclined towards PyDy-visualizer or MGView?).
+  - GSoC related deliverables(what needs to be covered in GSoC and
+    what can be done after the project duration)
+  - Anything others want to discuss!(includes Soccer, and girlfriends)
+
 ##Use Cases:
 
 TODO
