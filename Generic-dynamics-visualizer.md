@@ -15,6 +15,7 @@ The visualizer should ideally be able to visualize output data from any dynamics
 
  - The new visualizer will be started off a fork of MG-View in a new repository:
    <https://github.com/motion-view/mgview>.
+ - It will span upto midterm evaluations(by GSoC timeline)(tentatively!).
  - The format of JSON consumed by the visualizer is as follows:
     - A JSON file to describe the scene in the visualization(shape, objects, colors etc.). Any changes brought in the scene interactively will be saved in this JSON file. Its general structure will be as follows:
 ```JSON
@@ -41,7 +42,7 @@ The visualizer should ideally be able to visualize output data from any dynamics
     "parameter2":"another-one"
     },
  "simulation-data":{
-    "cross-reference-to-object":"which-this-data-will-put-into-motion"
+    "cross-reference-to-object":"which-this-data-will-put-into-motion",
     "data-frames":"either 4x4 matrices,or some common compatible data stream"
     }
 }
