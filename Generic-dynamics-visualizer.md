@@ -4,7 +4,14 @@ The features and requirements are written in the form of the _use-cases_ and _us
 The visualizer should ideally be able to visualize output data from any dynamics engine. It should be able to be compatible with atleast PyDy Engine and MotionGenesis Engine.
 
 ##ToC:
+ - [API Discussion meeting summary](#api-discussion-summary)
  - [Meeting discussion points(Thursday, 22nd May, 2014)](#meeting-discussion-points)
+ - [Use Cases](#use-cases)
+ - [User Stories](#user-stories)
+
+
+<a name="api-discussion-summary"></a>
+## API Discussion meeting summary
 
 
 <a name="meeting-discussion-points"></a>
@@ -20,10 +27,12 @@ Points to be discussed for Thursday meeting:
     what can be done after the project duration)
   - Anything others want to discuss!(includes Soccer, and girls!)
 
+<a name="use-cases"></a>
 ##Use Cases:
 
 TODO
 
+<a name="user-stories"></a>
 ## User Stories:
 
 
