@@ -33,6 +33,26 @@ The visualizer should ideally be able to visualize output data from any dynamics
  }
 ```
 
+    - Another JSON file containing simulation parameters(in the header), and simulation data:
+
+```JSON
+{"simulation-parameters":{
+    "parameter1":"those-which-control-dynamics-like-length-mass",
+    "parameter2":"another-one"
+    },
+ "simulation-data":{
+    "cross-reference-to-object":"which-this-data-will-put-into-motion"
+    "data-frames":"either 4x4 matrices,or some common compatible data stream"
+    }
+}
+```
+
+ - Since we will be working on a fork of MGView, Its core API will be used(making desired changes wherever relevant).
+
+ - UI(frontend) will be more like current MGView, with additions to modify simulation parameters, and to easily provide IPython Notebook support(renderable in IPython output cells).
+
+ - The code generating JSON from PyDy side will need to be re-written, to be able to produce the data in the new format.
+
 
 <a name="meeting-discussion-points"></a>
 ##Meeting discussion points(Thursday, 22nd May, 2014)
