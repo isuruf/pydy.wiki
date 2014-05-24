@@ -18,14 +18,15 @@ The visualizer should ideally be able to visualize output data from any dynamics
  - The format of JSON consumed by the visualizer is as follows:
     - A JSON file to describe the scene in the visualization(shape, objects, colors etc.). Any changes brought in the scene interactively will be saved in this JSON file. Its general structure will be as follows:
 ```JSON
-{"name":"",
- "camera-settings":"Perspective/orthographic, and camera position"
- "background-related-stuff":"image/etc."
+{"name":"an-awesome-scene",
+ "camera-settings":"Perspective/orthographic, and camera position",
+ "background-related-stuff":"image/etc.",
     "objects":{
         "object1":{
             "a-reference-to-simulation-data":"for-allowing-motion-on-this-object",
             "specification1":"some-spec",
-            "specification2":"some-spec"
+            "specification2":"some-spec",
+            "other-specs":"pfff"
                   }
               }
 
