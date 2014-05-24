@@ -33,7 +33,7 @@ The visualizer should ideally be able to visualize output data from any dynamics
  }
 ```
 
-    - Another JSON file containing simulation parameters(in the header), and simulation data:
+  - Another JSON file containing simulation parameters(in the header), and simulation data:
 
 ```JSON
 {"simulation-parameters":{
