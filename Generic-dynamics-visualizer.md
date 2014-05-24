@@ -13,6 +13,14 @@ The visualizer should ideally be able to visualize output data from any dynamics
 <a name="api-discussion-summary"></a>
 ## API Discussion meeting summary
 
+ - The new visualizer will be started off a fork of MG-View in a new repository:
+   <https://github.com/motion-view/mgview>.
+ - The format of JSON consumed by the visualizer is as follows:
+    - A JSON file to describe the scene in the visualization(shape, objects, colors etc.). Any changes brought in the scene interactively will be saved in this JSON file. Its general structure will be as follows:
+```JSON
+{"":""}
+```
+
 
 <a name="meeting-discussion-points"></a>
 ##Meeting discussion points(Thursday, 22nd May, 2014)
