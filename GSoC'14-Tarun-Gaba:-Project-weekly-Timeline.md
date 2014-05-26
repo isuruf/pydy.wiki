@@ -26,3 +26,16 @@ This page contains the week-wise objectives for the Project "PyDy: Enhancements 
   - Write the functions to allow changing the simulation parameters from GUI itself, and saving it in a JS file.
 
   - 
+
+##Week 5:
+
+  - Finish with the parameter editing implementation.
+
+
+##Week 6:
+  - Finish up the generic visualizer with documentation, and submit midterm evaluations!
+
+
+#Week 7:
+
+  - Start integrating generic visualizer to PyDy via IPython.
