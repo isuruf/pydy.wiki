@@ -11,6 +11,18 @@ This page contains the week-wise objectives for the Project "PyDy: Enhancements 
 
 ##Week 2:
  
+  - Write the module to consume the JSON output from PyDy as well as MGVIew.
   -
   -
-  -
+
+
+##Week 3:
+
+  - Write the module to read data from the JSON object and generate the scene.
+
+
+##Week 4:
+
+  - Write the functions to allow changing the simulation parameters from GUI itself, and saving it in a JS file.
+
+  - 
