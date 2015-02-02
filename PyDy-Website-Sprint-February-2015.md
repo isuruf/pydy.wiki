@@ -10,6 +10,7 @@ Please add your name, location, and time zone
 - Chris
 - Jason
 - Luke
+
 ## Minneapolis (12:00 - 21:00 CTZ)
 - Jim
 
