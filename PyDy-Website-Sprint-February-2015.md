@@ -10,7 +10,7 @@ Specific goals:
 - Move all content from the pydy.org Docuwiki site to a Sphinx (or other software) based GH pages hosted site: https://github.com/pydy/pydy.github.io.
 - Redirect pydy.org to new web site.
 - We need an example gallery like matplotlib, yt, sunpy, etc
-  - Our examples are now very uniform. We need a common script to run or all in the notebook, i.e. some kind of structure for the examples
+  - Our examples are not very uniform, not do they probably all run. We need a common script to run or all in the notebook, i.e. some kind of structure for the examples. Maybe we can support two types: notebook based ones and script ones.
   - It would be awesome to have 3D JS animations for each example.
   - The examples should be able to run automatically so that we can make sure they work with each release.
 - Setup a sexy theme for the new site.
