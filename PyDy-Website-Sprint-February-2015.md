@@ -30,6 +30,8 @@ Get with the modern times and make a nice looking website!
 - Setup a sexy theme for the new site.
 - We need a nice entry point for new visitors that are curious about using the software. And introductory guide or something.
 - Setup a blog or other place for periodic updates.
+- Get the online documentation back on readthedocs.
+- Add basic "prose" documentation for each package/module.
 
 # Notes
 - (Jason) I don't think we should create anything new, just clean up all the existing stuff. I think we'll be suprised at how much we have to show off and it will make for a really nice site.
