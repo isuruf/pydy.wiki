@@ -11,7 +11,7 @@ Please add your name, location, and time zone
 - Jason
 - Luke
 
-## Minneapolis (12:00 - 21:00 CTZ)
+## Minneapolis (12:00 - 21:00 CT)
 - Jim
 
 We will use a Google Hangout and maybe etherpad/google docs/etc for communication.
