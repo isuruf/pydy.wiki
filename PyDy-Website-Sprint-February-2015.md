@@ -3,7 +3,8 @@ Date: Saturday, February 7, 2015
 Time: 18:00 UTC till 3:00 UTC (next day)~10 am PST till 7 pm PST (12 pm central till 9 pm central)
 Location: Everywhere, but small group will be in Davis or Sacramento. Jim will be in Minneapolis
 
-# Attendees (Please add your name, location, and time zone)
+# Attendees
+Please add your name, location, and time zone
 ## Davis/Sacramento (10:00 - 19:00 PST)
 - Gilbert
 - Chris
