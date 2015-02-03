@@ -20,8 +20,6 @@ Please add your name, location, and time zone
 - Sahil
 - Tarun
 
-We will use a Google Hangout and maybe etherpad/google docs/etc for communication.
-
 # Topic
 
 Get with the modern times and make a nice looking website!
