@@ -14,6 +14,9 @@ Please add your name, location, and time zone
 ## Minneapolis (12:00 - 21:00 CT)
 - Jim
 
+## New Delhi (23:30 - 8:30 IST)
+- Sahil
+
 We will use a Google Hangout and maybe etherpad/google docs/etc for communication.
 
 # Topic
