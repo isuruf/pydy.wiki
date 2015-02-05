@@ -9,8 +9,10 @@ Google Hangout Link: TBA
 Please add your name, location, and time zone
 ## Davis/Sacramento (10:00 - 19:00 PST)
 - Gilbert
-- Chris
+- Chris?
 - Jason
+
+## San Jose
 - Luke
 
 ## Minneapolis (12:00 - 21:00 CT)
