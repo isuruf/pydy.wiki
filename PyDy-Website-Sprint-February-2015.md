@@ -3,7 +3,7 @@ Date: Saturday, February 7, 2015
 Time: 18:00 UTC till 3:00 UTC (next day)  
 Location: Everywhere  
 Chat room: https://gitter.im/pydy/pydy  
-Google Hangout Link: TBA
+Google Hangout Link: https://plus.google.com/hangouts/_/guwifhlj3usfu2xkfmkxcbkc7ma  
 Etherpad: https://etherpad.mozilla.org/pydy-website-sprint
 
 # Attendees
