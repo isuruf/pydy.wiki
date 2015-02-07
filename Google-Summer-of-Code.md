@@ -1,10 +1,15 @@
-
-
 ## GSoC 2015
+
 ## GSoC 2014
+
 ## GSoC 2013
+
+
 ## GSoC 2012
+  * [PyDy report, Angadh Nanjangud](https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Angadh-Nanjangud:-sympy.physics.mechanics)
+
 ## GSoC 2011
   * [PyDy report, Gilbert Gede](https://github.com/sympy/sympy/wiki/GSoC-2011-Application-Gilbert-Gede:-PyDy)
+
 ## GSoC 2009
   * [PyDy report, Dale Peterson](https://github.com/sympy/sympy/wiki/GSoC-2009-Report-Dale-Peterson:-PyDy)
