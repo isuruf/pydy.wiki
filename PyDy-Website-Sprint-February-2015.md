@@ -37,9 +37,9 @@ Get with the modern times and make a nice looking website!
   - It would be awesome to have 3D JS animations for each example.
   - The examples should be able to run automatically so that we can make sure they work with each release.
 - Setup a sexy theme for the new site. @tarzzz @sahilshekhawat
-- We need a nice entry point for new visitors that are curious about using the software. And introductory guide or something.
-- Setup a blog or other place for periodic updates.
-- Get the online documentation back on readthedocs. 
+- We need a nice entry point for new visitors that are curious about using the software. And introductory guide or something. @tarzzz @sahilshekhawat
+- Setup a blog or other place for periodic updates. @chrisdembia
+- Get the online documentation back on readthedocs. @chrisdembia
 - Add basic "prose" documentation for each package/module. @moorepants
 
 # Notes
