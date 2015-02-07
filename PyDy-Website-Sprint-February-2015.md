@@ -38,7 +38,7 @@ Get with the modern times and make a nice looking website!
   - The examples should be able to run automatically so that we can make sure they work with each release.
 - Setup a sexy theme for the new site. @tarzzz @sahilshekhawat
 - We need a nice entry point for new visitors that are curious about using the software. And introductory guide or something. @tarzzz @sahilshekhawat
-- Setup a blog or other place for periodic updates. @chrisdembia
+- Setup a blog or other place for periodic updates. @gilbertgede
 - Get the online documentation back on readthedocs. @chrisdembia
 - Add basic "prose" documentation for each package/module. @moorepants
 
