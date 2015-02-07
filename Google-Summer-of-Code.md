@@ -5,5 +5,6 @@
 ## GSoC 2013
 ## GSoC 2012
 ## GSoC 2011
+  * [PyDy report, Gilbert Gede](https://github.com/sympy/sympy/wiki/GSoC-2011-Application-Gilbert-Gede:-PyDy)
 ## GSoC 2009
-  * [GSoC 2009 PyDy report](https://github.com/sympy/sympy/wiki/GSoC-2009-Report-Dale-Peterson:-PyDy)
+  * [PyDy report, Dale Peterson](https://github.com/sympy/sympy/wiki/GSoC-2009-Report-Dale-Peterson:-PyDy)
