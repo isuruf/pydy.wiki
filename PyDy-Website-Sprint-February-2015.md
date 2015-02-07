@@ -4,15 +4,18 @@ Time: 18:00 UTC till 3:00 UTC (next day)
 Location: Everywhere  
 Chat room: https://gitter.im/pydy/pydy  
 Google Hangout Link: TBA
+Etherpad: https://etherpad.mozilla.org/pydy-website-sprint
 
 # Attendees
 Please add your name, location, and time zone
 ## Davis/Sacramento (10:00 - 19:00 PST)
 - Gilbert
-- Chris?
 - Jason
 
-## San Jose
+## Palo Alto (10:00 - 19:00 PST)
+- Chris
+
+## San Jose (10:00 - 19:00 PST)
 - Luke
 
 ## Minneapolis (12:00 - 21:00 CT)
