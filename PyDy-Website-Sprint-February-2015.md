@@ -30,7 +30,7 @@ Please add your name, location, and time zone
 Get with the modern times and make a nice looking website!
 
 # Specific goals
-- Move all content from the pydy.org Docuwiki site to a Sphinx (or other software) based GH pages hosted site: https://github.com/pydy/pydy.github.io. @chrisdembia
+- Move all content from the pydy.org Docuwiki site to a Sphinx (or other software) based GH pages hosted site: https://github.com/pydy/pydy.github.io. @hazelnusse
 - Redirect pydy.org to new web site. @hazelnusse
 - We need an example gallery like matplotlib, yt, sunpy, etc @jcrist @moorepants
   - Our examples are not very uniform, not do they probably all run. We need a common script to run or all in the notebook, i.e. some kind of structure for the examples. Maybe we can support two types: notebook based ones and script ones.
