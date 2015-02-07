@@ -2,6 +2,7 @@
 
 * [[codegen]]
 * [[pydy.viz roadmap]]
+* [[Google Summer of Code]]
 
 # Google Summer of Code
 
