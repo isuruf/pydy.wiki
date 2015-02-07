@@ -18,11 +18,11 @@ PyDy has participated in Google Summer of Code (2009, 2011, 2012, 2013, 2014) un
 
 ## 2013
 
-  * [[GSoC 2013 Ideas]]
+  * [[GSoC 2013 Projects]]
 
 ## 2012
 
-  * [[GSoC 2013 Ideas]]
+  * [[GSoC 2013 Projects]]
 
 ## 2011
 
