@@ -6,4 +6,4 @@
 ## GSoC 2012
 ## GSoC 2011
 ## GSoC 2009
-  * https://github.com/sympy/sympy/wiki/GSoC-2009-Report-Dale-Peterson:-PyDy
+  * [GSoC 2009 PyDy report](https://github.com/sympy/sympy/wiki/GSoC-2009-Report-Dale-Peterson:-PyDy)
