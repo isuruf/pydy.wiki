@@ -3,6 +3,7 @@
 ## GSoC 2014
    * [Jim Crist's blag](http://jcrist.github.io/)
    * [GSoC 2014 Application: Jim Crist - Linearization Routines for EOM](https://github.com/pydy/pydy/wiki/GSoC-2014-Application:-Jim-Crist-%28Linearization-Routines-for-Equations-of-Motion%29)
+
   * [[GSoC 2014 Application: srjoglekar246: sympy.vector module]]
   * [[GSOC 2014: Tarun Gaba(PyDy) - PyDy-Viz Improvements and Enhancements]]
 
