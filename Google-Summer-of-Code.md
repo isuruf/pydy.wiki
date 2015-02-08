@@ -1,8 +1,10 @@
 ## GSoC 2015
 
 ## GSoC 2014
-  * [PyDy application, Jim Crist](https://github.com/pydy/pydy/wiki/GSoC-2014-Application:-Jim-Crist-%28Linearization-Routines-for-Equations-of-Motion%29)
-  * [Jim Crist's blag](http://jcrist.github.io/)
+   * [Jim Crist's blag](http://jcrist.github.io/)
+   * [GSoC 2014 Application: Jim Crist - Linearization Routines for EOM](https://github.com/pydy/pydy/wiki/GSoC-2014-Application:-Jim-Crist-%28Linearization-Routines-for-Equations-of-Motion%29)
+  * [[GSoC 2014 Application: srjoglekar246: sympy.vector module]]
+  * [[GSOC 2014: Tarun Gaba(PyDy) - PyDy-Viz Improvements and Enhancements]]
 
 ## GSoC 2013
   * [PyDy application, Sachin Joglekar](https://github.com/sympy/sympy/wiki/GSoC-2013-Application-Sachin-Joglekar%3A-Electromagnetism-module)
