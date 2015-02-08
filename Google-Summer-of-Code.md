@@ -1,8 +1,12 @@
 ## GSoC 2015
 
 ## GSoC 2014
+  * [PyDy application, Jim Crist](https://github.com/pydy/pydy/wiki/GSoC-2014-Application:-Jim-Crist-%28Linearization-Routines-for-Equations-of-Motion%29)
+  * [Jim Crist's blag](http://jcrist.github.io/)
 
 ## GSoC 2013
+  * [PyDy application, Sachin Joglekar](https://github.com/sympy/sympy/wiki/GSoC-2013-Application-Sachin-Joglekar%3A-Electromagnetism-module)
+  * [PyDy application, Prasoon Shukla](https://github.com/sympy/sympy/wiki/GSoC-2013-Application-Prasoon-Shukla%3A-Vector-Calculus-Module)
 
 
 ## GSoC 2012
