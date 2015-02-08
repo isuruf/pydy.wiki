@@ -1,4 +1,5 @@
 ## GSoC 2015
+  * Ideas
 
 ## GSoC 2014
   * [Jim Crist's blag](http://jcrist.github.io/)
