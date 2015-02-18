@@ -2,16 +2,16 @@
 
 Difficulty: Medium to Hard <br>
 Projects: SymPy, CSymPy <br>
-Languages: Python, C++
-Potential Mentors: Jim Crist
+Languages: Python, C++ <br>
+Potential Mentors: Jason Moore
 
 Currently we have basic equation of motion generation with automated Kane's and Lagrange's methods. The algorithm's that derive these equations of motion can be improved in both speed of computation and the resulting simplification of the equations of motion. This project would involve cleaning up the code base, profiling to find the slow functions, and digging into the SymPy codebase for trigsimpification and other relevant function calls to speed up the EoM generation. One could also look into csympy (see below) for speed increases. These modification will help speed up both the entire SymPy codebase and the Mechanics package.
 
 ### CSymPy
 
-Difficulty: Medium to Hard \n
-Projects: SymPy, CSymPy \n
-Languages: C++, Python
+Difficulty: Medium to Hard <br>
+Projects: SymPy, CSymPy <br>
+Languages: C++, Python <br>
 Potential Mentors: Ondrej Certik
 
 Recently, a C++ implementation of the SymPy core has matured. This library could significantly increase the speed of derivation of the equations of motion of complex systems. This project would be dedicated to ensuring CSymPy worked with all operations typically used in multibody systems analysis. Most work would be done on CSymPy to improve core algorithms such as differentiation and simplification speeds. Large benchmark multibody problems would be developed in Python to test the speed.
@@ -20,7 +20,8 @@ Recently, a C++ implementation of the SymPy core has matured. This library could
 
 Difficulty: Medium to Hard<br>
 Projects: PyDy, Simbody <br>
-Languages: Cython, C++, Python
+Languages: Cython, C++, Python <br>
+Potential Mentors:
 
 Simbody is a mullibody dynamics engine written in C++. We'd like to provide wrappers and integration into the PyDy code base to take advantage of Simbody's Featherstone based numerical approach to multibody dynamics.
 
@@ -28,7 +29,8 @@ Simbody is a mullibody dynamics engine written in C++. We'd like to provide wrap
 
 Difficulty: Medium to Hard <br>
 Projects: PyDy, SymPy <br>
-Languages: Python, C, C++, Fortran, Octave/Matlab
+Languages: Python, C, C++, Fortran, Octave/Matlab <br>
+Potential Mentors: Jason Moore
 
 Currently, SymPy Mechanics can derive the symbolic equations of motion of complex mutlibody systems. These continuous differential equations can be solved to find the state trajectories through time. But in only the simplest systems can these differential equations be integrated symbolically. In general, one must integrate the differential equations numerically using various integration routines. For example, SciPy provides functionality for integrating ordinary differential equations as do many other software packages. A classic approach to problems such as these is to automatically generate code that can be integrated using robust numerical routines. We'd like to develop code output classes to interface with KanesMethod and LagrangesMethod classes that utilize SymPy code generation package. Generated code should be able to be directly run and/or compiled and run to perform a numerical integration of the equations of motion and produce time history of states. Besides developing the code generation classes for the KanesMethod and LagrangesMethod results, we'd like to spend some time improving the general code generation portions of SymPy and the common subexpression elimination routines. We'd also like to look into utilizing or learning from other code bases that generate effcient code, such as Theano, numba, parakeet, etc. Some experimental work has been done in the pydy-code-gen package. Thie paper http://jnaiam.org/new/uploads/files/16985fffb53018456cf3506db1c5e42b.pdf could help improve ODE code generation.
 
@@ -39,7 +41,7 @@ Another approach to solving ordinary differential equations would be to implemen
 
 ### Physics Abstraction Layer 
 
-Difficulty: Hard<br>
+Difficulty: Hard <br>
 Projects: PyDy, OSRF
 
 There are a variety of open source physics and multibody engines available. We'd like PyDy to provide a "physics abstraction layer" to some of the best ones (Simbody, PyDy, DART, MBDyn, Open Dynamics Engine, Bullet, etc) for the Python programming language. This would involve developing a specification for multibody system definition and shim between this specification and at least one or two engines (see http://gazebosim.org/sdf/dev.html for an example). This system would allow plugins to different systems to be created (possible even for commericial packages), then one could manipulate the engines with a common pythonic interface.
