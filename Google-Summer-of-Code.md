@@ -5,6 +5,11 @@
 # GSoC 2015
 
   - [[GSoC 2015 Organization Application]]
+  - Potential Mentors
+    - Jim Crist
+    - Ondrej Certik
+    - Jason Moore
+    - Tarun Gaba
   - [[GSoC 2015 Ideas]]
 
 # 2014
