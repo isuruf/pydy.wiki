@@ -2,7 +2,7 @@
 
 - [[GSoC Potential Mentoring Organizations]]
 
-# GSoC 2015
+# 2015
 
   - [[GSoC 2015 Organization Application]]
   - Potential Mentors
