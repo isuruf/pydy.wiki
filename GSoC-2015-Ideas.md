@@ -12,7 +12,7 @@ Roy Featherstone, Abhi Jain, and others developed recursive methods of forming t
 Difficulty: Medium to Hard <br>
 Projects: SymPy, CSymPy <br>
 Languages: Python, C++ <br>
-Potential Mentors: Jason Moore, Jim Crist
+Potential Mentors: Jason Moore, Jim Crist, Gilbert Gede
 
 Currently we have basic equation of motion generation with automated Kane's and Lagrange's methods. The algorithm's that derive these equations of motion can be improved in both speed of computation and the resulting simplification of the equations of motion. This project would involve cleaning up the code base, profiling to find the slow functions, and digging into the SymPy codebase for trigsimpification and other relevant function calls to speed up the EoM generation. One could also look into csympy (see below) for speed increases. These modification will help speed up both the entire SymPy codebase and the Mechanics package.
 
@@ -36,6 +36,7 @@ Currently, SymPy Mechanics can derive the symbolic equations of motion of comple
 
 Difficulty: Medium <br>
 Projects: PyDy, SciPy or other projects with numerical integration routines
+Potential Mentors: Gilbert Gede
 
 Another approach to solving ordinary differential equations would be to implement a Mathematica-like NDSovle and InterpolatingFunction classes for numerically solving differential equations. This is different than the code output classes, in that all of the numerics are done at runtime instead of generating separate external code. NDSolve would likely be external to SymPy due to its numerical rather than symbolic nature, but would need to be discussed with the SymPy devs to determine the best location.
 ### Flexible Body Support 
@@ -50,6 +51,7 @@ in Large Rotation and Translation" by Arun K. Banerjee and John M. Dickenst, but
 
 Difficulty: Easy <br>
 Projects: SymPy, PyDy
+Potential Mentors: Gilbert Gede
 
 Our testing suite currently implements several benchmark problems that have well known solutions in the literature. We like to restructure the tests so that both Kane's method and Lagrange's method (and any future methods) will test the same set of benchmark dynamics problems. We'd also like to make it very easy to add benchmark problems to the test suite (in particular non-trivial cases) so that the current EoM methods and any future methods will automatically be tested against these problems. All of the examples should have a common format and displayed on the website/documentation. These examples should be able to be run with a single script before each release.
 
@@ -58,7 +60,7 @@ Our testing suite currently implements several benchmark problems that have well
 Difficulty: Medium <br>
 Projects: SymPy, PyDy <br>
 Languages: Python <br>
-Potenial Mentors: Jason Moore, Jim Crist
+Potenial Mentors: Jason Moore, Jim Crist, Gilbert Gede
 
 We need to create an abstract base class for equations of motion methods (LagrangesMethod, KanesMethod) and develop a better generalized System class that consumes or uses the *Methods classes. Ideally we'd have a standard way for a user to build up a symbolic system and the system has all of the methods needed to do further analyses, simulation, and visualization.
 
