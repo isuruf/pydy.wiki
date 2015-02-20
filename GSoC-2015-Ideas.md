@@ -21,7 +21,7 @@ Recently, a C++ implementation of the SymPy core has matured. This library could
 Difficulty: Medium to Hard<br>
 Projects: PyDy, Simbody <br>
 Languages: Cython, C++, Python <br>
-Potential Mentors:
+Potential Mentors: Tarun
 
 Simbody is a mullibody dynamics engine written in C++. We'd like to provide wrappers and integration into the PyDy code base to take advantage of Simbody's Featherstone based numerical approach to multibody dynamics.
 
@@ -50,7 +50,8 @@ There are a variety of open source physics and multibody engines available. We'd
 
 Difficulty: Hard <br>
 Projects: SymPy and other 2D/3D visualization interactive toolkits
-  
+Potential Mentors: Tarun
+
 Develop GUI based tool for creating multi-body models. This would include a 2D and/or 3D drag-n-drop workspace where you can add in basic bodies, add kinematic constraints, and apply forces. This interactive work would generate SymPy Mechanics code on the fly and thus the equations of motion. If the code output or NDSolve functionality is available, the visualization could even be animated in the same interactive workspace. The commerical product Working Model has features similar to this.
 
 ### Flexible Body Support 
