@@ -30,18 +30,18 @@ We use both the #pydy and #sympy channels on freenode.net but mainly we use Gitt
 
 ### Who will be your backup organization administrator? 
 
-Oliver Lee will be the backup administrator.
+Jim Crist will be the backup administrator.
 
 ### Why is your organization applying to participate in Google Summer of Code 2015? What do you hope to gain by participating? 
 
 We are applying to help ensure the continued development of our project. PyDy
 was previously developed by GSoC projects funded under Portland State
 University (Dale Peterson in 2009), SymPy (Gilbert Gede in 2011, Angadh
-Nanjangud in 2012, Sachin Joglekar in 2013), and the Python Software Foundation (Tarun Gaba in 2013 and 2014). The symbolic component is now a part of SymPy (sympy.physics.vector, sympy.physics.mechanics), but it has grown 
+Nanjangud in 2012, Sachin Joglekar in 2013/2014, Jim Crist 2014), and the Python Software Foundation (Tarun Gaba in 2013/2014). The symbolic component is now a part of SymPy (sympy.physics.vector, sympy.physics.mechanics), but it has grown 
 outside the scope of SymPy. Therefore, we need development energy outside of 
-parts which would belong within Sympy. Sympy is a symbolic mathematics library 
+parts which would belong within SymPy. SymPy is a symbolic mathematics library 
 for Python and as such, software that is largely numerical, or written languages 
-other than Python, or is a user application(rather than a library), 
+other than Python, or is a user application (rather than a library), 
 does not fit within their mission.
 
 Our ultimate goal is to create a dynamics software ecosystem (both libraries
