@@ -10,6 +10,9 @@
     - Ondrej Certik
     - Jason Moore
     - Tarun Gaba
+    - Angadh Nanjangud
+    - Sachin Joglekar
+    - Gilbert Gede
   - [[GSoC 2015 Ideas]]
 
 # 2014
