@@ -55,6 +55,8 @@ Potential Mentors: Gilbert Gede
 
 Our testing suite currently implements several benchmark problems that have well known solutions in the literature. We like to restructure the tests so that both Kane's method and Lagrange's method (and any future methods) will test the same set of benchmark dynamics problems. We'd also like to make it very easy to add benchmark problems to the test suite (in particular non-trivial cases) so that the current EoM methods and any future methods will automatically be tested against these problems. All of the examples should have a common format and displayed on the website/documentation. These examples should be able to be run with a single script before each release.
 
+See this project for example benchmark problems: http://lim.ii.udc.es/mbsbenchmark/
+
 ### Generalize EoM Methods and System Classes
 
 Difficulty: Medium <br>
