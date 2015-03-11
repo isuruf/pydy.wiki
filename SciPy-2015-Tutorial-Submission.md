@@ -10,19 +10,69 @@ Fill me in.
 
 # A list of prerequisite skills expected of attendees
 > so that participants can chose level appropriate tutorials.
-    A description of the tutorial, suitable for posting on the SciPy website for attendees to view. It should include the target audience, the expected level of knowledge prior to the class, and the goals of the class.
 
-Fill me in.
+It is best if the attendees have some background with calculus-based college
+level physics. They should also be familiar with the SciPy Stack, in particular
+IPython, SymPy, NumPy, and SciPy. Our goal is that attendees will come away
+with the ability to model basic multibody systems, simulate and visualize the
+motion, and apply feedback controllers all in a Python framework.
+    
+# A description of the tutorial
+> suitable for posting on the SciPy website for attendees to view. It should include the target audience, the expected level of knowledge prior to the class, and the goals of the class.
+
+In this tutorial, attendees will learn how to derive, simulate, and visualize
+the motion of a multibody dynamic system with Python tools. These methods and
+techniques play an important role in the design and understanding of robots,
+vehicles, spacecraft, manufacturing machines, human motion, etc. Attendees will
+develop code to simulate the motion of a human or humanoid robot.
 
 # A more detailed outline of the tutorial content
 > including the duration of each part and exercise sessions. Please include a description of how you plan to make the tutorial hands-on.
 
-Fill me in.
+In this tutorial, attendees will learn how to derive, simulate, and visualize
+the motion of a multibody dynamic system with Python tools. The tutorial will
+demonstrate an advanced symbolic and numeric pipeline for a typical multibody
+simulation problem. These methods and techniques play an important role in the
+design and understanding of robots, vehicles, spacecraft, manufacturing
+machines, human motion, etc. At the end, the attendees will have developed code
+to simulate the uncontrolled and controlled motion of a human or humanoid
+robot.
+
+We will highlight the derivation of realistic models of motion with the SymPy
+Mechanics package. We will walk through the derivation of the equations of
+motion of a multibody system (i.e. the model or the plant), simulating and
+visualizing the free motion of the system, and finally we will add feedback
+controllers to control the plants that we derive.
 
 # Detailed installation instructions
 > for various common Python environments so that attendees can have everything ready for participating before heading to SciPy.
 
-Fill me in.
+To run these notebooks the SciPy Stack is required. To obtain the needed
+packages, we are recommending users install the Anaconda Scientific Python
+Distribution which contains most of the necessary software and eases cross
+platform installation.
+
+First, download and install Anaconda for your operating system.
+
+Then in an Anaconda terminal (Anaconda CMD prompt on Windows) upgrade to SymPy
+0.7.5 by typing and executing:
+
+pip install --upgrade sympy
+
+Then install PyDy with:
+
+pip install pydy
+
+Note on Web Browser Compatibility If you want to see the 3D visualizations you
+must have a WebGL compliant browser. Visit http://get.webgl.org/ to see if you
+current browseris up-to-date. If not visit http://caniuse.com/webgl to choose a
+suitable browser. If not, you will need to upgrade or install another browser.
+Note that Chrome seems to be the only full proof browser for Webgl, but we've
+had success with the latest Firefox and IE 11.
 
 # If available
 > the tutorial notes, slides, exercise files, and IPython notebooks, even if they are preliminary.
+
+The tutorial materials can be previewed here:
+
+[https://github.com/pydy/pydy-tutorial-pycon-2014](https://github.com/pydy/pydy-tutorial-pycon-2014)
