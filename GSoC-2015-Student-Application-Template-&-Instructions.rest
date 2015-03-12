@@ -42,6 +42,14 @@ scheme, title your application: "GSoC 2015 Application <Your Name>: <Project
 Name>".  Old applications can be found either through the links on the main
 page of the wiki or by browsing through [[??]].
 
+Please be aware of how PyDy's codebase exists. A significant portion of the code
+resides "within" the SymPy codebase, generally all the code relating to symbolics.
+PyDy relies on SymPy in order to function. However, we also have a significant
+amount of code which isn't related to symbolics, including numerical or
+visualization code. When you're writing your proposal, you should consider whether
+your work will go under SymPy's or PyDy's domain. Just talk to us on the mailing
+list if you have any questions: the more interaction we get with you, the better!
+
 Note that your final application must be submitted at
 http://www.google-melange.com/, so do not worry about the formatting of your
 application on the wiki, as you will have to reformat it there.  You should
