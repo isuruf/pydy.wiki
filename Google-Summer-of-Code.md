@@ -16,7 +16,7 @@ inspiration.
 
   - [[GSoC 2015 Organization Application]]
   - Potential Mentors [Name|github id|melange id]
-    - Jim Crist | jcrist
+    - Jim Crist | jcrist | jcrist
     - Ondrej Certik | certik
     - Jason Moore | moorepants | moorepants
     - Tarun Gaba | tarzzz
