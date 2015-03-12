@@ -83,6 +83,18 @@ Potential Mentors: Tarun
 
 Develop GUI based tool for creating multi-body models. This would include a 2D and/or 3D drag-n-drop workspace where you can add in basic bodies, add kinematic constraints, and apply forces. This interactive work would generate SymPy Mechanics code on the fly and thus the equations of motion. If the code output or NDSolve functionality is available, the visualization could even be animated in the same interactive workspace. The commerical product Working Model has features similar to this.
 
+### High Level System Specification for Kinematic Chains
+
+Difficulty: Medium <br>
+Projects: PyDy
+Potential Mentors: Jim Crist
+
+Develop a higher level specification language that abstracts out the underlying system generation. This is similar to the "Interactive Generation of a System" project above, but takes a text based approach to it. Many systems can be modelled as a series interconnected links with varying types of joints (robots, humans, etc...). Instead of manually creating these system using the current api, a higher level markup would be desired. This could take a few different forms:
+
+1. Abstract out various types of joints (pin, ball, universal, prismatic, etc...), implementing classes for each. A nice api for building up a system from these would need to be designed and created. This design would also mesh nicely with our visualization system, as each joint/link could be matched easily with a corresponding element of the visualization. As such, the user could potentially freed from having to manually create the visualization setup later.
+2. Use a table of [Denavit-Hartenberg parameters](http://en.wikipedia.org/wiki/Denavit%E2%80%93Hartenberg_parameters). These are commonly used in robotics or the design of spatial mechanisms. As there are many conventions for DH parameters, an option to choose which convention would need to be provided.
+3. Use [exponential coordinates](http://en.wikipedia.org/wiki/Axis%E2%80%93angle_representation), and express the system as a series of twists. This is the approach taken in [Murray, Li, Sastry](http://www.cds.caltech.edu/~murray/mlswiki/index.php/Main_Page), and can result in a more compact representation for forward kinematics. These have the added benefit of not having multiple conventions (unlike DH parameters).
+
 ### Physics Abstraction Layer 
 
 Difficulty: Hard <br>
