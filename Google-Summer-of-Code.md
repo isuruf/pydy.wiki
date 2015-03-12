@@ -1,15 +1,25 @@
 # General
 
+PyDy has participated in Google Summer of Code (2009, 2011, 2012, 2013, 2014)
+under three umbrella organizations: Portland State University, SymPy, and the
+Python Software Foundation. Prospective students should develop their
+applications on this wiki. Please make a page on the wiki for your proposal and
+copy the application template to your page. Ask for feedback on the PyDy
+mailing list and find more at [Google Summer of Code
+2015](https://www.google-melange.com/gsoc/homepage/google/gsoc2015). See
+[[previous applications, ideas, and reports|Google Summer of Code]] for
+inspiration.
+
 - [[GSoC Potential Mentoring Organizations]]
 
 # 2015
 
   - [[GSoC 2015 Organization Application]]
-  - Potential Mentors
-    - Jim Crist
-    - Ondrej Certik
-    - Jason Moore
-    - Tarun Gaba
+  - Potential Mentors [Name|github id|melange id]
+    - Jim Crist | jcrist
+    - Ondrej Certik | certik
+    - Jason Moore | moorepants | moorepants
+    - Tarun Gaba | tarzzz
     - Angadh Nanjangud
     - Sachin Joglekar
     - Gilbert Gede
@@ -26,9 +36,9 @@
   - [[GSoC 2014 Application: srjoglekar246: sympy.vector module]]
   - [[GSOC 2014: Tarun Gaba(PyDy) PyDy Viz Improvements and Enhancements]]
 - Blogs
-  - [Jim Crist's blag](http://jcrist.github.io/)
+  - [Jim Crist's blog](http://jcrist.github.io/)
 
-## 2013
+# 2013
 
 - [[GSoC 2013 Potential Mentoring Organizations]]
 - [[GSoC 2013 Ideas]]
