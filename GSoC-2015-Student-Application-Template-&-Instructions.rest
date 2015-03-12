@@ -160,10 +160,12 @@ patch and get it pushed into our current master. To do this:
 
 * Set up your platform to develop with SymPy and PyDy (install git, clone
   https://github.com/sympy/sympy.git & https://github.com/pydy/pydy.git, 
-  execute tests). The page on our [[???]] will walk you
+  execute tests). We follow SymPy's approach for development, and their page
+  [[https://github.com/sympy/sympy/wiki/Development-workflow]] will walk you
   through setting up git and lays out our preferred way of development.
 
-* Create an account at GitHub and fork SymPy and PyDy (https://github.com/sympy/sympy & https://github.com/pydy/pydy).
+* Create an account at GitHub and fork SymPy and PyDy
+  (https://github.com/sympy/sympy & https://github.com/pydy/pydy).
 
 * Find something in PyDy that doesn't work or needs improvement and send us a
   git patch fixing it. If you need inspiration, feel free to fix any issue
