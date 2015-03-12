@@ -6,7 +6,7 @@
 # Documentation
 
 - [[Tutorials]]
-- [[Presenations]]
+- [[Presentations]]
 - [[Papers]]
 
 # Sprints
