@@ -1,5 +1,5 @@
-GSoC 2015 Application Template
-==============================
+GSoC 2015 Application Template & Instructions
+=============================================
 
 Things to do
 ------------
@@ -10,7 +10,7 @@ Things to do
   project ideas and get help as you start working with the code base.
 
 * Write and submit a proposal to the Google Summer of Code website 
-  (http://www.google-melange.com). Pleasedraft your project proposal on our wiki
+  (http://www.google-melange.com). Please draft your project proposal on our wiki
   (https://github.com/pydy/pydy/wiki/).  This is required, so we 
   will help you proofread it and provide feedback. See the section
   below for how to name and link to your application so we can easily find it.
@@ -40,7 +40,7 @@ you write it).  Then add your application to our list of
 [[GSoC 2015 Current Applications]].  To maintain a consistent naming
 scheme, title your application: "GSoC 2015 Application <Your Name>: <Project
 Name>".  Old applications can be found either through the links on the main
-page of the wiki or by browsing through [[_pages]].
+page of the wiki or by browsing through [[??]].
 
 Note that your final application must be submitted at
 http://www.google-melange.com/, so do not worry about the formatting of your
@@ -99,7 +99,7 @@ We will teach you what you need to know.
   in your opinion, is the most advanced Python language feature or standard
   library functionality that you have used?
 
-* What is your favorite feature of PyDY? What projects have you used it for? Demonstrate it here with a cool example.
+* What is your favorite feature of PyDy? What projects have you used it for? Demonstrate it here with a cool example.
 
 * Have you ever used git or another version control system?
 
@@ -207,4 +207,4 @@ patch and get it pushed into our current master. To do this:
 ..  LocalWords:  GSoC GitHub IRC FIXME TODO NotImplementedErrors XFAILs PDEs
 ..  LocalWords:  Freenode
 
-Template borrowed from our good friends at SymPy (`SymPy<https://github.com/sympy/sympy/wiki/GSoC-2015-Application-Template>`_).
+Template borrowed from our good friends at SymPy (`SymPy <https://github.com/sympy/sympy/wiki/GSoC-2015-Application-Template>`_).
