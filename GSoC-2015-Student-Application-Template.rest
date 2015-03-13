@@ -1,5 +1,5 @@
-A quick guide to our recommended 2015 Google Summer of Code application template
-================================================================================
+PyDy's recommended 2015 Google Summer of Code application template
+==================================================================
 
 Note: your final application must be submitted at
 http://www.google-melange.com/, so do not worry too much about the formatting of your
