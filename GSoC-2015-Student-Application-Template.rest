@@ -108,7 +108,7 @@ answered in your application somewhere. The Q/A format will probably be easiest.
 
 Patch requirement
 -----------------
-Please have a quick link to whatever patch you have submitted and was accepted and associated Github or mailing list discussions. See the patch requirements on the student instructions page here: [[GSoC 2015 Current Applications]]
+Please have a quick link to whatever patch you have submitted and was accepted and associated Github or mailing list discussions. See the patch requirements on the student instructions page here: [[GSoC-2015-Student-Application-Instructions]]
 
 
 Template borrowed from our good friends at SymPy (`SymPy <https://github.com/sympy/sympy/wiki/GSoC-2015-Application-Template>`_).
