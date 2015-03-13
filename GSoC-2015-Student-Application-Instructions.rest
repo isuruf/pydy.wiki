@@ -124,7 +124,7 @@ patch and get it pushed into our current master. To do this:
 Tips for Students (from `Python Software Foundation <https://wiki.python.org/moin/SummerOfCode/2015>`_)
 -------------------------------------------------------------------------------------------------------
 
-Here's 7 steps to help you get started:
+Here's 7 steps to help you get started.
 
  1. **Choose an organization to work with.**  Python has a lot of sub-projects (over 20 in 2014!), so this can be hard.  See "[[https://wiki.python.org/moin/SummerOfCode/FAQ#How_do_I_choose_a_project_or_a_sub-org.3F|How do I choose a project or a sub-org?]]"  if you need help.  You can try out the next steps with more than one org and make your decision once you get to know them, too!
 
