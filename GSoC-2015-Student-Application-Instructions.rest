@@ -1,5 +1,5 @@
-GSoC 2015 Application Template & Instructions
-=============================================
+GSoC 2015 Application Instructions
+==================================
 
 Things to do
 ------------
