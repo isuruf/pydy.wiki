@@ -121,4 +121,34 @@ patch and get it pushed into our current master. To do this:
   acceptance deadline.
 
 
-Template borrowed from our good friends at SymPy (`SymPy <https://github.com/sympy/sympy/wiki/GSoC-2015-Application-Template>`_).
+Tips for Students (from `Python Software Foundation <https://wiki.python.org/moin/SummerOfCode/2015>`_)
+-------------------------------------------------------------------------------------------------------
+
+Here's 7 steps to help you get started:
+
+ 1. **Choose an organization to work with.**  Python has a lot of sub-projects (over 20 in 2014!), so this can be hard.  See "[[https://wiki.python.org/moin/SummerOfCode/FAQ#How_do_I_choose_a_project_or_a_sub-org.3F|How do I choose a project or a sub-org?]]"  if you need help.  You can try out the next steps with more than one org and make your decision once you get to know them, too!
+
+ 1. **Start communicating with the developers.** Join the mailing list, IRC channel, or any other communication channels the developers use.  Listen, get to know the people involved, and ask questions.
+  * If you want to make the best first impression, DO NOT start emails with "Dear Sir."  Python has many mentors who are female and/or prefer other forms of address.  Try "Dear developers" or "Dear mentors" if  you're sending a general email, or use whatever name they use on their email if you're addressing a specific person.  Culturally speaking, first names or chosen nicknames are fine for most open source projects.
+
+ #. **Set up your own development environment.**
+ #. **Find some beginner-friendly bugs and try to fix them.**  Many projects have these tagged as "easy" "bite-size" or "beginner-friendly"
+  * Note that if you apply as a student with the PSF you will be asked to submit a code sample, generally code related to your project.  A few fixed bugs with code accepted upstream will make your application look great!
+  * Having trouble figuring out which bugs are beginner-friendly?  Send an email to the project mailing list saying something like "Hi, I'm a student developer interested in getting some open source experience and I was wondering if anyone could suggest some bugs that are suitable for a beginner in this project?"
+  * Some projects have beginner-friendly "bite-sized" bugs listed in the OpenHatch search engine, found here: http://openhatch.org/search/
+ #. **Find bugs and report them.** Hopefully you won't encounter too many, but it's always a good idea to get familiar with your project's bug reporting process.
+ #. **Help with documentation.**  As a beginner in your project, you're going to see things that are confusing that more experienced developers may not notice.  Take advantage of your beginner mindset and make sure to document anything you think is missing!
+ #. **Help others.** This is a great idea for a lot of reasons: explaining things can help you learn them better, demonstrating your skills as a good community member can make you more memorable when your mentors have to choose candidates, and being helpful makes your community a better place!
+
+Not sure which projects will be participating in 2015?  Well, neither are we!  Many orgs won't decide until they can get commitment from mentors, and often mentors don't know their schedules until closer to the start of the GSoC period.  But you can take a look at [[https://wiki.python.org/moin/SummerOfCode/2014|the list of organizations who participated in 2014]] or [[https://wiki.python.org/moin/SummerOfCode|previous years]] to get an idea of what projects might be participating.  If you're interested in a Python-based project that hasn't participated in GSoC in the past, feel free to tell them to get in touch with Terri and the other org admins to learn more about participating in 2015.  They can reach all the org admins at the following email alias: soc2015-general-owner(at)python.org
+
+More information about writing your application will be available here closer to the start of the student application period.
+
+ * Python has a short Frequently Asked Questions lists that can be found in SummerOfCode/FrequentlyAskedQuestions
+
+ * Students may also wish to read the more comprehensive [[http://en.flossmanuals.net/GSoCStudentGuide/|GSoC Student Guide]], which includes a lot of tips about how to be awesome at GSoC.
+
+
+
+
+Template adapted from our good friends at SymPy (`SymPy <https://github.com/sympy/sympy/wiki/GSoC-2015-Application-Template>`_).
