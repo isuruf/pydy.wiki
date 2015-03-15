@@ -28,7 +28,9 @@ tutorials locally on using Python for scientific applications, and also has
 co-taught undergraduate engineering courses.
 
 ## Tarun Gaba
-Please fill me in.
+Tarun is a graduate from Indian Institute of Technology, Varanasi from Metallurgical Engineering.
+He is a core contributor to PyDy, and have been contributing in scientific computing and visualization
+related packages like IPython, bokeh etc. Tarun has been a Google Summer of Code student for two consecutive years under PyDy, and also co-tutored at PyCon, Montreal 2014. 
 
 # A list of prerequisite skills expected of attendees
 > so that participants can chose level appropriate tutorials.
