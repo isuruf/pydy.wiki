@@ -69,4 +69,8 @@ I have submitted several PRs to Sympy, Sympy Gamma and helped with pydy's new th
 
   This is a big PR. It adds support for converting sympy Gamma's results to ipython notebook. It works perfectly but there is a search for a better patch, Thus, its still open although it is mergeable.
 
+- [PR 11](https://github.com/pydy/pydy.github.io.src/pull/11)
+
+  This is to create a custom sphinx theme for pydy.org. It is coded from scratch and is in the process of reviewing.
+
 ## References
