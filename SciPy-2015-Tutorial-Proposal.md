@@ -78,8 +78,8 @@ Each notebook contains explanatory text, figures, graphs, etc. that pair with
 the spoken lecture. We also present some of the dynamics materials on the
 chalkboard. The notebooks contain exercises that are interspersed between the
 materials and examples. We try to follow each 10 minutes of teaching with an
-exercise. We will updating the notebooks to with more exercises that when
-previously given. There are both canned and open ended exercises. The length of
+exercise. More exercises are used than when this tutorial was previously given. 
+There are both canned and open ended exercises. The length of
 the exercises varies 3 minutes to 15 minutes.
 
 # Detailed installation instructions
