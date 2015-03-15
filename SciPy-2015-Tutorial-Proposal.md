@@ -53,28 +53,9 @@ controllers to control the plants that we derive.
 # Detailed installation instructions
 > for various common Python environments so that attendees can have everything ready for participating before heading to SciPy.
 
-To run these notebooks the SciPy Stack is required. To obtain the needed
-packages, we are recommending users install the Anaconda Scientific Python
-Distribution which contains most of the necessary software and eases cross
-platform installation.
+Detailed installation instructions are provided in the tutorial materials:
 
-First, download and install Anaconda for your operating system.
-
-Then in an Anaconda terminal (Anaconda CMD prompt on Windows) upgrade to SymPy
-0.7.5 by typing and executing:
-
-pip install --upgrade sympy
-
-Then install PyDy with:
-
-pip install pydy
-
-Note on Web Browser Compatibility If you want to see the 3D visualizations you
-must have a WebGL compliant browser. Visit http://get.webgl.org/ to see if you
-current browseris up-to-date. If not visit http://caniuse.com/webgl to choose a
-suitable browser. If not, you will need to upgrade or install another browser.
-Note that Chrome seems to be the only full proof browser for Webgl, but we've
-had success with the latest Firefox and IE 11.
+https://github.com/pydy/pydy-tutorial-pycon-2014#installation
 
 # If available
 > the tutorial notes, slides, exercise files, and IPython notebooks, even if they are preliminary.
