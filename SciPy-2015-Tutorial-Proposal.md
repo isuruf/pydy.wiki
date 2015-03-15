@@ -19,8 +19,13 @@ lecturer, is a certified Software Carpentry instructor, and lead several
 scientific computing workshops including tutorials at PyCon and SciPy in the
 past.
 
-## James Crist
-Please fill me in.
+## Jim Crist
+Jim is a graduate student at the University of Minnesota, studying Mechanical
+Engineering. He is a core contributor to both the SymPy and PyDy projects, and
+uses these packages in a workflow to do everything from modeling dynamic systems
+to testing estimation and control algorithms. Jim has given several talks and
+tutorials locally on using Python for scientific applications, and also has
+co-taught undergraduate engineering courses.
 
 ## Tarun Gaba
 Please fill me in.
