@@ -1,0 +1,24 @@
+- Familiarize yourself with the guidelines from PSF, NumFOCUS, SymPy, and PyDy:
+  - https://wiki.python.org/moin/SummerOfCode/2015
+  - https://github.com/numfocus/gsoc
+  - https://github.com/sympy/sympy/wiki#google-summer-of-code
+  - https://github.com/pydy/pydy/wiki/Google-Summer-of-Code
+- Join the PSF, NumFOCUS, SymPy, and PyDy email lists:
+  - https://mail.python.org/mailman/listinfo/soc2015-general (read archived announcements from Terri)
+  - https://mail.python.org/mailman/listinfo/soc2015-mentors
+  - https://groups.google.com/a/numfocus.org/forum/#!forum/gsoc
+  - https://groups.google.com/forum/#!forum/sympy
+  - https://groups.google.com/forum/#!forum/pydy
+- Create a new profile on Melange (even if you did so in previous years!)
+- Fill out the [mentor form](https://docs.google.com/forms/d/1NKCS010arvlTh4OXGfaZveqk7B8DG53QUVQ0flgTCdY/viewform?c=0&w=1) for the PSF.
+- Request a connection with both the PSF and NumFOCUS in Melange so that you can be recognized as a mentor.
+- Add your name to the PyDy wiki, SymPy wiki, and the NumFOCUS mentor lists. Include both your Melange and Github handles:
+  - https://github.com/pydy/pydy/wiki/Google-Summer-of-Code#2015
+  - https://github.com/sympy/sympy/wiki/GSoC-2015-Ideas#potential-mentors
+  - https://github.com/numfocus/gsoc/blob/master/organization/team.md
+- Edit our [[GSoC 2015 Ideas|ideas page]] with your ideas. Add your name beside projects you are willing to mentor.
+- Respond to **all** [1] students on the mailing lists and the chat rooms and help them develop their applications. The idea is to merge them into the community early on so that their proposal suits the community.
+- Spread the word about the program using this (email|https://docs.google.com/a/umn.edu/document/d/1fOCt8E6Qn-H9ZToxxLHVc_UK3bWzYQEPvrrVxQyTY9I/edit?usp=sharing).
+- Note that Google asks us to keep acceptance/rejection information under wraps until the official announcement.
+
+[1] Google's [policy](https://www.google-melange.com/gsoc/document/show/gsoc_program/google/gsoc2015/help_page?ModPagespeed=noscript#2._What_is_the_role_of_a_mentoring) is that we engage everyone.
