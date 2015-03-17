@@ -16,9 +16,9 @@
   - https://github.com/pydy/pydy/wiki/Google-Summer-of-Code#2015
   - https://github.com/sympy/sympy/wiki/GSoC-2015-Ideas#potential-mentors
   - https://github.com/numfocus/gsoc/blob/master/organization/team.md
-- Edit our [[GSoC 2015 Ideas|ideas page]] with your ideas. Add your name beside projects you are willing to mentor.
+- Edit our [[ideas page|GSoC 2015 Ideas]] with your ideas. Add your name beside projects you are willing to mentor.
 - Respond to **all** [1] students on the mailing lists and the chat rooms and help them develop their applications. The idea is to merge them into the community early on so that their proposal suits the community.
-- Spread the word about the program using this (email|https://docs.google.com/a/umn.edu/document/d/1fOCt8E6Qn-H9ZToxxLHVc_UK3bWzYQEPvrrVxQyTY9I/edit?usp=sharing).
+- Spread the word about the program using this [email](https://docs.google.com/a/umn.edu/document/d/1fOCt8E6Qn-H9ZToxxLHVc_UK3bWzYQEPvrrVxQyTY9I/edit?usp=sharing).
 - Note that Google asks us to keep acceptance/rejection information under wraps until the official announcement.
 
 [1] Google's [policy](https://www.google-melange.com/gsoc/document/show/gsoc_program/google/gsoc2015/help_page?ModPagespeed=noscript#2._What_is_the_role_of_a_mentoring) is that we engage everyone.
