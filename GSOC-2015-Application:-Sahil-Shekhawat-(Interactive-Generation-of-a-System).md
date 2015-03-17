@@ -1,3 +1,5 @@
+**Please see the demo of this project <br> https://github.com/sahilshekhawat/pydy-interactive-generation-of-system-demo**
+
 ## Myself
 
 * **Name:** Sahil Shekhawat
@@ -22,53 +24,32 @@ I have submitted several PRs to Sympy, Sympy Gamma and helped with pydy's new th
 #### Merged
 **Sympy**
 
-- [PR 8898](https://github.com/sympy/sympy/pull/8898):
+- [PR 8898](https://github.com/sympy/sympy/pull/8898):This was to fix issue [#8678](https://github.com/sympy/sympy/issues/8678), which was to fix inconsistent behaviour of ``isBoolean``.
 
-  This was to fix issue [#8678](https://github.com/sympy/sympy/issues/8678), which was to fix inconsistent behaviour of ``isBoolean``.
-
-- [PR 7303](https://github.com/sympy/sympy/pull/7303):
-
-  The issue was that ``count_ops`` was not working with logical operations. Fixed that by creating a binary tree and adding support for logical operations. It fixed issue [#7010](https://github.com/sympy/sympy/issues/7010)
+- [PR 7303](https://github.com/sympy/sympy/pull/7303): The issue was that ``count_ops`` was not working with logical operations. Fixed that by creating a binary tree and adding support for logical operations. It fixed issue [#7010](https://github.com/sympy/sympy/issues/7010)
 
 **Sympy Gamma**
 
-- [PR 33](https://github.com/sympy/sympy_gamma/pull/33):
+- [PR 33](https://github.com/sympy/sympy_gamma/pull/33): Some Frontend UI fixes to Sympy Gamma.
 
-  Some Frontend UI fixes to Sympy Gamma.
-
-- [PR 39](https://github.com/sympy/sympy_gamma/pull/39):
+- [PR 39](https://github.com/sympy/sympy_gamma/pull/39):This was to fix issue [#37](https://github.com/sympy/sympy_gamma/issues/37) in Sympy Gamma. This fixed errors in ``satisfiable`` in Gamma.
   
-  This was to fix issue [#37](https://github.com/sympy/sympy_gamma/issues/37) in Sympy Gamma. This fixed errors in ``satisfiable`` in Gamma.
-  
-- [PR 47](https://github.com/sympy/sympy_gamma/pull/47):
-
-  Fixed browser compatibility issues in Sympy Gamma. Some features were not working with Firefox. 
+- [PR 47](https://github.com/sympy/sympy_gamma/pull/47):  Fixed browser compatibility issues in Sympy Gamma. Some features were not working with Firefox. 
 
 **pydy.github.io.src**
 
-- [PR 11](https://github.com/pydy/pydy.github.io.src/pull/11)
+- [PR 11](https://github.com/pydy/pydy.github.io.src/pull/11)This is to create a custom sphinx theme for pydy.org. Made from scratch was merged in [PR #16](https://github.com/pydy/pydy.github.io.src/pull/16)
 
-  This is to create a custom sphinx theme for pydy.org. Made from scratch was merged in [PR #16](https://github.com/pydy/pydy.github.io.src/pull/16)
+- [PR 20](https://github.com/pydy/pydy.github.io.src/pull/20):Some minor fixes to pydy.org's new theme.
 
 #### Awaiting Merge
 **Sympy**
 
-- [PR 8897](https://github.com/sympy/sympy/pull/8897):
-
-  It has fixed [#8687](https://github.com/sympy/sympy/issues/8786), which is to not define ``euler function`` for negative numbers.
+- [PR 8897](https://github.com/sympy/sympy/pull/8897): It has fixed [#8687](https://github.com/sympy/sympy/issues/8786), which is to not define ``euler function`` for negative numbers.
 
 **Sympy Gamma**
 
-- [PR 32](https://github.com/sympy/sympy_gamma/pull/32):
-
-  This is a big PR. It adds support for converting sympy Gamma's results to ipython notebook. It works perfectly but there is a search for a better patch, Thus, its still open although it is mergeable.
-
-**pydy.github.io.src**
-
-- [PR 20](https://github.com/pydy/pydy.github.io.src/pull/20):
-
-  Some minor fixes to pydy.org's new theme.
-
+- [PR 32](https://github.com/sympy/sympy_gamma/pull/32):This is a big PR. It adds support for converting sympy Gamma's results to ipython notebook. It works perfectly but there is a search for a better patch, Thus, its still open although it is mergeable.
 
 # The Project
 ## Overview
