@@ -75,7 +75,7 @@ There will be some predefined constraints also, which user can changed under set
     * Change Settings which contains default values.
     * Run visualize of System using pydy-viz.
 
-GUI will send values of all constraints and interconnection of objects using arrays to the API via AJAX calls (similar to the current working of pydy-viz). API will use these values and generate code using different classes.
+GUI will send values of all constraints and interconnection of objects using arrays to the API via  IPython module, mainly its Display capabilities for JavaScripts and HTML, in IPython Notebooks.(similar to the current working of pydy-viz). API will use these values and generate code using different classes.
 Thus, providing user a complete tool to create and visualize a system interactively.
 
 ## Implementation
