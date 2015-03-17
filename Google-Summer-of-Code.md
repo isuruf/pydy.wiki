@@ -20,10 +20,14 @@ inspiration.
     - Ondrej Certik | certik
     - Jason Moore | moorepants | moorepants
     - Tarun Gaba | tarzzz
-    - Angadh Nanjangud
     - Sachin Joglekar
     - Gilbert Gede
+  - [[GSoC 2015 Student Application Instructions]]  
   - [[GSoC 2015 Ideas]]
+  - [[GSoC 2015 Student Application Template]]
+  - Applications
+    - [[GSOC 2015 Application: Sahil Shekhawat (Interactive Generation of a System)]]
+
 
 # 2014
 
