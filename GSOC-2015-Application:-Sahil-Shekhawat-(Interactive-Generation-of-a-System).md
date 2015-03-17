@@ -53,7 +53,30 @@ I have submitted several PRs to Sympy, Sympy Gamma and helped with pydy's new th
 
 # The Project
 ## Overview
-Develop GUI based tool for creating multi-body models. This would include a 2D and/or 3D drag-n-drop workspace where you can add in basic bodies, add kinematic constraints, and apply forces. This interactive work would generate SymPy Mechanics code on the fly and thus the equations of motion. If the code output or NDSolve functionality is available, the visualization could even be animated in the same interactive workspace. The commerical product Working Model has features similar to this.
+I intent to create a GUI (browser) based tool which can create multi-body models interactively and generate Sympy's mechanics code and its EoMs on the fly.The project is divided in two parts.
+
+1. **(Backend) Python API:** - It will generate the code based on the kinematic contraints and arrangement of bodies in GUI. It will be divided into several parts like:
+
+    * Reference Frames
+    * Various Basic Objects
+    * Forces
+    * EoMs
+    * System using Kanes Method.
+
+Each of these parts will have different classes which will generate codes. The generated code from all of these parts will be used to generate EoMs and Systems. 
+There will be some predefined constraints also, which user can changed under settings e.g ``value of g``
+
+2. **(Front-end) GUI:** It will use [interact.js](interactjs.io) to create all the gestures. It will include 2D and 3D  workspace which will have options to:
+
+    * Drag and Drop basic bodies
+    * Add or change Kinematic Constraints.
+    * Apply forces.
+    * View The generated python code.
+    * Change Settings which contains default values.
+    * Run visualize of System using pydy-viz.
+
+GUI will send values of all constraints and interconnection of objects using arrays to the API via AJAX calls (similar to the current working of pydy-viz). API will use these values and generate code using different classes.
+Thus, providing user a complete tool to create and visualize a system interactively.
 
 ## Implementation
 
