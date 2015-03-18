@@ -21,7 +21,7 @@ inspiration.
     - Ondrej Certik | certik
     - Jason Moore | moorepants | moorepants
     - Tarun Gaba | tarzzz
-    - Sachin Joglekar
+    - Sachin Joglekar | srjoglekar246 | srjoglekar246
     - Gilbert Gede
   - [[GSoC 2015 Student Application Instructions]]  
   - [[GSoC 2015 Ideas]]
