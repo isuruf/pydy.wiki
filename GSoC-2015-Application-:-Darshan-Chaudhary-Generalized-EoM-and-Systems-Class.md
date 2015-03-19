@@ -97,6 +97,8 @@ I chose this project because of my familiarity with the topic and also because t
 
 ####Method of Characteristics
 
+@moorepants: What is all this PDE stuff? We don't even deal with PDE's in the mechanics package.
+
 Currently, the Partial Differential Equations solver in SymPy is capable of finding the general solutions of 1st Order Linear and semi-linear PDEs of a certain type. For example :
 
 ```python
