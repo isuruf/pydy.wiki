@@ -215,3 +215,6 @@ Thus, the equations as in Kanes form are :
 
 #Timeline
 TODO
+
+#References
+1. The Lagrangian derivation of Kane's Equations. [Link](http://www.tcsme.org/Papers/Vol31/Vol31No4Paper3.pdf) 
