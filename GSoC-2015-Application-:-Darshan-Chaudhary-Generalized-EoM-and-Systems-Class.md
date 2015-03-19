@@ -65,7 +65,7 @@ I started following the SymPy community in December and made my first PR in Janu
 #Project Idea
 
 ##Introduction
-Currently, there are two methods employed to generate the EoMs. They are the Kanes method and the Lagrangian method. Both these methods give the equations in different forms. This is undesired as a a uniform output across methods would enable PyDy to have a standard workflow. My project aims to achieve the standard workflow. I plan to do this by working on :
+Currently, there are two methods employed to generate the EoMs. They are the Kanes method and the Lagrangian method. Both these methods give the equations in different forms. This is undesired as a a uniform output across methods would enable PyDy to have a standard workflow. My project aims to achieve the standard workflow. I chose this project because of my familiarity with the basics of the topic and also because once done, this will give a standard workflow to the toolkit. I would like to work on 2 things: 
 
 ####Generalized equations of Motion
 I propose to generalize the equations of motion by introducing an abstract base class that standardizes the EoMs returned. Two methods are implemented to solve for them now :
@@ -76,11 +76,6 @@ The Newton-Euler method is comprehensive in that a complete solution for all the
 	 	
 Kane’s method offers the advantages of both the Newton-Euler and Lagrange methods without the disadvantages.  With the use of generalized forces the need for examining interactive and constraint forces between bodies is eliminated. Since Kane’s method does not employ the use of energy functions, differentiating is not a problem.
 
-For a system of n rigid bodies with r independent quasi-velocities Uj, Kane's equations are written as :
-##PIC##
-
-where : 
-##PIX##
 
 #####Lagrangian's method
 
@@ -88,66 +83,41 @@ Lagrange’s Equations provides a method for disregarding all interactive and co
 
 To simplify the differentiations of the system kinetic energy, I plan to use closed-form expressions for the partial derivatives of the translational and angular velocities of a body with respect to the system generalized coordinates and velocities as described in the paper. Using the above-mentioned closed-form relations, the Euler-Lagrange formalism **produces the equations of motion in the form of Kane's equations.** 
 
+####Better Systems class
 
-
-We need to create an abstract base class for equations of motion methods (LagrangesMethod, KanesMethod) and develop a better generalized System class that consumes or uses the *Methods classes. Ideally we'd have a standard way for a user to build up a symbolic system and the system has all of the methods needed to do further analyses, simulation, and visualization.
-
-
-I chose this project because of my familiarity with the topic and also because this module is in my opinion an important part of SymPy with a lot of room for development. I would like to extend it's functionality by implementing 2 methods. 
-
-####Method of Characteristics
-
-@moorepants: What is all this PDE stuff? We don't even deal with PDE's in the mechanics package.
-
-Currently, the Partial Differential Equations solver in SymPy is capable of finding the general solutions of 1st Order Linear and semi-linear PDEs of a certain type. For example :
-
-```python
->>> f = Function('f')
->>> u = f(x, y)
->>> eq=Eq(x*u.diff(x)-y*u.diff(y))
->>> pdsolve(eq)
-f(x, y) == F(x*y)
->>> #More complex problems are well handled too. 
->>> eq=Eq((x**2)*u.diff(x)+x*u.diff(y)-u)
->>> pdsolve(eq)
-f(x, y) == F(y - log(x))*exp(-1/x)
-```
-
-However, it is not able to solve some types of semi-linear problems :
-
-
-```python
->>> f = Function('f')
->>> u = f(x, y)
->>> eq=Eq((x+y)*u.diff(x)+x*u.diff(y))
->>> pdsolve(eq)
-NotImplementedError...
->>> eq=Eq(u.diff(x)+x*u.diff(y)-sin(u))
-NotImplementedError...
->>>  eq=Eq(u.diff(x)+x*u.diff(y)-u**2)
-NotImplementedError...
-```
-
-Quasilinear PDEs are also not solved at all :
-
-
-```python
->>> f = Function('f')
->>> u = f(x, y)
->>> eq=Eq(u*u.diff(x))
->>> pdsolve(eq)
-NotImplementedError...
-```
-Method of Characteristics can be used to handle both the above categories of 1st order PDEs. 
-
-####Classification of 2nd order PDEs
-
-After being able to solve the 1st order PDEs, I would like to implement the classification of 2nd order PDEs. Classification is important because the general theory and the methods of solution apply only to a given class of equations. The classification of 2nd order PDEs will serve as the bedrock for the future endeavor of solving them. 
-
+*TODO*
+______________
 
 ##Theory
 
-####Method of Characteristics
+####Generalized EoMs
+
+For a system of n rigid bodies with r independent quasi-velocities Uj, Kane's equations are written as :
+![eq1](http://postimg.org/image/3rwdqo9kh/)
+
+where : 
+##PIX##
+
+Lagrange equation is written in vector form as :
+##PIX##
+
+LEGEND. SAY WHAT IS every symbol in the pictures. 
+for eg say, T = THE MATRIX PICTURE.
+
+Converting this to the Kanes form, 
+
+computing d/dt(delT/delq-dot)
+computing the other one
+
+write about the addition to those present, for external forces, 
+
+get the substitution pictures, 
+write as in the doc, 
+blah blah, this is the same form as Knaes Eqs.
+
+say the part in the brackets has both the newton and the other part.
+
+
 
 The general form of a 1st order partial differential equations solution to `u(x,y)` having 2 independent variables `x` and `y` is: 
 
