@@ -127,14 +127,13 @@ Also, we know :
 
 ![](https://github.com/darshanime/pydy/blob/master/pictures/nine.png)
 
-Jacobian Jw, its time rate, and the cross-product matrix [w x] of the angular velocity
+where we have the Jacobian `Jw`, its time rate and the cross-product matrix `[w x]` of the angular velocity
 
-Another relation that we will need in our derivation is the expression for the partial derivative of the velocity of the
- body mass-centre with respect to the system generalized coordinates:
+Another relation that we will need in our derivation is the expression for the partial derivative of the velocity of the body mass-centre with respect to the system generalized coordinates:
 
 ![](https://github.com/darshanime/pydy/blob/master/pictures/ten.png)
 
-TO FIND all the terms of this equation : 
+To find all the terms of this equation : 
 
 ![](https://github.com/darshanime/pydy/blob/master/pictures/11.png)
 
@@ -142,7 +141,7 @@ TO FIND all the terms of this equation :
 
 ![](https://github.com/darshanime/pydy/blob/master/pictures/13.png)
 
-where the Jacobian matrix Ji and the inertia dyad Mi of the ith link are defined as : 
+where the Jacobian matrix `Ji` and the inertia dyad `Mi` of the ith link are defined as : 
 
 ![](https://github.com/darshanime/pydy/blob/master/pictures/14.png)
 
@@ -211,44 +210,6 @@ and the RHS is :
 Thus, the equations as in Kanes form are : 
 
 ![](https://github.com/darshanime/pydy/blob/master/pictures/29.png)
-
-
-##Implementation
-
-####Method of Characteristics
-
-I will work through an example to show the method I intend to implement in SymPy. 
-
-Taking `2*y*ux + u*uy = 2y*u^2`
-
-Here, we have `a = 2*y`, `b = u`, `c = 2y*u^2`. 
-
-Thus, the ODEs we have are :
-
-`du/dy = 2y*u^2 / u` and `dy/dx = u/2*y`. 
-
-
-
-`du/dy = 2y*u^2 / u` is a simple separable ODE which can be solved by the current ODE solver in SymPy. We get `u=A*e^(y^2))` where `A` is the constant of integration.
-
-Similarly, for the 2nd equation, 
-`dy/dx = u/2*y` is equivalent to `dy/dx = A*e^(y^2))/2*y`. 
-This again is the case of separable ODE solvable in SymPy.
-We get `Ax + e^(−y^2) = B` where `B` is another constant of integration. The general solution is expressed by writing `A = F (B)`. 
-
-Which gives the solution as:
-`u(x,y) = e^(y^2)*F((1+x*u)*e^(-y^2))`. 
-
-Thus, the method of characteristics reduces the PDE to a simple system of ODEs which can be handled with the now robust ODE solver in SymPy. 
-
-####Classification of 2nd order PDEs
-
-Taking an example of the wave equation,`uxx − uyy = 0`, here `A = -1, B = 0, C = 1` and `B^2 − 4AC = 4 > 0`. Hence, it is of hyperbolic type.
-
-For `ux = uyy` (Heat equation),  `A = −1, B = 0, C = 0. B^2 − 4AC = 0`. Thus, it is
-of parabolic type.
-
-Also, for the Tricomi equation, `uxx + x*uyy = 0`,  `B^2 − 4AC = −4x`. Thus, the given PDE is hyperbolic for `x < 0` and elliptic for `x > 0`.
 
 #Timeline
 TODO
