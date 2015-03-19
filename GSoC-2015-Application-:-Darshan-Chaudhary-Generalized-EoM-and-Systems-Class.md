@@ -5,8 +5,6 @@
 
 **e-mail** : deathbullet@gmail.com
 
-**IRC** : deathbullet
-
 **Github** : darshanime
 
 **Blog** : darshanime.github.io
@@ -93,14 +91,16 @@ ______________
 ####Generalized EoMs
 
 For a system of n rigid bodies with r independent quasi-velocities Uj, Kane's equations are written as :
+
 ![](https://github.com/darshanime/pydy/blob/master/pictures/one.png)
 
-
 where : 
-##PIX##
+
+![](https://github.com/darshanime/pydy/blob/master/pictures/two.png)
 
 Lagrange equation is written in vector form as :
-##PIX##
+
+
 
 LEGEND. SAY WHAT IS every symbol in the pictures. 
 for eg say, T = THE MATRIX PICTURE.
