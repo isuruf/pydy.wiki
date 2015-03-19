@@ -100,85 +100,118 @@ where :
 
 Lagrange equation is written in vector form as :
 
+![](https://github.com/darshanime/pydy/blob/master/pictures/three.png)
 
+and the vector of generalized forces can be obtained as : 
 
-LEGEND. SAY WHAT IS every symbol in the pictures. 
-for eg say, T = THE MATRIX PICTURE.
+![](https://github.com/darshanime/pydy/blob/master/pictures/four.png)
 
-Converting this to the Kanes form, 
+In case, one can choose the joint values as a set of independent generalized coordinates, the
+Lagrange equation can be written as :
 
-computing d/dt(delT/delq-dot)
-computing the other one
+![](https://github.com/darshanime/pydy/blob/master/pictures/five.png)
 
-write about the addition to those present, for external forces, 
+The kinetic energy of the system of n rigid-bodies can be computed as:
 
-get the substitution pictures, 
-write as in the doc, 
-blah blah, this is the same form as Knaes Eqs.
+![](https://github.com/darshanime/pydy/blob/master/pictures/six.png)
 
-say the part in the brackets has both the newton and the other part.
+The angular and the translational velocities are, in general, nonlinear functions of the generalized coordinates of the system, q, and linear functions of the generalized velocities, q. The relations:
 
+![](https://github.com/darshanime/pydy/blob/master/pictures/seven.png)
 
+where `Jwi` and `Jvi` :
 
-The general form of a 1st order partial differential equations solution to `u(x,y)` having 2 independent variables `x` and `y` is: 
+![](https://github.com/darshanime/pydy/blob/master/pictures/eight.png)
 
-`f(x,y,du/dx, du/dy)=0'
+Also, we know : 
 
-The classification is as follows :
+![](https://github.com/darshanime/pydy/blob/master/pictures/nine.png)
 
-**Linear** :
+Jacobian Jw, its time rate, and the cross-product matrix [w x] of the angular velocity
 
-`a(x,y)du/dx + b(x,y)du/dy = c(x,y)u` where `a,b,c` are suitable functions. 
-These can be solved presently. 
+Another relation that we will need in our derivation is the expression for the partial derivative of the velocity of the
+ body mass-centre with respect to the system generalized coordinates:
 
+![](https://github.com/darshanime/pydy/blob/master/pictures/ten.png)
 
-**Semi-linear** :
+TO FIND all the terms of this equation : 
 
-`a(x,y)du/dx + b(x,y)du/dy = c(x,y,u)` where `a,b,c` are suitable functions. 
-Cannot be solved presently. 
+![](https://github.com/darshanime/pydy/blob/master/pictures/11.png)
 
+![](https://github.com/darshanime/pydy/blob/master/pictures/12.png)
 
-**Quasi-Linear** :
+![](https://github.com/darshanime/pydy/blob/master/pictures/13.png)
 
-`a(x,y,u)du/dx + b(x,y,u)du/dy = c(x,y,u)` where `a,b,c` are suitable functions. 
-Cannot be solved presently.
+where the Jacobian matrix Ji and the inertia dyad Mi of the ith link are defined as : 
 
+![](https://github.com/darshanime/pydy/blob/master/pictures/14.png)
 
-The general solution to the above problems can be found using the Method of Characteristics. 
+Thus, we get :
 
-Solution for the general equation :
+![](https://github.com/darshanime/pydy/blob/master/pictures/15.png)
 
-`a(x,y,u)du/dx + b(x,y,u)du/dy = c(x,y,u)` or, simply written as `a*ux + b*uy = c`.
+Computing `delT/delq` :
 
-Since we are dealing with 2 independent variables, the solution `u=u(x,y)` is represented as a surface in 3D space as `z=u(x,y)`. The surface `u(x,y)-z=0` has a normal vector `(ux,uy,-1)` on every point. 
+![](https://github.com/darshanime/pydy/blob/master/pictures/16.png)
 
-Thus, rewriting our quasi-linear equation `a*ux + b*uy = c` as `(a,b,c).(ux,uy,-1)=0` we assert that the vectors `(a,b,c)` and `(ux,uy,-1)` are orthogonal. Thus, the solution surface `z=u(x,y)` has `(a,b,c)` as it's tangent everywhere. 
+where `Wi` is the skew symmetric 6x6 angular velocity dyad. It is defined as :
 
-The solution of the quasi-linear equation can thus be expressed by the description of the tangent plane in terms of the slope of this surface: 
+![](https://github.com/darshanime/pydy/blob/master/pictures/17.png)
 
-`dz/dx=c/a`    and    `dz/dy=c/b`. 
+Substituting the above derived forms into :
 
+![](https://github.com/darshanime/pydy/blob/master/pictures/18.png)
 
-These are 2 coupled ODEs which can be solved to get two arbitrary constants of integration from which a general solution can be obtained by invoking a general functional relation between the two constants.
+we get, after some manipulations, 
 
-We also have `dy/dx = b/a` defining the family of curves sitting on the solution surface called the *characteristic curves*. 
+![](https://github.com/darshanime/pydy/blob/master/pictures/19.png)
 
+which is the same form as the EoMs derived using the Kanes method.
 
-####Classification of 2nd order PDEs
+The part of the above equation within the brackets includes the inertial parts of the Newton and the Euler equations because :
 
-We have the general form of the 2nd order PDE as:
+![](https://github.com/darshanime/pydy/blob/master/pictures/20.png)
 
-`Auxx + Buxy + Cuyy + Dux + Euy + Fu + G = 0` where `A, B, C, D, E, F, G` are functions of `x` and `y`. 
+The LHS can be written as, 
 
-Now, in the region `D`, the PDE will be either **Hyperbolic**, **Parabolic** or **Elliptic**.
-The classification is as follows :
+![](https://github.com/darshanime/pydy/blob/master/pictures/21.png)
 
-```
-B**2 (x, y) − 4A(x, y)C(x, y) > 0 at (x, y) =⇒ PDE is hyperbolic at (x, y)
-B**2 (x, y) − 4A(x, y)C(x, y) = 0 at (x, y) =⇒ PDE is parabolic at (x, y)
-B**2 (x, y) − 4A(x, y)C(x, y) < 0 at (x, y) =⇒ PDE is elliptic at (x, y)
-```
-This can be extended to more than two variables.
+which can be simplified as :
+
+![](https://github.com/darshanime/pydy/blob/master/pictures/22.png)
+
+The positive-definite, symmetric matrix M is the system generalized inertia matrix
+
+If taken to the other side of the
+equation, vector h(q, q-dot) will represent the vector of centrifugal and Coriolis generalized forces.
+
+Also, we have the result :
+
+![](https://github.com/darshanime/pydy/blob/master/pictures/23.png)
+
+In constrained systems, we have 
+
+![](https://github.com/darshanime/pydy/blob/master/pictures/24.png)
+
+Substituting the previous results, we get :
+
+![](https://github.com/darshanime/pydy/blob/master/pictures/25.png)
+
+The LHS is : 
+
+![](https://github.com/darshanime/pydy/blob/master/pictures/26.png)
+
+where, the matrix `Ti` is defined as : 
+
+![](https://github.com/darshanime/pydy/blob/master/pictures/27.png)
+and the RHS is : 
+
+![](https://github.com/darshanime/pydy/blob/master/pictures/28.png)
+
+Thus, the equations as in Kanes form are : 
+
+![](https://github.com/darshanime/pydy/blob/master/pictures/29.png)
+
 
 ##Implementation
 
