@@ -122,6 +122,7 @@ The angular and the translational velocities are, in general, nonlinear function
 where `Jwi` and `Jvi` :
 
 ![](https://github.com/darshanime/pydy/blob/master/pictures/eight.png)
+_________________
 
 Also, we know : 
 
@@ -203,6 +204,7 @@ The LHS is :
 where, the matrix `Ti` is defined as : 
 
 ![](https://github.com/darshanime/pydy/blob/master/pictures/27.png)
+
 and the RHS is : 
 
 ![](https://github.com/darshanime/pydy/blob/master/pictures/28.png)
