@@ -93,7 +93,8 @@ ______________
 ####Generalized EoMs
 
 For a system of n rigid bodies with r independent quasi-velocities Uj, Kane's equations are written as :
-![eq1](http://postimg.org/image/3rwdqo9kh/)
+![desk](http://postimg.org/image/3rwdqo9kh/one.png)
+
 
 where : 
 ##PIX##
