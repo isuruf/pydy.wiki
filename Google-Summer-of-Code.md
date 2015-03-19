@@ -28,6 +28,7 @@ inspiration.
   - [[GSoC 2015 Student Application Template]]
   - Applications
     - [[GSOC 2015 Application: Sahil Shekhawat (Interactive Generation of a System)]]
+    - [[GSoC 2015 Application : Darshan Chaudhary Generalized EoM and Systems Class]]
 
 
 # 2014
