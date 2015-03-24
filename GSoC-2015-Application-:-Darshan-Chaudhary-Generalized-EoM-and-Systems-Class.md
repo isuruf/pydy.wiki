@@ -74,12 +74,23 @@ The Newton-Euler method is comprehensive in that a complete solution for all the
 	 	
 Kane’s method offers the advantages of both the Newton-Euler and Lagrange methods without the disadvantages.  With the use of generalized forces the need for examining interactive and constraint forces between bodies is eliminated. Since Kane’s method does not employ the use of energy functions, differentiating is not a problem.
 
+@moorepants: I'm not sure what you mean by the last sentence in this paragraph.
+You have to differentiate with all EoM methods to get from x to a=x''.
 
 #####Lagrangian's method
 
 Lagrange’s Equations provides a method for disregarding all interactive and constraint forces that do not perform work.  The major disadvantage of this method is the need to differentiate scalar energy functions (kinetic and potential energy) which can be tough for large multibody systems.
 
+@moorepants: I don't think that is the main disadvantage. Two of the advantages
+Kane's method has over Lagrange's is 1) there is no concept of virtual work to
+worry about in Kane's method and 2) Kane's method handles non-holonomic
+contraints in a much easier fashion (i.e. no Lagrange multipliers to worry
+about).
+
 To simplify the differentiations of the system kinetic energy, I plan to use closed-form expressions for the partial derivatives of the translational and angular velocities of a body with respect to the system generalized coordinates and velocities as described in the paper. Using the above-mentioned closed-form relations, the Euler-Lagrange formalism **produces the equations of motion in the form of Kane's equations.** 
+
+@moorepants: I don't know if the above is true. In fact I don't think it is.
+Every EoM method produces equivalent, but different equations.
 
 ####Better Systems class
 
@@ -215,6 +226,12 @@ Thus, the equations as in Kanes form are :
 
 ![](https://github.com/darshanime/pydy/blob/master/pictures/29.png)
 
+@moorepants: This is interesting. I'm not yet sure all the math is tight. I
+question whether this is possible to do for a general constrained system. You
+didn't have anything about Lagrange mulitpliers so I'm not sure you have done
+this correctly. But this will take me some time to work through your derivation
+in detail.
+
 ####Better Systems class.
 
 To widen the hold of the systems class over the workflow, I plan to introduce the following methods :
@@ -254,6 +271,10 @@ Create a new visualization frame that takes in the shape the frame is required t
 * **`System.visualize()`**
 Accept the numerical constants as arguments. Visualize the scene. 
 
+@moorepants: This is a good start, but if you added a "fake" python session
+showing how you'd use these new methods with a simple system, that'd really
+help show off what you to accomplish.
+
 #Timeline
 
 **Community bonding period (May 27 - June 17)**
@@ -268,7 +289,9 @@ Goal :
 
     If possible, I would also start coding in this phase only, so that I get a head-start
 
-
+@moorepants: What is "solving power series solution method of differential
+equations"? As far as I know there are no canned methods to solve the ODEs
+that come from non-linear multibody systems.
 
 
 #References
