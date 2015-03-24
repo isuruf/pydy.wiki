@@ -14,6 +14,8 @@ inspiration.
 
 # 2015
 
+## For Mentors
+
   - [[GSoC 2015 Organization Application]]
   - [[GSoC 2015 Mentor Instructions]]
   - Potential Mentors [Name|github id|melange id]
@@ -23,6 +25,9 @@ inspiration.
     - Tarun Gaba | tarzzz
     - Sachin Joglekar | srjoglekar246 | srjoglekar246
     - Gilbert Gede
+
+## For Students
+
   - [[GSoC 2015 Student Application Instructions]]  
   - [[GSoC 2015 Ideas]]
   - [[GSoC 2015 Student Application Template]]
