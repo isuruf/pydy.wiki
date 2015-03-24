@@ -14,6 +14,15 @@ inspiration.
 
 # 2015
 
+## For Students
+
+  - [[GSoC 2015 Student Application Instructions]]  
+  - [[GSoC 2015 Ideas]]
+  - [[GSoC 2015 Student Application Template]]
+  - Applications
+    - [[GSOC 2015 Application: Sahil Shekhawat (Interactive Generation of a System)]]
+    - [[GSoC 2015 Application : Darshan Chaudhary Generalized EoM and Systems Class]]
+
 ## For Mentors
 
   - [[GSoC 2015 Organization Application]]
@@ -25,16 +34,6 @@ inspiration.
     - Tarun Gaba | tarzzz
     - Sachin Joglekar | srjoglekar246 | srjoglekar246
     - Gilbert Gede
-
-## For Students
-
-  - [[GSoC 2015 Student Application Instructions]]  
-  - [[GSoC 2015 Ideas]]
-  - [[GSoC 2015 Student Application Template]]
-  - Applications
-    - [[GSOC 2015 Application: Sahil Shekhawat (Interactive Generation of a System)]]
-    - [[GSoC 2015 Application : Darshan Chaudhary Generalized EoM and Systems Class]]
-
 
 # 2014
 
