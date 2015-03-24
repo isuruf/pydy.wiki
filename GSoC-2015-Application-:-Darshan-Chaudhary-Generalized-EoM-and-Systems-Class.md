@@ -287,19 +287,19 @@ Goal :
 
 I in consultation with my mentor, would aim to get detailed blueprints of the methods ready before the bonding period is over.
 
-* Week 1, 2
+**Week 1, 2**
 
 **Goal**
 
 I would begin to implement the generalization of the equations of motions. This entire part would be symbolic based.   
 
-* Week 3, 4
+**Week 3, 4**
 
 **Goal**
 
 Fix bugs. Write documentation. Create examples, tests. Wrap up the part.  
 
-* Week 5, 6, 7
+**Week 5, 6, 7**
 
 Start working on the systems class.
 Complete adding the functionality to define new models using this class. 
@@ -312,19 +312,19 @@ Specifically, work on:
 
 **Midterm Evaluation**
 
-* Week 8, 9
+**Week 8, 9**
 Work on the following methods: 
 `form_eom()`
 `integrate()`
 `plot()`
 
-* Week 10, 11, 12
+**Week 10, 11, 12**
 Finish :
 `new_shape()`
 `visualization_frame()`
 `visualize()`
 
-* Week 13
+**Week 13**
 Buffer period. Resolve any backlogs if present. 
 
 **Note**:
