@@ -77,6 +77,8 @@ Kane’s method offers the advantages of both the Newton-Euler and Lagrange meth
 @moorepants: I'm not sure what you mean by the last sentence in this paragraph.
 You have to differentiate with all EoM methods to get from x to a=x''.
 
+@darshanime: I meant 
+
 #####Lagrangian's method
 
 Lagrange’s Equations provides a method for disregarding all interactive and constraint forces that do not perform work.  The major disadvantage of this method is the need to differentiate scalar energy functions (kinetic and potential energy) which can be tough for large multibody systems.
@@ -277,22 +279,60 @@ help show off what you to accomplish.
 
 #Timeline
 
-**Community bonding period (May 27 - June 17)**
+**Community bonding period (April 27 - May 25)**
 
 Goal : 
 
-* My prime focus in this time will be studying rigorously the Kanes Method as presented by Kane in Kane, T., Levinson, D. Dynamics Theory and Applications. 1985 McGraw-Hill. Also, I would 
+* My prime focus in this time will be studying rigorously dynamics, especially the Lagrangian's method from [this](http://ocw.mit.edu/courses/mechanical-engineering/2-003sc-engineering-dynamics-fall-2011/index.htm) MIT OCW course. Also, I would like the go through the Kanes Method as presented in Kane, T., Levinson, D. Dynamics Theory and Applications. 1985 McGraw-Hill.
 
+I in consultation with my mentor, would aim to get detailed blueprints of the methods ready before the bonding period is over.
 
+* Week 1, 2
 
-    I would also brush up, the various concepts related to solving power series solution method of differential equations.
+**Goal**
 
-    If possible, I would also start coding in this phase only, so that I get a head-start
+I would begin to implement the generalization of the equations of motions. This entire part would be symbolic based.   
 
-@moorepants: What is "solving power series solution method of differential
-equations"? As far as I know there are no canned methods to solve the ODEs
-that come from non-linear multibody systems.
+* Week 3, 4
 
+**Goal**
+
+Fix bugs. Write documentation. Create examples, tests. Wrap up the part.  
+
+* Week 5, 6, 7
+
+Start working on the systems class.
+Complete adding the functionality to define new models using this class. 
+Specifically, work on:
+`__init__`
+`new_frame()`
+`add_points()`
+`add_constraints()`
+`add_force()`
+
+**Midterm Evaluation**
+
+* Week 8, 9
+Work on the following methods: 
+`form_eom()`
+`integrate()`
+`plot()`
+
+* Week 10, 11, 12
+Finish :
+`new_shape()`
+`visualization_frame()`
+`visualize()`
+
+* Week 13
+Buffer period. Resolve any backlogs if present. 
+
+**Note**:
+I have no major plans for summer and hence, I will contribute full time for 45 - 50 hours a week. My college reopens mid-July but I will still be able to work full time as I will have no exams or tests.
+
+##Future
+
+After completing this project, I would have exposure to the entire codebase; right from the problem definition to the symbolic EoM generation, numerical integration to visualization. With this knowledge, I would like to stay back after the programme and help guide the future development of the toolkit.
 
 #References
 1. The Lagrangian derivation of Kane's Equations. [Link](http://www.tcsme.org/Papers/Vol31/Vol31No4Paper3.pdf) 
