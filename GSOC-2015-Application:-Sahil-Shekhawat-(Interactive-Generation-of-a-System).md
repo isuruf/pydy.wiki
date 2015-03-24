@@ -1,4 +1,4 @@
-**Please see the demo of this project <br> https://github.com/sahilshekhawat/pydy-interactive-generation-of-system-demo**
+**Please see the demo of this project <br> https://github.com/sahilshekhawat/pydy-ingen**
 
 ## Myself
 
@@ -13,11 +13,13 @@
 * **LinkedIn:** [sahilshekhawat](https://in.linkedin.com/in/sahilshekhawat)
 
 ### Bio
-I am a sophomore at Indraprastha Institute of Information Technology, Delhi, India pursuing Computer Science and Engineering (CSE) with love for open source technologies since I use many of them myself. Have been working with a startup, [Backpack](https://usebackpack.com/about) mainly as an Andoid Developer but have also worked with Ruby on Rails and am also their System Admin. I am also working on my own startup, [Mapstagram](http://mapstagram.herokuapp.com/)
-### Programming Background
-I am involved with Sympy from one and a half year now, have good knowledge of their code-base and I have contributed to [OpenCadJS](https://github.com/bebbi/OpenJsCad/pull/7) by shifting their backend from lightgl.js to three.js (OpenCadJS is 3D solid CAD using only Javascript) .
+I am a sophomore at Indraprastha Institute of Information Technology, Delhi, India pursuing Computer Science and Engineering (CSE) with passion for open source technologies. Its my way to contribute back, since I have used a lot of technologies myself during my work. <br>
+Have been working with a startup, [Backpack](https://usebackpack.com/about) mainly as an Andoid Developer but have also worked with Ruby on Rails and am also their System Admin. I also had my own startup, [Mapstagram](http://mapstagram.herokuapp.com/)
 
-With knowledge and experience with Sympy and Three.js, I will be able to bring out the deliverables mentioned below within the timeframe.
+### Programming Background
+I am involved in Sympy community from one and a half year now, have good knowledge of their code-base and I have contributed to **[OpenCadJS](https://github.com/bebbi/OpenJsCad/pull/7)** by shifting their backend from lightgl.js to three.js (OpenCadJS is 3D solid CAD using only Javascript) .
+
+With knowledge and experience with Sympy (Python in general) and three.js I will be able to bring out the deliverables mentioned below within the timeframe.
 
 ### Patch Requirement
 I have submitted several PRs to Sympy, Sympy Gamma and helped with pydy's new theme.<br>
@@ -49,37 +51,31 @@ I have submitted several PRs to Sympy, Sympy Gamma and helped with pydy's new th
 
 **Sympy Gamma**
 
-- [PR 32](https://github.com/sympy/sympy_gamma/pull/32):This is a big PR. It adds support for converting sympy Gamma's results to ipython notebook. It works perfectly but there is a search for a better patch, Thus, its still open although it is mergeable.
+- [PR 32](https://github.com/sympy/sympy_gamma/pull/32):This is a big PR. It adds support for converting Sympy Gamma's results to Ipython notebook. It works perfectly but there is a search for a better patch, Thus, its still open although it is mergable.
 
 # The Project
+## Motivation
+PyDy is capable of building complex multibody systems but it requires knowledge of and experience with SymPy and PyDy, and for really complex systems code can become quite big. Having a GUI tool which will let user build systems out of 2D/3D shapes and add constraints will make it more accessible. **Most importantly, commercial product working model has similar features and there is no open source alternative to this in Python** Which will increase chances of this increased user base contributing back to this project since they would want to hack this tool :) .<br>
+
 ## Overview
-I intent to create a GUI (browser) based tool which can create multi-body models interactively and generate Sympy's mechanics code and its EoMs on the fly.The project is divided in two parts.
+I intent to create a robust backend API which can work a layer above PyDy and generate SymPy Mechanics code on the fly and thus the equations of motion.
 
-1. **(Backend) Python API:** - It will generate the code based on the kinematic contraints and arrangement of bodies in GUI. It will be divided into several parts like:
+## If I get time
+If I get time, I will start implementing a JS wrapper around the Python API. It will use [interact.js](interactjs.io) to create all the gestures ("Drag and Drop"). It will include 2D and 3D  workspace which will have options to:
 
-    * Reference Frames
-    * Various Basic Objects
-    * Forces
-    * EoMs
-    * System using Kanes Method.
+* Drag and Drop basic bodies
+* Add or change Kinematic Constraints.
+* Apply forces.
+* View The generated python code.
+* Change Settings which contains default values.
+* Run visualize of System using pydy-viz.
 
-Each of these parts will have different classes which will generate codes. The generated code from all of these parts will be used to generate EoMs and Systems. 
-There will be some predefined constraints also, which user can changed under settings e.g ``value of g``
+GUI will send values of all constraints and interconnection of objects using arrays to the API via  IPython module, mainly its Display capabilities for JavaScripts and HTML, in IPython Notebooks.(similar to the current working of pydy-viz).**Thus, providing user a complete tool to create and visualize a system interactively.**
 
-2. **(Front-end) GUI:** It will use [interact.js](interactjs.io) to create all the gestures. It will include 2D and 3D  workspace which will have options to:
-
-    * Drag and Drop basic bodies
-    * Add or change Kinematic Constraints.
-    * Apply forces.
-    * View The generated python code.
-    * Change Settings which contains default values.
-    * Run visualize of System using pydy-viz.
-
-GUI will send values of all constraints and interconnection of objects using arrays to the API via  IPython module, mainly its Display capabilities for JavaScripts and HTML, in IPython Notebooks.(similar to the current working of pydy-viz). API will use these values and generate code using different classes.
-Thus, providing user a complete tool to create and visualize a system interactively.
+**If I didn't I get time during summer, I will definitely implement the GUI after GSoC.**
 
 ## Implementation
-
+TODO
 ## Timeline
 ### Community Bonding Period
 ### Week 1
