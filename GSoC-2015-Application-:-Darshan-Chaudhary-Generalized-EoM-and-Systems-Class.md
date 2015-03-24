@@ -83,7 +83,9 @@ To simplify the differentiations of the system kinetic energy, I plan to use clo
 
 ####Better Systems class
 
-*TODO*
+The Systems class can be made more wide-ranging so as to streamline the entire PyDy workflow. I plan to increase it's capability by using a object of this class to guide the entire process right from the creation of the model to generating the EoMs and finally to visualize and simulate the solutions. 
+
+I plan to introduce various new methods for the class which will call the required parts of the code to execute the action requested. It will provide the user control over the entire workflow without having them deal with the underlying libraries of of the SciPy stack. 
 ______________
 
 ##Theory
@@ -213,8 +215,61 @@ Thus, the equations as in Kanes form are :
 
 ![](https://github.com/darshanime/pydy/blob/master/pictures/29.png)
 
+####Better Systems class.
+
+To widen the hold of the systems class over the workflow, I plan to introduce the following methods :
+
+* **`__init__`**
+This would apart from initializing the variables, under the new scheme also define a reference frame `N`. 
+
+* **`System.new_frame()`
+This method would define a new coordinate frame with respect to the already create frame `N`. It would take as arguments it's orientation.
+
+* **`System.add_points()`**
+This method would add points to the currently active frame. 
+
+* **`System.add_constraints()`**
+Accept constraints in the form required by the methods.
+
+* **`System.add_force()` and `System.add_torque()`**
+Add the required force/torque to the bodies passed as argument. 
+
+* **`System.form_eom()`**
+Form EoMs as given by the Kanes Method. They would be generated according to the method discussed in the [paper](http://www.tcsme.org/Papers/Vol31/Vol31No4Paper3.pdf).
+
+However, if the user wishes to have them returned in the Lagrangian's method, they can do so by allowing them to pass in the suitable arguments.  
+
+* **`System.integrate()`**
+Already in place. Allow the user to define custom integration methods if desired.
+
+* **`System.plot()`**
+Wrapper for the matplotlib library's plot functions. Write similar functions for the labels etc.
+
+* **`System.new_shape()`**
+Define a new shape, could be Cone, Cylinder, Sphere etc.
+
+* **`System.visualization_frame()`**
+Create a new visualization frame that takes in the shape the frame is required to be associated with.  
+
+* **`System.visualize()`**
+Accept the numerical constants as arguments. Visualize the scene. 
+
 #Timeline
-TODO
+
+**Community bonding period (May 27 - June 17)**
+
+Goal : 
+
+* My prime focus in this time will be studying rigorously the Kanes Method as presented by Kane in Kane, T., Levinson, D. Dynamics Theory and Applications. 1985 McGraw-Hill. Also, I would 
+
+
+
+    I would also brush up, the various concepts related to solving power series solution method of differential equations.
+
+    If possible, I would also start coding in this phase only, so that I get a head-start
+
+
+
 
 #References
 1. The Lagrangian derivation of Kane's Equations. [Link](http://www.tcsme.org/Papers/Vol31/Vol31No4Paper3.pdf) 
