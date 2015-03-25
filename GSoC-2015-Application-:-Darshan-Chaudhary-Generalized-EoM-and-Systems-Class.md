@@ -7,7 +7,7 @@
 
 **Github** : darshanime
 
-**Blog** : darshanime.github.io
+**Blog** : [darshanime.github.io](https://darshanime.github.io/)
 
 
 ##Background and Programming Skills
