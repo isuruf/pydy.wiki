@@ -55,7 +55,9 @@ PyDy is capable of building complex multibody systems but it requires knowledge 
 s userbase. **Most importantly, commercial product working model has similar features and there is no open source alternative to this in Python** Which will increase chances of this increased user base contributing back to this project. :) .<br>
 
 ## Overview
+**AiM: Create an interface for PyDy that will allow specifications of "Body and Joints" and "Points and Velocities", The two different ways to define multibody systems.**
 For such GUI tool we need a robust backend API which will work a layer above PyDy and generate SymPy Mechanics code on the fly and thus, the equations of motion. **I intent to create Python API in this project**, GUI tools will follow this but I might not have sufficient time to finish this in summer, Thus, I am only focussing on the API.
+
 I have worked on the interface and it will be as follows:
 ```
 |-System
@@ -106,6 +108,7 @@ I have worked on the interface and it will be as follows:
     |- Velocity
     |- KinecticEnergy
 ```
+Each body will have its own reference Frame which will support functions like ``set_ang_vel``. Bodies will also have options to set velocity and points can also be set relative to some other objects. These functions will add support for many other systems which can not be defined in Bodies & Links. 
 
 ## If I get time
 If I get time, I will start implementing a JS wrapper around the Python API. It will use [interact.js](interactjs.io) to create all the gestures ("Drag and Drop"). It will include 2D and 3D  workspace which will have options to:
@@ -122,6 +125,7 @@ GUI will send values of all constraints and interconnection of objects using arr
 **If I didn't I get time during summer, I will definitely implement the GUI after GSoC.**
 
 ## Implementation
+
 ## Timeline
 TODO
 ### Community Bonding Period
