@@ -55,8 +55,12 @@ PyDy is capable of building complex multibody systems but it requires knowledge 
 s userbase. **Most importantly, commercial product working model has similar features and there is no open source alternative to this in Python** Which will increase chances of this increased user base contributing back to this project. :) .<br>
 
 ## Overview
-**AiM: Create an interface for PyDy that will allow specifications of "Body and Joints" and "Points and Velocities", The two different ways to define multibody systems.**
-For such GUI tool we need a robust backend API which will work a layer above PyDy and generate SymPy Mechanics code on the fly and thus, the equations of motion. **I intent to create Python API in this project**, GUI tools will follow this but I might not have sufficient time to finish this in summer, Thus, I am only focussing on the API.
+###AiM
+Create an interface for PyDy that will allow specifications of "Body and Joints" and "Points and Velocities" simultaneously. User will be able to use whatever way is more natural and it will transform between two.
+* Calculating inertial forces from rigid bodies, and
+* determining effects of forces on the coordinates, adding constraints etc.<br>
+
+It will work a layer above PyDy and generate SymPy Mechanics code on the fly and thus, the equations of motion., GUI tools will follow this but I might not have sufficient time to finish this in summer.
 
 I have worked on the interface and it will be as follows:
 ```
@@ -65,6 +69,7 @@ I have worked on the interface and it will be as follows:
 |-State
 |-SubSystem
     |- BodySubSystem
+    |- DefaultSubSystem
           |- RootReferenceFrame
           |- Origin
     |- ForceSubSystem
@@ -86,7 +91,6 @@ I have worked on the interface and it will be as follows:
     |- Ball
     |- Cylinder
     |- Free
-    |- Pin
     |- Planar
     |- Slider
     |- Fixed
@@ -108,7 +112,7 @@ I have worked on the interface and it will be as follows:
     |- Velocity
     |- KinecticEnergy
 ```
-Each body will have its own reference Frame which will support functions like ``set_ang_vel``. Bodies will also have options to set velocity and points can also be set relative to some other objects. These functions will add support for many other systems which can not be defined in Bodies & Links. 
+Adding support of functions  for "points and velocity" approach will add support for many other systems which can not be defined in Bodies & Links. 
 
 ## If I get time
 If I get time, I will start implementing a JS wrapper around the Python API. It will use [interact.js](interactjs.io) to create all the gestures ("Drag and Drop"). It will include 2D and 3D  workspace which will have options to:
@@ -125,7 +129,89 @@ GUI will send values of all constraints and interconnection of objects using arr
 **If I didn't I get time during summer, I will definitely implement the GUI after GSoC.**
 
 ## Implementation
+Follows is the implementational details of each class.<br>
+**Note: API Design is done while keeping implementation of GUI tool in focus.**
 
+#### System and State
+There is an abstract class ``System`` and ``MultiBodySystem`` will inherit this class.
+System will maintain all things which are supposed to be constant in a system like setting up state variables and handling events.<br>
+State on the other hand will maintain mutable things i.e all state information like event triggers, subsystems etc.
+
+#### SubSystems
+In implementations, most of the functions defined in system and state are actually implemented in subsystems. Thus, force calculated by a system is just summation of forces in each of its subsystems. It will have interdependencies on other subsystems of the same system.System's object will be passed into its constructor<br>
+
+Usage: ``BodySubSystem(system)``
+
+Other than specific subsystems one can also create a custom one. There is also a default subsystems for a system. It implements default standard things for a system like origin, RootReferenceFrame etc.
+
+- **BodySubSystem** - It will define all bodies in a system.
+- **DefaultSubSystem** - Will containt all default functionality for a system.
+- **ForceSubSystem** - It will define all sorts of forces.
+
+####Forces
+I have also defined some standard forces like gravity and spring forces. User can also create a custom one. This is done for the extremely fast creation of system and GUI tool will include different forces, Thus the API design. These forces can be added to ForceSubSystem.
+
+####Body and BodyJoints
+Body class represents the physical properties of a body e.g. mass, It is divided into two parts:
+
+* Particle - A Particle Body.
+* RigidBody - A Generic Rigid Bomdy with properties like Center of Mass.
+
+BodyJoints Class combines body's physical bodies with a set of state variables defining how a body is allowed to move. Its systems fundamental body and joint object and will parameterize a system's by constructing a multibody tree which will contain all bodies and its unique internal coordinate joint. It will connect a new body with a joint and a reference frame to an existing body in a system (It also adds the body to the system). It has many subclasses defining some general joints which can be used.
+
+Usage: ``Pin(ConnectToBody, Translate(), BodyToConnect, Translate())``
+Second and fourth argument changes location and orientation  of a coordinate frame fixed on each of the bodies.
+
+**Explanation: ** There are two frame, one associated with the Joint and one with the body. Thus, second argument located Parent's Joint's frame w.r.t. parent's body's frame.
+
+* Ball - Three degrees of freedom (DoF) (rotational)
+* Cylinder - Two DoF (one translation and on rotational along an axis.
+* Free - Unrestricted motion.
+* Planar - x,y translation and z rotational.
+* Pin - one generalized coordinate and one generalized speed.
+* Slider - translation along one axis
+* Fixed - No motion at all.
+* Translation - Three traslation motions in x,y and z
+* Screw - one DoF (one rotational)
+* Ground - Default Joint for Ground at the root level.
+
+####Constraints
+Base class for all constraint classes. There are a bunch of bulit-in constraints  and A custom constraint. Each constraint is a subclass of base Constraints Class. I guess its clear from their name what type of constraints they add. They can be enabled and disabled too keeping GUI need in focus.
+
+Usage: ``conAcc = ConstantAccleration()``
+
+* ConstantAcceleration
+* ConstantSpeed
+* ConstantAngle
+* ConstantDistance
+* InLine
+* InPlane
+* Custom
+
+####Utils
+This is where some of the extra funtionalities like Rotation and Translation will be implemented.
+They are passed while creating joints to change the location and orientation of bodies. See above defination fo bodyJoints.
+
+Usage: ``Translate(distance, Vector)``
+
+####Measure
+This is something unique, It measures values of different state variables on different bodies. It can also measure physical properties too and also supports adding new measure values using existing state varaibles and properties.<br>
+Some examples are measuring velocity or kinectic energy.
+
+###Example
+Below is an example of creating a double pendulum. I have build something similar as a demo and you can find it at [PyDy-InGen](https://github.com/sahilshekhawat/pydy-ingen)
+```
+system  = MultiBodySystem()
+body_sub_system = BodySubSystem(system)
+force_sub_system = ForceSubSystem(system)
+pendulum_body_1 = RigidBody(MassProperties(mass, vector, intertia)
+pendulum_body_2 = RigidBody(MassProperties(mass, vector, intertia)
+Pin(body_sub_system.ground, Translate(), pendulum_body_1, translate())
+Pin(pendulum_body_1, translate(), pendulum_body_2, translate())
+
+#Can be visualised using pydy-viz (keeping it, if time permits)
+Visualize(system)
+```
 ## Timeline
 TODO
 ### Community Bonding Period
