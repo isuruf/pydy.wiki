@@ -213,22 +213,46 @@ Pin(pendulum_body_1, translate(), pendulum_body_2, translate())
 Visualize(system)
 ```
 ## Timeline
-TODO
 ### Community Bonding Period
+* Keep working on improving the API interfaces
+* Work on different use cases which might not be supported and finding solutions for them
+* Getting more info on such implementation from other similar softwares.
 ### Week 1
+Develop tests before implementing any of the classes. Having tests from the beginning will help direct the project in the right direction and checks if implementation so that interface for the GUI never breaks.
 ### Week 2
-### Week 3
-### Week 4
-### Week 5
-### Week 6
+Plan and develop features of ``MultiBodySystem`` Class. Implementing various methods and default configurations of a system.
+### Week 3-4
+Develop ``SubSystems`` class and its subclasses. A lot need to be done to decide all the methods and functionalities of subsystems class. Its most important part along with BodyJoints. Figuring out most of the subsystems and implement them e.g. ForceSubSystem class
+### Week 5-6
+Developing ``Body`` class and its subclasses ``RigidBody`` and ``Particle``. Planing their functionalities. Different physical properties and perhaps implement some specific bodies too for faster creation of systems using GUI.
+
+Will also have to check using tests that all of these classes are working in sync and can be used from a GUI by checking use cases.
+
 ### Midterm Evaluation
-### Week 7
-### Week 8
+Implemented functionalities:
+* System and State
+* Subsystems and its specific subclasses.
+* Bodies and its specific subclasses.
+
+### Week 7-8
+Start working on BodyJoints class and its subclasses. It will take some serious efforts to implement them. Needs to figure out how to implement then, what functionalities of different Joints needs to be added and how it will work.
 ### Week 9
+Develop Utils including Translate and Rotate. will also figure out more classes which can be useful.
 ### Week 10
+Working on Measure classes and how to get it working. Also, start working on Force classes and its different specific subclasses. 
 ### Week 11
+finish Force class implementation and start writing documentation for the Python API implemented.
 ### Week 12
+Finish writing documentations for all the classes developed and start fixing bugs.
+### Week 12
+Fixing bugs and start working on GUI stuff, only basic implementation using iteract.js and adding different bodies, forces, Joints and subsystems.
 ### Week 13
+Buffer Period, will fix unexpected bugs and test the API extensively.
 ### Final Evaluation
+A robust working Python API with all the functionalities working, proper documentation of using API and working tests.
 ### After GSoc
+As I have mentioned earlier, I will implement GUI for this API if time permits otherwise I will implement it post GSoC. I have been associated with Sympy and SympyGamma for one and a half year now and will be in PyDy community adding more features.
 ## References
+1. Simbody
+2. MapleSim
+3. Discussions with Chris, Jason and Jim
