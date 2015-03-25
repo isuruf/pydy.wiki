@@ -3,13 +3,9 @@
 ## Myself
 
 * **Name:** Sahil Shekhawat
-
 * **University:** Indraprastha Institute of Information Technology Delhi, India
-
 * **Email:** sahilshekhawat01@gmail.com
-
 * **GitHub username:** [sahilshekhawat](http://github.com/sahilshekhawat)
-
 * **LinkedIn:** [sahilshekhawat](https://in.linkedin.com/in/sahilshekhawat)
 
 ### Bio
@@ -55,10 +51,11 @@ I have submitted several PRs to Sympy, Sympy Gamma and helped with pydy's new th
 
 # The Project
 ## Motivation
-PyDy is capable of building complex multibody systems but it requires knowledge of and experience with SymPy and PyDy, and for really complex systems code can become quite big. Having a GUI tool which will let user build systems out of 2D/3D shapes and add constraints will make it more accessible. **Most importantly, commercial product working model has similar features and there is no open source alternative to this in Python** Which will increase chances of this increased user base contributing back to this project since they would want to hack this tool :) .<br>
+PyDy is capable of building complex multibody systems but it requires knowledge of and experience with SymPy and PyDy, and for really complex systems code can become quite big. Having a GUI tool which will let user build systems out of 2D/3D shapes and add constraints will make it more accessible and will increase PyDy
+s userbase. **Most importantly, commercial product working model has similar features and there is no open source alternative to this in Python** Which will increase chances of this increased user base contributing back to this project since they would want to hack this tool. :) .<br>
 
 ## Overview
-I intent to create a robust backend API which can work a layer above PyDy and generate SymPy Mechanics code on the fly and thus the equations of motion.
+For such GUI tool we need a robust backend API which will work a layer above PyDy and generate SymPy Mechanics code on the fly and thus, the equations of motion. **I intent to create Python API in this project**. 
 
 ## If I get time
 If I get time, I will start implementing a JS wrapper around the Python API. It will use [interact.js](interactjs.io) to create all the gestures ("Drag and Drop"). It will include 2D and 3D  workspace which will have options to:
