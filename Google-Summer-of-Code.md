@@ -23,6 +23,7 @@ inspiration.
     - [[GSOC 2015 Application: Sahil Shekhawat (Interactive Generation of a System)]]
     - [[GSoC 2015 Application : Darshan Chaudhary Generalized EoM and Systems Class]]
     - [[GSoC 2015 Application: Mohammed Abdul Mujeeb]]
+    - [[GSoC 2015 Application Max Mertens: Implement O(N) method for numerical ODE evaluation.]]
 
 ## For Mentors
 
