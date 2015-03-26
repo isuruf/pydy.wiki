@@ -234,13 +234,11 @@ This method would add points to the currently active frame.
 * **`System.add_constraints()`** <br>
 Accept constraints in the form required by the methods.
 
-* **`System.add_force()` and `System.add_torque()`** <br>
+* **`System.add_force()`** and **`System.add_torque()`** <br>
 Add the required force/torque to the bodies passed as argument. 
 
 * **`System.form_eom()`** <br>
-Form EoMs as given by the Kanes Method. They would be generated according to the method discussed in the [paper](http://www.tcsme.org/Papers/Vol31/Vol31No4Paper3.pdf).
-
-However, if the user wishes to have them returned in the Lagrangian's method, they can do so by allowing them to pass in the suitable arguments.  
+Form EoMs as given by the Kanes Method. They would be generated according to the method discussed in the [paper](http://www.tcsme.org/Papers/Vol31/Vol31No4Paper3.pdf).However, if the user wishes to have them returned in the Lagrangian's method, they can do so by allowing them to pass in the suitable arguments.  
 
 * **`System.integrate()`** <br>
 Already in place. Allow the user to define custom integration methods if desired.
@@ -259,7 +257,55 @@ Accept the numerical constants as arguments. Visualize the scene.
 
 ##Fake python session
 
-TODO
+```python
+#Modeling a simple pendulum
+#Defining a new sys object to initialize the modeling. This will generate a reference frame N and a point O
+>>> sys = System()
+
+#Defining the required symbols. 
+>>> q, u = dynamicsymbols('q u')
+>>> qd, ud = dynamicsymbols('q u ', 1)
+>>> l, m, g = symbols('l m g')
+
+#Defining a new frame oriented with the pendulum
+>>> sys.new_frame('A', [q, N.z])
+>>> sys.set_ang_vel(A, (N, u*N.z))
+>>> sys.new_point('P', (O, l*A.x))
+
+#Defining the KDEs, body, 
+>>> kde = Matrix([qd - u])
+>>> dq_dict = solve(kde, [qd])
+>>> Rxn = m*g*N.x
+>>> sys.new_particle('P', O, m)
+>>> sys.new_force(P, Rxn)
+
+>>> sys.kanes_equations()
+(Matrix([[g*l*m*sin(q(t))]]), Matrix([[-l**2*m*Derivative(u(t), t)]]))
+
+>>> sys.mass_matrix_full()
+Matrix([
+[1,      0],
+[0, L**2*m]])
+
+>>> sys.form_eom()
+Matrix([
+[            u],
+[g*sin(q)/L]])
+
+>>> num_values = {l: 1, m: 0.5}
+>>> sys.sub(num_values)
+>>> sys.init_conditions([pi/2, 0])
+>>> time_step = linspace(0, 5, 1000)
+>>> sys.integrate(time_step)
+>>> rhs = sys.rhs()
+>>> rhs
+Matrix([
+[            u(t)],
+[-g*sin(q(t))/L]])
+
+#Plot the results
+>>> sys.plot(ts)
+```
 
 #Timeline
 
@@ -287,7 +333,7 @@ Fix bugs. Write documentation. Create examples, tests. Wrap up the part.
 
 Start working on the systems class.
 Complete adding the functionality to define new models using this class. 
-Specifically, work on:
+Specifically, work on: <br>
 `__init__` <br>
 `new_frame()` <br>
 `add_points()` <br>
