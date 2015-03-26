@@ -72,27 +72,16 @@ I propose to generalize the equations of motion by introducing an abstract base 
 
 The Newton-Euler method is comprehensive in that a complete solution for all the forces and kinematic variables are obtained, but it is inefficient because applying it requires that force and moment balances be applied for each body taking in consideration every interactive and constraint force.
 	 	
-Kane’s method offers the advantages of both the Newton-Euler and Lagrange methods without the disadvantages.  With the use of generalized forces the need for examining interactive and constraint forces between bodies is eliminated. Since Kane’s method does not employ the use of energy functions, differentiating is not a problem.
+Kane’s method offers the advantages of both the Newton-Euler and Lagrange methods without the disadvantages.  With the use of generalized forces the need for examining interactive and constraint forces between bodies is eliminated. The issue with Lagrangian's method is that it involves differentiating the kinetic and potential energies of the entire multi-body system with respect to the system generalized coordinates and velocities. 
+Since Kane’s method does not employ the use of energy functions, differentiating is not a problem.
 
-@moorepants: I'm not sure what you mean by the last sentence in this paragraph.
-You have to differentiate with all EoM methods to get from x to a=x''.
-
-@darshanime: I meant 
 
 #####Lagrangian's method
 
-Lagrange’s Equations provides a method for disregarding all interactive and constraint forces that do not perform work.  The major disadvantage of this method is the need to differentiate scalar energy functions (kinetic and potential energy) which can be tough for large multibody systems.
+Lagrange’s Equations provides a method for disregarding all interactive and constraint forces that do not perform work.  The major disadvantage of this method is the need to differentiate scalar energy functions (kinetic and potential energy) which can be tough for large multibody systems. 
 
-@moorepants: I don't think that is the main disadvantage. Two of the advantages
-Kane's method has over Lagrange's is 1) there is no concept of virtual work to
-worry about in Kane's method and 2) Kane's method handles non-holonomic
-contraints in a much easier fashion (i.e. no Lagrange multipliers to worry
-about).
+To simplify the differentiations of the system kinetic energy, I plan to use closed-form expressions for the partial derivatives of the translational and angular velocities of a body with respect to the system generalized coordinates and velocities as described in the paper. Using the above-mentioned closed-form relations, the Euler-Lagrange formalism **produces the equations of motion in the form of Kane's equations.** The resulting equations will be as returned by the Kanes Method i.e. `[M] udot = forcing`.
 
-To simplify the differentiations of the system kinetic energy, I plan to use closed-form expressions for the partial derivatives of the translational and angular velocities of a body with respect to the system generalized coordinates and velocities as described in the paper. Using the above-mentioned closed-form relations, the Euler-Lagrange formalism **produces the equations of motion in the form of Kane's equations.** 
-
-@moorepants: I don't know if the above is true. In fact I don't think it is.
-Every EoM method produces equivalent, but different equations.
 
 ####Better Systems class
 
@@ -228,58 +217,53 @@ Thus, the equations as in Kanes form are :
 
 ![](https://github.com/darshanime/pydy/blob/master/pictures/29.png)
 
-@moorepants: This is interesting. I'm not yet sure all the math is tight. I
-question whether this is possible to do for a general constrained system. You
-didn't have anything about Lagrange mulitpliers so I'm not sure you have done
-this correctly. But this will take me some time to work through your derivation
-in detail.
 
 ####Better Systems class.
 
 To widen the hold of the systems class over the workflow, I plan to introduce the following methods :
 
-* **`__init__`**
+* **`__init__`** <br>
 This would apart from initializing the variables, under the new scheme also define a reference frame `N`. 
 
-* **`System.new_frame()`
+* **`System.new_frame()`** <br>
 This method would define a new coordinate frame with respect to the already create frame `N`. It would take as arguments it's orientation.
 
-* **`System.add_points()`**
+* **`System.add_points()`** <br>
 This method would add points to the currently active frame. 
 
-* **`System.add_constraints()`**
+* **`System.add_constraints()`** <br>
 Accept constraints in the form required by the methods.
 
-* **`System.add_force()` and `System.add_torque()`**
+* **`System.add_force()` and `System.add_torque()`** <br>
 Add the required force/torque to the bodies passed as argument. 
 
-* **`System.form_eom()`**
+* **`System.form_eom()`** <br>
 Form EoMs as given by the Kanes Method. They would be generated according to the method discussed in the [paper](http://www.tcsme.org/Papers/Vol31/Vol31No4Paper3.pdf).
 
 However, if the user wishes to have them returned in the Lagrangian's method, they can do so by allowing them to pass in the suitable arguments.  
 
-* **`System.integrate()`**
+* **`System.integrate()`** <br>
 Already in place. Allow the user to define custom integration methods if desired.
 
-* **`System.plot()`**
+* **`System.plot()`** <br>
 Wrapper for the matplotlib library's plot functions. Write similar functions for the labels etc.
 
-* **`System.new_shape()`**
+* **`System.new_shape()`** <br>
 Define a new shape, could be Cone, Cylinder, Sphere etc.
 
-* **`System.visualization_frame()`**
+* **`System.visualization_frame()`** <br>
 Create a new visualization frame that takes in the shape the frame is required to be associated with.  
 
-* **`System.visualize()`**
+* **`System.visualize()`** <br>
 Accept the numerical constants as arguments. Visualize the scene. 
 
-@moorepants: This is a good start, but if you added a "fake" python session
-showing how you'd use these new methods with a simple system, that'd really
-help show off what you to accomplish.
+##Fake python session
+
+TODO
 
 #Timeline
 
-**Community bonding period (April 27 - May 25)**
+###**Community bonding period (April 27 - May 25)**
 
 Goal : 
 
@@ -287,44 +271,44 @@ Goal :
 
 I in consultation with my mentor, would aim to get detailed blueprints of the methods ready before the bonding period is over.
 
-**Week 1, 2**
+### **Week 1, 2**
 
 **Goal**
 
 I would begin to implement the generalization of the equations of motions. This entire part would be symbolic based.   
 
-**Week 3, 4**
+### **Week 3, 4**
 
 **Goal**
 
 Fix bugs. Write documentation. Create examples, tests. Wrap up the part.  
 
-**Week 5, 6, 7**
+### **Week 5, 6, 7**
 
 Start working on the systems class.
 Complete adding the functionality to define new models using this class. 
 Specifically, work on:
-`__init__`
-`new_frame()`
-`add_points()`
-`add_constraints()`
-`add_force()`
+`__init__` <br>
+`new_frame()` <br>
+`add_points()` <br>
+`add_constraints()` <br>
+`add_force()` <br>
 
 **Midterm Evaluation**
 
-**Week 8, 9**
-Work on the following methods: 
-`form_eom()`
-`integrate()`
-`plot()`
+### **Week 8, 9**
+Work on the following methods: <br>
+`form_eom()` <br>
+`integrate()` <br>
+`plot()` <br>
 
-**Week 10, 11, 12**
-Finish :
-`new_shape()`
-`visualization_frame()`
-`visualize()`
+### **Week 10, 11, 12**
+Finish : <br>
+`new_shape()` <br>
+`visualization_frame()` <br>
+`visualize()` <br>
 
-**Week 13**
+### **Week 13** <br>
 Buffer period. Resolve any backlogs if present. 
 
 **Note**:
