@@ -238,7 +238,7 @@ Accept constraints in the form required by the methods.
 Add the required force/torque to the bodies passed as argument. 
 
 * **`System.form_eom()`** <br>
-Form EoMs as given by the Kanes Method. They would be generated according to the method discussed in the [paper](http://www.tcsme.org/Papers/Vol31/Vol31No4Paper3.pdf).However, if the user wishes to have them returned in the Lagrangian's method, they can do so by allowing them to pass in the suitable arguments.  
+Form EoMs as given by the Kanes Method. They would be generated according to the method discussed in the [paper](http://www.tcsme.org/Papers/Vol31/Vol31No4Paper3.pdf). However, if the user wishes to have them returned in the Lagrangian's method, they can do so by allowing them to pass in the suitable arguments.  
 
 * **`System.integrate()`** <br>
 Already in place. Allow the user to define custom integration methods if desired.
@@ -301,7 +301,7 @@ Matrix([
 >>> sys.integrate(time_step)
 
 #Plot the results
->>> sys.plot(ts)
+>>> sys.plot(time_step)
 ```
 
 #Timeline
