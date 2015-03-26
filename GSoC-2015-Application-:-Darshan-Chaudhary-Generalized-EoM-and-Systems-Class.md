@@ -259,7 +259,8 @@ Accept the numerical constants as arguments. Visualize the scene.
 
 ```python
 #Modeling a simple pendulum
-#Defining a new sys object to initialize the modeling. This will generate a reference frame N and a point O
+#Defining a new sys object to initialize the modeling. 
+#This will generate a reference frame N and a point O
 >>> sys = System()
 
 #Defining the required symbols. 
@@ -285,23 +286,19 @@ Accept the numerical constants as arguments. Visualize the scene.
 >>> sys.mass_matrix_full()
 Matrix([
 [1,      0],
-[0, L**2*m]])
+[0, l**2*m]])
 
 >>> sys.form_eom()
 Matrix([
 [            u],
 [g*sin(q)/L]])
 
+#Integrating the results
 >>> num_values = {l: 1, m: 0.5}
 >>> sys.sub(num_values)
 >>> sys.init_conditions([pi/2, 0])
 >>> time_step = linspace(0, 5, 1000)
 >>> sys.integrate(time_step)
->>> rhs = sys.rhs()
->>> rhs
-Matrix([
-[            u(t)],
-[-g*sin(q(t))/L]])
 
 #Plot the results
 >>> sys.plot(ts)
