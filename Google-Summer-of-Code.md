@@ -33,7 +33,7 @@ inspiration.
     - Jim Crist | jcrist | jcrist
     - Ondrej Certik | certik
     - Jason Moore | moorepants | moorepants
-    - Tarun Gaba | tarzzz
+    - Tarun Gaba | tarzzz | tarzzz
     - Sachin Joglekar | srjoglekar246 | srjoglekar246
     - Gilbert Gede
 
