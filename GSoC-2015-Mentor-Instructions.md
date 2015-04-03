@@ -1,3 +1,4 @@
+# Before Proposal Submissions
 - Familiarize yourself with the guidelines from PSF, NumFOCUS, SymPy, and PyDy:
   - https://wiki.python.org/moin/SummerOfCode/2015
   - https://github.com/numfocus/gsoc
@@ -22,3 +23,37 @@
 - Note that Google asks us to keep acceptance/rejection information under wraps until the official announcement.
 
 [1] Google's [policy](https://www.google-melange.com/gsoc/document/show/gsoc_program/google/gsoc2015/help_page?ModPagespeed=noscript#2._What_is_the_role_of_a_mentoring) is that we engage everyone.
+
+# After Proposals Are Submitted
+- Important Dates:
+  - **April 11**: Decided on how many slots we want to request.
+  - **April 17**: Final choice of students.
+- Join the SymPy Mentor's discussion email list: https://groups.google.com/forum/#!forum/sympy-gsoc-2015-mentors
+- Review all PyDy related proposals in Melange (you need to be connected to PSF and NumFOCUS):
+  - Read the proposal
+  - Make **private** comments in Melange to other reviewers.
+  - Make public comments in Melange if you'd like the student to clarify anything about their proposal.
+  - Update the ranking Google Sheet with details about the proposal.
+  - Check the box in Melange for willing to mentor if you have interest in mentoring the proposal or are willing to if needed.
+  - Select a star ranking in Melange.
+    - NumFOCUS org proposals:
+      - **0 stars**: must be reject.
+      - **1 star**: slot should be request and should be reject if not enough slots are received.
+      - **2 stars**: slot should be request.
+      -  **3 stars**: slot should be request and should be accepted even if few slots are received.
+    - PSF org proposals:
+      - 10 stars: Best proposal you've ever seen. If we get one slot, this is
+the one to accept.
+      - 9 stars: Very well written proposal. Minor issues, but definitely should accept
+      - 8 stars: Good proposal. Maybe some issues or doubts.  Probably should accept.
+      - 7 stars: Should be a successful project, but only accept if we have
+enough slots/mentors.
+      - 6 stars: Accepting might be taking a risk. If we do, make sure to give
+the student a mentor who would be adamant and make sure that he/she
+stays on track.
+      - 5 stars: Might be successful, but only if the mentor is willing to do
+some serious hand holding.
+      - 4 stars: Should not accept. The student is too likely to fail.
+      - 3 stars: The student will certainly fail.
+      - 2 stars: Little quality or effort. The patch requirement was not met.
+      - 1 star: Spam, or otherwise irrelevant.
