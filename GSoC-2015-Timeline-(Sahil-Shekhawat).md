@@ -17,6 +17,8 @@ Note: I am taking this week lite so that I can fill the gap of concepts by study
     3. **RigidBody**<br>
 (more to be decided in Week #1)
 
+Note from Jason: We have a RigidBody class in sympy.physics.mechanics already. We need to decided if we will use the same RigidBody class or something new. If you can create a RigidBody before defining it's reference frame and point relationships then maybe this just needs to be extended or subclassed. Experiment with creating RigidBodies and then modifying the underlying ReferenceFrames and Points. Btw, what is "Linear"? Also, I think Ground can just be a subclass of RigidBody or ReferenceFrame. The ground is usually not considered a RigidBody, or it is and it has infinite mass.
+
 ## Week 3
 1. Work on the Joints class and finish all of its functionalities.
 2. Work on defining specific joint's classes which includes:
