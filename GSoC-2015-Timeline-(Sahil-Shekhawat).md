@@ -28,6 +28,8 @@ Note from Jason: We have a RigidBody class in sympy.physics.mechanics already. W
     3. **Revolute joint**
     4. **Spherical joint**
 
+Note from Jason: This is a good start for the joints. Basically each joint should manipulate the ReferenceFrames and Points that are part of the two RigidBodies that are joined by the joint. Experiment with that.
+
 ## Week 4
 1. Work on the system's class integration with the API
 2. Fix bug and complete left out documentations.
@@ -35,3 +37,6 @@ Note from Jason: We have a RigidBody class in sympy.physics.mechanics already. W
 
 ##Mid-Term Evaluation
 By this time, We will have Body, Joints and their subclasses to define a system. System will be integrated to work with them, supporting current way to defining a system.(Note: Force class will not be implemented yet)
+
+Note from Jason:
+System currently is constructed with a completely defined `*Methods` class. We probably need to allow a System to be defined with no args and then have methods that allow bodies, joints, and forces to be added to the system. We can probably modify the current system to allow this. It may have to introduce a backwards incompatibility, but we'll see.
