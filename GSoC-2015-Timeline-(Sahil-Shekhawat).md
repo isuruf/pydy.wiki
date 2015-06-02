@@ -17,7 +17,9 @@ Note: I am taking this week lite so that I can fill the gap of concepts by study
     3. **RigidBody**<br>
 (more to be decided in Week #1)
 
-Note from Jason: We have a RigidBody class in sympy.physics.mechanics already. We need to decided if we will use the same RigidBody class or something new. If you can create a RigidBody before defining it's reference frame and point relationships then maybe this just needs to be extended or subclassed. Experiment with creating RigidBodies and then modifying the underlying ReferenceFrames and Points. Btw, what is "Linear"? Also, I think Ground can just be a subclass of RigidBody or ReferenceFrame. The ground is usually not considered a RigidBody, or it is and it has infinite mass.
+**Note from Jason:** We have a RigidBody class in sympy.physics.mechanics already. We need to decided if we will use the same RigidBody class or something new. If you can create a RigidBody before defining it's reference frame and point relationships then maybe this just needs to be extended or subclassed. Experiment with creating RigidBodies and then modifying the underlying ReferenceFrames and Points. Btw, what is "Linear"? Also, I think Ground can just be a subclass of RigidBody or ReferenceFrame. The ground is usually not considered a RigidBody, or it is and it has infinite mass.
+
+**Replies from Sahil:**I am thinking of creating a RigidBody in pydy which will use Sympy's Rigidbody. That will be . Linear is just a massless , one dimensional rod. I thought it will be useful to describe many systems. I am thinking of developing many such bodies which can be used instead of creating everytime from RigidBody but that of secondary importance.
 
 ## Week 3
 1. Work on the Joints class and finish all of its functionalities.
