@@ -19,11 +19,11 @@ Attributes:
 ####System
 Will support current method of system creation as it is and will add a parameter ``method='joints'`` to define a system using joints. It will have following methods:
 
-    - add_joint - will be used to add joint to the system and its parent and child to the body list.
-    - add_body - body can directly be added instead of after connecting with a joint.
-    - apply_gravity - applies gravity the the system in the direction passed a parameter.
-    - visualize - gets the eom and creates a visualization based on it.
-    - get_eom - create the EoMs using the data available. Iterates over all bodies in the body list and create Kanes' object.
+1. add_joint - will be used to add joint to the system and its parent and child to the body list.
+2. add_body - body can directly be added instead of after connecting with a joint.
+3. apply_gravity - applies gravity the the system in the direction passed a parameter.
+4. visualize - gets the eom and creates a visualization based on it.
+5. get_eom - create the EoMs using the data available. Iterates over all bodies in the body list and create Kanes' object.
 
 
 
