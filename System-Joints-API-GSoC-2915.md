@@ -16,9 +16,27 @@ Attributes:
     - parent = None
     - child = instance of Body
 
+####System
+Will support current method of system creation as it is. 
+
+
+
 ####Joints.py - Defines a base class and some specific classes
 
-1. Joints - Base class of all joints, requires parent and child bodies as arguments
+1. Joints - Base class of all joints, requires parent and child bodies as parameters.
+
+    - parent body
+    - child body
+
+2. PinJoint - Subclass of Joint, defines a pin joint at a position defined by vector supplies as paramters. Sets angular velocity of child w.r.t parent.
+
+    - parent body
+    - parent vector (optional) from CoM of parent to pinJoint point.
+    - child body
+    - child vector (optional) from CoM of child to pinJoint point.
+    - axis - optional - axis of rotation of bodies.
+
+####Utils.py - Defines common properties like mass, length, 
 ```
 class Body(RigidBody):
     """Base class of every body"""
