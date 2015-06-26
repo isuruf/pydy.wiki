@@ -1,4 +1,24 @@
-bodies.py
+####bodies.py - contains default body.
+
+1. Body - Base class of bodies and subclass of sympy.RigidBody. I have tried many ways but I don't think its a good idea to include this into sympy.RigidBody but as it is a subclass of rigidbody, It can be easily merged into RigidBody.
+Attributes:
+
+    - name
+    - reference_frame
+    - center_of_mass
+    - mass
+    - parent
+    - child
+    - system
+
+2. Ground - One of the many specific body types. Root body in every system.
+
+    - parent = None
+    - child = instance of Body
+
+####Joints.py - Defines a base class and some specific classes
+
+1. Joints - Base class of all joints, requires parent and child bodies as arguments
 ```
 class Body(RigidBody):
     """Base class of every body"""
@@ -10,6 +30,7 @@ class Body(RigidBody):
         self.ground_inertia = inertia(self.reference_frame, 1, 1, 1)
         self.inertia_tuple = (self.ground_inertia, self.center_of_mass)
         self.mass = Symbol(self.name + "_Mass")
+
 
         RigidBody.__init__(self, self.name, self.center_of_mass,
                            self.reference_frame, self.mass,
