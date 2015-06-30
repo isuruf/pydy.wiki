@@ -2,7 +2,7 @@ This document is to define a timeline for Sahil's GSoC 2015 project. The timelin
 
 ###Week 6 (28th June - 4 July): ###
 
-Tests etc.
+  - Unit Tests for Joint Class ...
 
 ###Week 8 (5 July - 11 July): ###
 
