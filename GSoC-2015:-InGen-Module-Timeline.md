@@ -2,15 +2,15 @@ This document is to define a timeline for Sahil's GSoC 2015 project. The timelin
 
 ###Week 6 (28th June - 4 July): ###
 
-Tests...
+Tests etc.
 
 ###Week 8 (): ###
 
-...
+... Module's implementation start ..
 
 ###Week 9 (): ###
 
-...
+... Module progress ...
 
 ###Week 10 (): ###
 
