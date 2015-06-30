@@ -4,15 +4,20 @@ This document is to define a timeline for Sahil's GSoC 2015 project. The timelin
 
 Tests etc.
 
-###Week 8 (): ###
+###Week 8 (5 July - 11 July): ###
 
 ... Module's implementation start ..
 
-###Week 9 (): ###
+###Week 9 (12 July - 18 July): ###
 
 ... Module progress ...
 
-###Week 10 (): ###
+###Week 10 (19 July - 25 July): ###
+...
+
+
+
+Things left after the above 4 weeks of effort
 
 ...
 
