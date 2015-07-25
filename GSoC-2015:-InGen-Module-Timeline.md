@@ -39,6 +39,7 @@ Will update when more details have been discussed.
 2. This is the official buffer period after pen down. No new code can be written in this week. I will mainly be fixing bugs, correcting docstrings and writing more unit tests.
 
 
+###Old Timeline for Reference
 ####Week 6 (30th June - 6 July): Unit tests for Joints and Body
 
 Unit Tests for Joint Classes including specific Joint's implementation. It includes a Joint Base class along with five specific joints i.e. Pin Joint, Prismatic Joint, Cylindric Joint, Spherical Joint and Planar Joint. A lot of time will be required to finalise the structure and implementation and as all of the five joints differ in the way they works, I have taken a week to do this.
