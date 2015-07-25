@@ -37,3 +37,41 @@ Will update when more details have been discussed.
 ####Week 14 (17 August - 24 August)
 
 This is the official buffer period after pen down. No new code can be written in this week. I will mainly be fixing bugs, correcting docstrings and writing more unit tests.
+
+###Updated Timline
+####Week 10 (21 July - 27 July):
+
+1. Will finish off examples of Pinjoint, SlidingJoint and CylindricalJoint using current method to build system which will clear out most of the dynamics issues and will serve as unit tests.
+2. Finish off Pinjoint and slidingjoint's implementation using dynamics from the examples and test them with some premade examples.
+
+####Week 11 (28 July - 3 August)
+
+1. Will finish off remaining joint's examples i.e. SphericalJoint and PlanarJoint.
+2. Finish off all specific joint's with unit tests to test if dynamics part is write.
+
+####Week 12 (4 August - 10 August)
+
+First 4 days:
+1. By the examples, implementation of Joint's method will be clear. I will start implementing Joint's Method in this week.
+
+Last 3 days:
+1. Fixing bugs in Joint's and Body classes and make sure they works well with JointMethod. This includes possibly merging all the symbolic work.
+2. Start working on passing numeric values to the sysytem. Will need a method to assign names and also check if a symbol is a constant or not. Porviding user with an option to pass numeric  values for all the symbols and setting initial conditions.
+
+####Week 13 (11 August - 17 August)
+
+First 3 days:
+1. Finish off numerical part and possibly merge it after review.
+
+Last 4 days:
+1. Start working on adding visualization to the bodies and joints, will need methods in Joints and Bodies to get necessary frames and values to create visualization in pydy after creating system.
+
+This is a part which need to be discussed more but assigning numeric values is a necessity and I will start changing system's class and introduce more classes to help user provide numeric values.
+
+I will try to create class to assign default value. This is a part which need to be discussed and may change but the main idea will be the same. Working on assinging numeric values to the symbols.
+Will update when more details have been discussed.
+
+####Week 14 (17 August - 24 August)
+
+1. Merge off visualization part. After this point a user will be able to create a system using joints and will be able to view it properly. This will be my end terms deliverables.
+2. This is the official buffer period after pen down. No new code can be written in this week. I will mainly be fixing bugs, correcting docstrings and writing more unit tests.
