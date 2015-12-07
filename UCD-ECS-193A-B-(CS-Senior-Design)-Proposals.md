@@ -42,7 +42,7 @@ We currently have a small set of example problems that are difficult to see in a
 
 ## Skills
 
-Students should either have familiarity with or want to learn about HTML, CSS, Javascript, Python, WebGL, SymPy, PyDy, Juypter, Sphinx, and three.js.
+Students should either have familiarity with or want to learn about HTML, CSS, Javascript, Python, WebGL, SymPy, PyDy, Jupyter, Sphinx, and three.js.
 
 ## Deliverables
 
