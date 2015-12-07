@@ -70,7 +70,7 @@ EME150A is a mechanical design class at UCD that teaches the use of singularity 
 
 ## Skills
 
-Students should either have familiarity with or want to learn about Python, Juypter, Sphinx, and open source collaborative development.
+Students should either have familiarity with or want to learn about Python, Jupyter, Sphinx, and open source collaborative development.
 
 ## Deliverables
 
