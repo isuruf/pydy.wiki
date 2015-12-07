@@ -14,7 +14,7 @@ The team will need to learn about the current software setup and evaluate the we
 
 ## Skills
 
-Students should either have familiarity with or want to learn about HTML, CSS, Javascript, Python, WebGL, SymPy, PyDy, Juypter, and three.js.  
+Students should either have familiarity with or want to learn about HTML, CSS, Javascript, Python, WebGL, SymPy, PyDy, Jupyter, and three.js.  
 
 ## Deliverables
 
