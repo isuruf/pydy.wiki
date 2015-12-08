@@ -51,31 +51,3 @@ The students will be expected to deliver the source code in the form of atomic G
 ## Expected Outcomes
 
 An improved website experience for users interested in PyDy that gives users easy access to our example problems without installing and running the software.
-
-# SymPy Singularity Function Package
-
-## Aim
-
-The goal of this project will be to add a package to SymPy which implements mathematical singularity functions along with documentation and a variety of beam bending example problems.
-
-## Background
-
-SymPy is a popular open source computer aided algebra system with over 400 contributors and thousands of users. It is part of the core SciPy stack and is included in many Scientific Python and Linux distributions. SymPy has core mathematics but also a variety of domain specific sub-packages.
-
-EME150A is a mechanical design class at UCD that teaches the use of singularity functions for solving beam bending stress and deflection problems. This is traditionally done by hand calculations and can be very tedious and error prone. This process could be improved greatly by a CAS implementation of the functions and some high level abstractions for constructing beam loading profiles.
-
-## Approach
-
-?
-
-## Skills
-
-Students should either have familiarity with or want to learn about Python, Jupyter, Sphinx, and open source collaborative development.
-
-## Deliverables
-
-The students will be expected to deliver the source code in the form of atomic Github pull requests to the main SymPy website repository where each contribution includes unit tests and accompanying documentation. The code will be must be reviewed by the students and/or the SymPy software developers.
-
-## Expected Outcomes
-
-A unit tested and documented sub-package for SymPy singularity functions with an assortment of examples in the documentation.
