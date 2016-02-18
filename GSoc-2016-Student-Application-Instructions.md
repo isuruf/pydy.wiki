@@ -1,6 +1,8 @@
 GSoC 2016 Application Instructions
 ==================================
 
+**(The page is bot complete. Changes may be required.)**
+
 Things to do
 ------------
 
