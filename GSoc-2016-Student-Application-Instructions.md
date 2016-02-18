@@ -1,5 +1,8 @@
-GSoC 2015 Application Instructions
+GSoC 2016 Application Instructions
 ==================================
+
+# The page is not final. Changes may be required.
+
 
 Things to do
 ------------
