@@ -17,7 +17,7 @@ inspiration.
 ## For Students
   - [[GSoc 2016 Student Application Instructions]]
   - [[GSoc 2016 Ideas]]
-
+  - [[GSoC 2016 Student Application Template]]
 
 # 2015
 
