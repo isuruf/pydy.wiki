@@ -1,3 +1,6 @@
+**GSoc 2016**
+- [[GSoC 2016 Student Application Template]]
+
 **Sprints**
 - [[PyDy Website Sprint February 2015]]
 
