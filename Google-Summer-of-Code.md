@@ -15,8 +15,9 @@ inspiration.
 # 2016
 
 ## For Students
-
+  - [[GSoc 2016 Student Application Instructions]]
   - [[GSoc 2016 Ideas]]
+
 
 # 2015
 
