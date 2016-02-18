@@ -1,3 +1,5 @@
+### The page is not complete. A lot of changes need to be done.
+
 ### Implement O(N) Method
 
 Difficulty: Hard <br>
