@@ -12,6 +12,12 @@ inspiration.
 
 - [[GSoC Potential Mentoring Organizations]]
 
+# 2016
+
+## For Students
+
+  - [[GSoc 2016 Ideas]]
+
 # 2015
 
 ## For Students
