@@ -18,7 +18,7 @@ or so.
 Difficulty: Easy <br>
 Projects: SymPy <br>
 Languages: Python <br>
-Potential Mentors: Jason Moore
+Potential Mentors: Jason Moore, Jim Crist
 
 Currently we have basic equation of motion generation with automated Kane's and
 Lagrange's methods. These methods work well but can take many minutes to
@@ -52,7 +52,7 @@ Python to test the speed.
 Difficulty: Medium to Hard <br>
 Projects: PyDy, SymPy <br>
 Languages: Python, C, C++, Fortran, Octave/Matlab <br>
-Potential Mentors: Jason Moore
+Potential Mentors: Jason Moore, Jim Crist
 
 Currently, SymPy Mechanics can derive the symbolic equations of motion of
 complex mutlibody systems. These continuous differential equations can be
@@ -111,7 +111,7 @@ automatic derivation of the flexible equations of motion.
 
 Difficulty: Easy <br>
 Projects: SymPy, PyDy
-Potential Mentors:
+Potential Mentors: Jim Crist
 
 Our testing suite currently implements several benchmark problems that have
 well known solutions in the literature. We like to restructure the tests so
