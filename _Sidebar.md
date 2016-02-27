@@ -1,4 +1,5 @@
 **GSoc 2016**
+- [[GSoc 2016 Ideas]]
 - [[GSoC 2016 Student Application Template]]
 
 **Sprints**
