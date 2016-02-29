@@ -1,24 +1,45 @@
 ### Implement O(N) Method
 
-Difficulty: Hard <br>
-Projects: SymPy <br>
-Languages: Python <br>
-Potential Mentors: Jason Moore
+**Idea**
 
 Roy Featherstone, Abhi Jain, and others developed recursive methods of forming
-the right hand side of the ordinary differential equations for complex
-multibody systems that have an evaluation time of O(N) instead of O(N^3). This
-project would be dedicated to implementing a symbolic O(N) method to compliment
-the LagrangesMethod and KanesMethod classes. This would give a significant
-speed boost in numerical ode evaluation for systems with bodies greater than 20
-or so.
+the right hand side of the differential equations for complex multibody systems
+that have an evaluation time of O(N) instead of O(N^3). This project would be
+dedicated to implementing a symbolic O(N) method to compliment the
+`LagrangesMethod` and `KanesMethod` classes. This would give a significant
+speed boost in numerical evaluation for systems with bodies greater than 20 or
+so.
+
+**Status**
+
+There is no previous work on this topic.
+
+**Potential Mentors**
+
+Jason Moore
+
+**Involved Software**
+
+Python, SymPy, Git
+
+**Difficulty**
+
+Advanced
+
+**Prerequisite Knowledge**
+
+This project requires familiarity with multibody dynamics. At the least, one
+should know how to form the equations of motion of complex systems with one
+method. The ideal candidate will have experience forming the equations of
+motion with the aforementioned Featherstone or Jain methods.
+
+**Apply To**
+
+SymPy, PSF
 
 ### Efficient Equation of Motion Generation with Python
 
-Difficulty: Easy <br>
-Projects: SymPy <br>
-Languages: Python <br>
-Potential Mentors: Jason Moore, Jim Crist
+**Idea**
 
 Currently we have basic equation of motion generation with automated Kane's and
 Lagrange's methods. These methods work well but can take many minutes to
@@ -30,12 +51,35 @@ SymPy codebase for trigonometric simpification and other relevant function
 calls to speed up the EoM generation. These modification will help speed up
 both the entire SymPy codebase and the Mechanics package.
 
+**Status**
+
+There is some previous work on this topic in the form of small performance
+enhancement pull requests. There is also a SymPy benchmarking project that
+should be utilize to track performance with respect to commits.
+
+**Potential Mentors**
+
+Jason Moore, Jim Crist
+
+**Involved Software**
+
+Python, SymPy, Git
+
+**Difficulty**
+
+Beginner
+
+**Prerequisite Knowledge**
+
+There are no prequisites to this project.
+
+**Apply To**
+
+SymPy, PSF
+
 ### Efficient EoM Generation with C++
 
-Difficulty: Medium to Hard <br>
-Projects: SymPy, CSymPy <br>
-Languages: C++, Python <br>
-Potential Mentors: Jason Moore
+**Idea**
 
 Recently, a C++ implementation of the SymPy core has matured (SymEngine). Use
 of this library could significantly increase the speed of derivation of the
@@ -47,54 +91,129 @@ in SymPy and work will need to be done to provide seemless wrappers for
 optional use in SymPy. Large benchmark multibody problems would be developed in
 Python to test the speed.
 
+**Status**
+
+There has been some work on this in the SymEngine project. There are some
+benchmarks that test matrix differentiation speed and the like. Please ask on
+the mailing list about the previous work.
+
+**Potential Mentors**
+
+Jason Moore, Ondřej Čertík
+
+**Involved Software**
+
+C++, SymEngine, SymPy, Python, CMake, Git, Cython
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+There are no prequisites to this project.
+
+**Apply To**
+
+SymPy, PSF
+
+## Generalize the Equation of Motion Generation Classes
+
+**Idea**
+
+We need to create an abstract base class for equations of motion methods
+(LagrangesMethod, KanesMethod) so that new methods are easy to add. This
+project would focus on the generalization and creating at least one new method
+class for example NewtonEulersMethod or HamiltonsMethod. This abstract base
+class would support a standard interface to access the system's states,
+constants, exogenous inputs, mass matrix, right hand side, etc.
+
+**Status**
+
+There has been no work on this project yet.
+
+**Potential Mentors**
+
+Jason Moore
+
+**Involved Software**
+
+Python, SymPy, PyDy, Git
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+This project requires basic understanding of dynamical systems and at least
+understanding of one method of generating the equations of motion for a
+multi-body system.
+
+**Apply To**
+
+SymPy, PSF
+
 ### Efficient Code Generation
 
-Difficulty: Medium to Hard <br>
-Projects: PyDy, SymPy <br>
-Languages: Python, C, C++, Fortran, Octave/Matlab <br>
-Potential Mentors: Jason Moore, Jim Crist
+**Idea**
 
-Currently, SymPy Mechanics can derive the symbolic equations of motion of
-complex mutlibody systems. These continuous differential equations can be
-solved to find the state trajectories through time. But in only the simplest
-systems can these differential equations be integrated symbolically. In
-general, one must integrate the differential equations numerically using
+SymPy Mechanics can derive the symbolic equations of motion of complex
+mutlibody systems. These continuous differential equations can be solved to
+find the state trajectories through time, among other things. But in only the
+simplest systems can these differential equations be integrated symbolically.
+In general, one must integrate the differential equations numerically using
 various integration routines. For example, SciPy provides functionality for
-integrating ordinary differential equations as do many other software packages.
-A classic approach to problems such as these is to automatically generate code
-that can be integrated using robust numerical routines. We'd like to develop
-code output classes to interface with KanesMethod and LagrangesMethod classes
-that utilize SymPy code generation package. Generated code should be able to be
-directly run and/or compiled and run to perform a numerical integration of the
-equations of motion and produce time history of states. Besides developing the
-code generation classes for the KanesMethod and LagrangesMethod results, we'd
-like to spend some time improving the general code generation portions of SymPy
-and the common subexpression elimination routines. We'd also like to look into
+integrating ordinary differential equations and differential algebraic
+equations as do many other software packages. A classic approach to problems
+such as these is to automatically generate code that can be integrated using
+robust numerical routines. We'd like to develop code output classes to
+interface with KanesMethod and LagrangesMethod classes that utilize SymPy code
+generation package. Generated code should be able to be directly run and/or
+compiled and run to perform a numerical integration of the equations of motion
+and produce time history of states. Besides developing the code generation
+classes for the KanesMethod and LagrangesMethod results, we'd like to spend
+some time improving the general code generation portions of SymPy and the
+common subexpression elimination routines. We'd also like to look into
 utilizing or learning from other code bases that generate effcient code, such
 as Theano, numba, parakeet, etc. This paper
 http://jnaiam.org/new/uploads/files/16985fffb53018456cf3506db1c5e42b.pdf could
 help improve ODE code generation.
 
-### Numerical Solutions of the Differential Equations
+**Status**
 
-Difficulty: Medium <br>
-Projects: PyDy, SciPy or other projects with numerical integration routines
-Potential Mentors: Gilbert Gede
+PyDy has an ODE code generation module that supports three backends and basic
+support for a fourth. There is also a System class that connects the `*Methods`
+classes to the code generation classes. It would be ideal if much of this code
+was integrated with SymPy's code generation package. There is an effort under
+way by Aaron Muerer to improve SymPy's code generation abilities and this
+project should work closely with that.
 
-Another approach to solving ordinary differential equations would be to
-implement a Mathematica-like NDSolve and InterpolatingFunction classes for
-numerically solving differential equations. This is different than the code
-output classes, in that all of the numerics are done at runtime instead of
-generating separate external code. NDSolve would likely be external to SymPy
-due to its numerical rather than symbolic nature, but would need to be
-discussed with the SymPy devs to determine the best location.
+**Potential Mentors**
+
+Jason Moore, Jim Crist
+
+**Involved Software**
+
+Python, SymPy, PyDy, Git, C, Fortran, Octave
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+This project requires basic understanding of dynamical systems and at least
+understanding of one method of generating the equations of motion for a
+multi-body system.
+
+**Apply To**
+
+SymPy, PSF
 
 ### Flexible Body Support
 
-Difficulty: Hard <br>
-Projects: SymPy <br>
-Languages: Python <br>
-Potential Mentors: Jason Moore
+**Idea**
 
 SymPy Mechanics currently only deals with rigid bodies. It is possible to
 extend the code base to include the functionality for deriving the equations of
@@ -107,44 +226,140 @@ could be introduced. This project would lie primarily in SymPy by extending the
 classes in mechanics to handle the spatial variables and including the
 automatic derivation of the flexible equations of motion.
 
-### Benchmark Suite, Robust Testing, and Example Gallery
+**Status**
 
-Difficulty: Easy <br>
-Projects: SymPy, PyDy
-Potential Mentors: Jim Crist
+No explicit work has been done on this but the `sympy.vector` package has
+support for vector fields that could be a starting point.
 
-Our testing suite currently implements several benchmark problems that have
-well known solutions in the literature. We like to restructure the tests so
-that both Kane's method and Lagrange's method (and any future methods) will
-test the same set of benchmark dynamics problems. We'd also like to make it
-very easy to add benchmark problems to the test suite (in particular
-non-trivial cases) so that the current EoM methods and any future methods will
-automatically be tested against these problems. All of the examples should have
-a common format and displayed on the website/documentation. These examples
-should be able to be run with a single script before each release.
+**Potential Mentors**
 
-See this project for example benchmark problems: http://lim.ii.udc.es/mbsbenchmark/
+Jason Moore
 
-### Generalize EoM Generation Methods
+**Involved Software**
 
-Difficulty: Medium <br>
-Projects: SymPy, PyDy <br>
-Languages: Python <br>
-Potenial Mentors: Jason Moore
+Python, SymPy, Git
 
-We need to create an abstract base class for equations of motion methods
-(LagrangesMethod, KanesMethod) so that new methods are easy to add. This
-project would focus on the generalization and creating at least one new method
-class for example NewtonEulersMethod or HamiltonsMethod. This abstract base
-class would support a standard interface to access the system's states,
-constants, exogenous inputs, mass matrix, right hand side, etc.
+**Difficulty**
+
+Advanced
+
+**Prerequisite Knowledge**
+
+This project requires understanding of flexible body systems.
+
+**Apply To**
+
+SymPy, PSF
+
+### PyDy Website Overhaul and Automated Example Gallery
+
+**Idea**
+
+The goal of this project will be to redevelop the [PyDy
+website](http://www.pydy.org) to be attractive and functional with an automated
+system of displaying example PyDy problems in a gallery with 3D visualizations,
+source code, and graphics.
+
+The team will need to evaluate other similar galleries and websites from other
+projects and develop a concept for the new web design. They will also need to
+learn about how the examples work, develop a standard for example submissions,
+and a tool that extracts the examples and generates proper HTML/CSS/Javascript
+for the website.
+
+The expected outcome is an improved website experience for users interested in
+PyDy that gives users easy access to our example problems without installing
+and running the software.
+
+**Status**
+
+We currently have a small set of example problems that are difficult to see in
+action. Our website links to the source code for these examples and some
+Jupyter notebooks, but we'd like to have an automatically generated gallery
+that displays the input and output of the examples in a on the website. The
+visitors of the website should be able to interact with the visualizations and
+see the code that generated them.
+
+**Potential Mentors**
+
+Jason Moore
+
+**Involved Software**
+
+Python, SymPy, Git
+
+**Difficulty**
+
+Advanced
+
+**Prerequisite Knowledge**
+
+How to run PyDy examples and basic web development skills.
+
+**Apply To**
+
+PSF
+
+
+### PyDy Simulation GUI Improvements
+
+**Idea**
+
+The goal of this project will be to add significant improvements and features
+to the [PyDy visualization web
+app](http://pydy.readthedocs.org/en/stable/viz/using_visualizer.html).
+
+[PyDy](http://www.pydy.org) is an open source Python based software package
+that allows a user to develop mathematical models that predict the motion of
+complex multibody systems such as robots, musculoskeletal systems, and
+spacecraft. First, the user develops a symbolic set of ordinary differential or
+differential algebraic equations using tools in the SymPy Mechanics package.
+This model is used to generate low level code for the evaluation of the
+equations which are used to simulate the system forward in time. The results of
+the simulation are then displayed as 3D graphics in an interactive web browser
+based GUI that leverages the [Jupyter](http://jupyter.org/) widget
+functionality and WebGL through the [three.js](http://threejs.org/) library.
+
+The team will need to learn about the current software design and evaluate the
+web app user interface for improvements. In particular, we are looking to add a
+robust Javascript testing suite, leverage the
+[pythreejs](https://github.com/jovyan/pythreejs) library as a new backend (see
+[PR#297](https://github.com/pydy/pydy/pull/297)), come of up with a responsive
+and mobile supported UI, and add features, such as the ability to import CAD
+models into the visualizer. The development workflow for SymPy/PyDy will need
+to be followed for submitting patches.
+
+The expected outcome is a significantly improved and tested UI that works well
+in all modern browsers and the latest Jupyter versions.
+
+**Status**
+
+We currently have a working GUI but there are a number of outstanding bugs and
+feature requests. There is a work in progress pull request that implements
+integration with pythreejs.
+
+**Potential Mentors**
+
+Jason Moore
+
+**Involved Software**
+
+Python, SymPy, Git, Javascript, HTML, CSS, PyThreeJS
+
+**Difficulty**
+
+Beginner
+
+**Prerequisite Knowledge**
+
+How to run PyDy examples and basic web development skills.
+
+**Apply To**
+
+PSF
 
 ### Realtime Simulation
 
-Difficulty: Medium <br>
-Projects: PyDy <br>
-Languages: Python, Javascript <br>
-Potential Mentors: Jason Moore
+**Idea**
 
 We can currently visualize a system *after* it has been simulated. Ideally we'd
 have a real time simulation such that the parameters and forces can be changed
@@ -152,25 +367,73 @@ at each time step. We'd like an interactive simulation environment. This would
 likely make use of the IPython server/client messaging protocol to actively
 update the Javascript WebGL visualizations.
 
+**Status**
+
+There has been no work on this project.
+
+**Potential Mentors**
+
+Jason Moore
+
+**Involved Software**
+
+Python, SymPy, Git, Javascript
+
+**Difficulty**
+
+Intermediate
+
+**Prerequisite Knowledge**
+
+How to run PyDy examples and basic web development skills. An understanding of
+numerical integration is needed.
+
+**Apply To**
+
+PSF
+
 ### Interactive Generation of a System
 
-Difficulty: Hard <br>
-Projects: SymPy and other 2D/3D visualization interactive toolkits <br>
-Potential Mentors: Tarun
+**Idea**
 
 Develop GUI based tool for creating multi-body models. This would include a 2D
 and/or 3D drag-n-drop workspace where you can add in basic bodies, add
 kinematic constraints, and apply forces. This interactive work would generate
-SymPy Mechanics code on the fly and thus the equations of motion. If the code
-output or NDSolve functionality is available, the visualization could even be
-animated in the same interactive workspace. The commerical product Working
-Model has features similar to this.
+SymPy Mechanics code on the fly and thus the equations of motion. The
+visualization can be animated in the same interactive workspace. The commerical
+product Working Model has features similar to this.
+
+**Status**
+
+Sahil developed the start of some modules to build up basic systems in SymPy
+Mechanics during GSoC 2015. These modules are the first step to getting this
+project working. There has also been work in the Mubosym project that allows
+one to construct systems in this fashion. This work needs to be integrated and
+completed before the development of the GUI.
+
+**Potential Mentors**
+
+Jason Moore
+
+**Involved Software**
+
+Python, SymPy, Git, Javascript
+
+**Difficulty**
+
+Advanced
+
+**Prerequisite Knowledge**
+
+Understanding of building multibody systems and web development.
+
+**Apply To**
+
+SymPy, PSF
 
 ### High Level System Specification for Kinematic Chains
 
-Difficulty: Medium <br>
-Projects: PyDy
-Potential Mentors: Jim Crist
+**Idea**
 
 Develop a higher level specification language that abstracts out the underlying
 system generation. This is similar to the "Interactive Generation of a System"
@@ -201,28 +464,27 @@ forms:
    have the added benefit of not having multiple conventions (unlike DH
    parameters).
 
-### Physics Abstraction Layer
+**Status**
 
-Difficulty: Hard <br>
-Projects: PyDy, OSRF
+There is some work on this in Sahil's 2015 GSoC work. See the wiki and his pull
+requests.
 
-There are a variety of open source physics and multibody engines available.
-We'd like PyDy to provide a "physics abstraction layer" to some of the best
-ones (Simbody, PyDy, DART, MBDyn, Open Dynamics Engine, Bullet, etc) for the
-Python programming language. This would involve developing a specification for
-multibody system definition and shim between this specification and at least
-one or two engines (see http://gazebosim.org/sdf/dev.html for an example). This
-system would allow plugins to different systems to be created (possible even
-for commericial packages), then one could manipulate the engines with a common
-pythonic interface.
+**Potential Mentors**
 
-### Wrap Simbody
+Jason Moore, Jim Crist
 
-Difficulty: Medium to Hard<br>
-Projects: PyDy, Simbody <br>
-Languages: Cython, C++, Python <br>
-Potential Mentors:
+**Involved Software**
 
-Simbody is a mullibody dynamics engine written in C++. We'd like to provide
-wrappers and integration into the PyDy code base to take advantage of Simbody's
-Featherstone based numerical approach to multibody dynamics.
+Python, SymPy, Git
+
+**Difficulty**
+
+Advanced
+
+**Prerequisite Knowledge**
+
+Understanding of building multibody systems.
+
+**Apply To**
+
+SymPy, PSF
