@@ -1,19 +1,17 @@
 GSoC 2016 Application Instructions
 ==================================
 
-**(The page is not complete. Changes may be required.)**
-
 Things to do
 ------------
 
 * Join the `PyDy mailing list
-  <https://groups.google.com/forum/#!forum/pydy>`_ and introduce yourself.  Not only
+  <https://groups.google.com/forum/#!forum/pydy>`_ and introduce yourself. Not only
   do we get to know you, but you can use the mailing list to get feedback on
   project ideas and get help as you start working with the code base.
 
 * Write and submit a proposal to the Google Summer of Code website 
-  (http://www.google-melange.com). Please draft your project proposal on our wiki
-  (https://github.com/pydy/pydy/wiki/).  This is required, so we 
+  (https://summerofcode.withgoogle.com). Please draft your project proposal on our wiki
+  (https://github.com/pydy/pydy/wiki/). This is required, so we 
   will help you proofread it and provide feedback. See the section
   below for how to name and link to your application so we can easily find it.
   You may take a look at the old applications to see how they did things,

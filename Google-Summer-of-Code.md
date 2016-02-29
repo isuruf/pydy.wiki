@@ -1,8 +1,8 @@
 # General
 
-PyDy has participated in Google Summer of Code (2009, 2011, 2012, 2013, 2014)
-under three umbrella organizations: Portland State University, SymPy, and the
-Python Software Foundation. Prospective students should develop their
+PyDy has participated in Google Summer of Code (2009, 2011, 2012, 2013, 2014,
+2015) under three umbrella organizations: Portland State University, SymPy, and
+the Python Software Foundation. Prospective students should develop their
 applications on this wiki. Please make a page on the wiki for your proposal and
 copy the application template to your page. Ask for feedback on the PyDy
 mailing list and find more at [Google Summer of Code
@@ -14,23 +14,31 @@ inspiration.
 
 # 2016
 
-## For Students
-  - [[GSoc 2016 Student Application Instructions]]
-  - [[GSoc 2016 Ideas]]
-  - [[GSoC 2016 Student Application Template]]
+PyDy will have projects under SymPy and/or the Python Software Foundation this
+year.
+
+- [[GSoc 2016 Student Application Instructions]]
+- [[GSoc 2016 Ideas]]
+- [[GSoC 2016 Student Application Template]]
+- Potential Mentors [Name|github id|melange id]
+  - Jim Crist | jcrist | jcrist
+  - Ondrej Certik | certik
+  - Jason Moore | moorepants | moorepants
+- Applications
+  - Put your application link here.
 
 # 2015
 
 ## For Students
 
-  - [[GSoC 2015 Student Application Instructions]]  
+  - [[GSoC 2015 Student Application Instructions]]
   - [[GSoC 2015 Ideas]]
   - [[GSoC 2015 Student Application Template]]
   - Applications
-    - [[GSOC 2015 Application: Sahil Shekhawat (Interactive Generation of a System)]]
-    - [[GSoC 2015 Application : Darshan Chaudhary Generalized EoM and Systems Class]]
+    - [[GSoC 2015 Application: Darshan Chaudhary Generalized EoM and Systems Class]]
+    - [[GSoC 2015 Application: Max Mertens Implement O(N) method for numerical ODE evaluation.]]
     - [[GSoC 2015 Application: Mohammed Abdul Mujeeb]]
-    - [[GSoC 2015 Application Max Mertens: Implement O(N) method for numerical ODE evaluation.]]
+    - [[GSOC 2015 Application: Sahil Shekhawat (Interactive Generation of a System)]]
 
 ## For Mentors
 
