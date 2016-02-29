@@ -270,6 +270,11 @@ The expected outcome is an improved website experience for users interested in
 PyDy that gives users easy access to our example problems without installing
 and running the software.
 
+Matplotlib, Bokeh, yt, etc are good examples of galleries. There is also a
+Sphinx extension that will help with this:
+
+https://github.com/sphinx-gallery/sphinx-gallery
+
 **Status**
 
 We currently have a small set of example problems that are difficult to see in
