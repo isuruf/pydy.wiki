@@ -35,10 +35,10 @@ year.
   - [[GSoC 2015 Ideas]]
   - [[GSoC 2015 Student Application Template]]
   - Applications
-    - [[GSoC 2015 Application: Darshan Chaudhary Generalized EoM and Systems Class]]
-    - [[GSoC 2015 Application: Max Mertens Implement O(N) method for numerical ODE evaluation.]]
-    - [[GSoC 2015 Application: Mohammed Abdul Mujeeb]]
-    - [[GSOC 2015 Application: Sahil Shekhawat (Interactive Generation of a System)]]
+    - [[GSoC 2015 Application Darshan Chaudhary: Generalized EoM and Systems Class]]
+    - [[GSoC 2015 Application Max Mertens: Implement O(N) method for numerical ODE evaluation.]]
+    - [[GSOC 2015 Application Sahil Shekhawat: Interactive Generation of a System]]
+    - [[GSoC 2015 Application Mohammed Abdul Mujeeb]]
 
 ## For Mentors
 
@@ -59,9 +59,9 @@ year.
 - [[GSoC 2014 Ideas]]
 - Applications
   - [[Google Summer of Code 2014 Application Template]]
-  - [[GSoC 2014 Application: Jim Crist (Linearization Routines for Equations of Motion)]]
-  - [[GSoC 2014 Application: srjoglekar246: sympy.vector module]]
-  - [[GSOC 2014: Tarun Gaba(PyDy) PyDy Viz Improvements and Enhancements]]
+  - [[GSoC 2014 Application Jim Crist: Linearization Routines for Equations of Motion]]
+  - [[GSoC 2014 Application Sachin Joglekar: sympy.vector module]]
+  - [[GSOC 2014 Application Tarun Gaba: PyDy Viz Improvements and Enhancements]]
 - Blogs
   - [Jim Crist's blog](http://jcrist.github.io/)
 
@@ -74,6 +74,8 @@ year.
   - [[GSoC 2013 Application:Tarun Gaba]]
   - [PyDy application, Sachin Joglekar](https://github.com/sympy/sympy/wiki/GSoC-2013-Application-Sachin-Joglekar%3A-Electromagnetism-module)
   - [PyDy application, Prasoon Shukla](https://github.com/sympy/sympy/wiki/GSoC-2013-Application-Prasoon-Shukla%3A-Vector-Calculus-Module)
+- Blogs
+  - [Tarun Gaba's GSoC 2013 Blog](http://tarun-gaba.blogspot.com)
 
 # 2012
 
