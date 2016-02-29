@@ -5,6 +5,8 @@
 
 # Documentation
 
+- [PyDy Website Documentaiton Entry Point](http://www.pydy.org/documentation.html)
+- [Main Documentation](http://pydy.readthedocs.org)
 - [[Tutorials]]
 - [[Presentations]]
 - [[Papers]]
