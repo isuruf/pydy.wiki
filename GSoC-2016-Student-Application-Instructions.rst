@@ -122,9 +122,9 @@ patch and get it pushed into our codebase. To do this:
 * Note that you will applying to either SymPy or the PSF, and maybe even both.
   Please ask on the mailing list what you should do well ahead of time.
 
-Students may also wish to read the more comprehensive
-[[http://en.flossmanuals.net/GSoCStudentGuide/|GSoC Student Guide]], which
-includes a lot of tips about how to be awesome at GSoC.
+Students may also wish to read the more comprehensive `GSoC Student Guide
+<http://en.flossmanuals.net/GSoCStudentGuide/>`_, which includes a lot of tips
+about how to be awesome at GSoC.
 
 Template adapted from our good friends at SymPy (`SymPy
 <https://github.com/sympy/sympy/wiki/GSoC-2016-Application-Template>`_).
