@@ -40,6 +40,8 @@ year.
     - [[GSoC 2015 Application Max Mertens: Implement O(N) method for numerical ODE evaluation.]]
     - [[GSOC 2015 Application Sahil Shekhawat: Interactive Generation of a System]]
     - [[GSoC 2015 Application Mohammed Abdul Mujeeb]]
+- Blogs
+  - [Sahil's blog](https://sahilshekhawat.github.io/blog)
 
 ## For Mentors
 
