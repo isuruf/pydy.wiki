@@ -275,6 +275,8 @@ Sphinx extension that will help with this:
 
 https://github.com/sphinx-gallery/sphinx-gallery
 
+Drake's gallery gives an idea of what we'd like: http://drake002.csail.mit.edu/drake/gallery.html
+
 **Status**
 
 We currently have a small set of example problems that are difficult to see in
