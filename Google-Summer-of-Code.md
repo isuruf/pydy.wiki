@@ -23,7 +23,7 @@ year.
 - Potential Mentors [Name|github id|melange id]
   - Jim Crist | jcrist | jcrist
   - Ondrej Certik | certik
-  - Gilbert Gede
+  - Gilbert Gede | gilbertgede | gilbertgede
   - Jason Moore | moorepants | moorepants
 - Applications
   - Put your application link here.
