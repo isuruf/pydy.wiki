@@ -26,6 +26,8 @@ year.
   - Gilbert Gede | gilbertgede | gilbertgede
   - Jason Moore | moorepants | moorepants
   - Angadh Nanjangud | angadhn
+  - Oliver Lee | oliverlee
+
 - Applications
   - Put your application link here.
 
@@ -55,7 +57,6 @@ year.
     - Tarun Gaba | tarzzz | tarzzz
     - Sachin Joglekar | srjoglekar246 | srjoglekar246
     - Gilbert Gede
-    - oliver lee | oliverlee
 
 # 2014
 
