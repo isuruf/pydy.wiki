@@ -25,6 +25,7 @@ year.
   - Ondrej Certik | certik
   - Gilbert Gede | gilbertgede | gilbertgede
   - Jason Moore | moorepants | moorepants
+  - Angadh Nanjangud | angadhn
 - Applications
   - Put your application link here.
 
