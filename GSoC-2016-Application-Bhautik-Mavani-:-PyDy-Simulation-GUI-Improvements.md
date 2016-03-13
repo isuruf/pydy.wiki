@@ -23,6 +23,6 @@ I was introduced to pydy in march 2016,Since then I have been consistently contr
 ### Issue reported
 * [PR #334](https://github.com/pydy/pydy/issues/334) : I notice that when we select Foil material option then it's can't display any object.
 
-## Contribution to Sympy
+## Contribution to Sympy and Sympy_doc
 I've created 16 pull requests out of which 8 have been merged, 6 Open, 2 Closed.
 
