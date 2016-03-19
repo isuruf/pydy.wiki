@@ -13,9 +13,13 @@ I am enrolled under Computer Science programme at International Institute of Inf
 Efficient Equation of Motion Generation with Python
 
 **My programming skills:**
+
 I am comfortable with coding in python and c++. I like python because of its many libraries and inbuilt functions which make programming easy and fun. Also, writing code in classes makes it easily editable and understandable. The best part is that it has support for nearly everything, from running os commands to generating pdfs among others. It is developing at a very fast rate and is the language of the future.
+
 I prefer to use geany because of its auto-indentation feature, ease of navigation and nice listing of variables, classes and functions in the code.
+
 I used sympy as part of a college project but have no prior experience of pydy.
+
 I have been using git and mercurial for more than a year.
 
 **Why i want to work on this project:**
