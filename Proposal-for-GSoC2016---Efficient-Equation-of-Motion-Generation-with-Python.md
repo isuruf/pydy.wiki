@@ -31,6 +31,15 @@ I took a deep interest in physics and mathematics since my school time. I chose 
 - Courses in mathematics for 3 consecutive semesters. Topics covered include calculus, vectors, sets and algebra
 - General sciences course last semester covering Kane's and Lagrange's equations of motion
 
+**Projects i have worked on:**
+- Aritificial agent for 9x9 tic-tac-toe (Python)
+- File sharing protocol (Python)
+- Webapp for college lab in django (python web-framework)
+- Arcade game with testing using pytest (Python)
+
+LINK - https://www.dropbox.com/sh/uuft7737iy3di1g/AADc2gukFQVliRSX64kzV0tza?dl=0
+
+
 **Time devotion:**
 My exams will be over in the first week of May. After that i will be devoting my full time to this project over the summers(working 6-7 hours a day). By the end of the project, i will be completely familiar with the methodology and codebase of pydy and hence, can contribute towards further development.
 
