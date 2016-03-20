@@ -338,6 +338,28 @@ to be followed for submitting patches.
 The expected outcome is a significantly improved and tested UI that works well
 in all modern browsers and the latest Jupyter versions.
 
+Some specific ideas:
+
+- ability to visualize vectors with arrows
+- deformable objects like linear and torsional springs would really be nice
+- the cameras and lights should translate and orient with time and the user
+  should be able to switch among the different cameras
+- show the labels of bodies
+- display rotational arrows for the coordinates
+- display graphs of the generalized coordinates, speeds, and other outputs as a
+  function of time in the GUI
+- simulate at real time wrt to the intergration time and allow for speeding up
+  and slowing down the display rate
+- rotating and translating the shapes wrt to their attached ref frame and point
+  in the gui would make it easier to get all the shapes placed properly
+- add more basic shapes
+- ability to add backgrounds, e.g. like a road for a vehicle to ride on
+- ability to export the visualization so that we can include it in a web page
+  (e.g. our future example gallery on pydy.org)
+- ability to include functions as inputs to the specified coordinates in the
+  gui, for example set a force to be 5 * sin(0.9 * t)
+- save/load simulations
+
 **Status**
 
 We currently have a working GUI but there are a number of outstanding bugs and
