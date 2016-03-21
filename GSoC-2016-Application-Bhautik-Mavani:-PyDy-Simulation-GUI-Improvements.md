@@ -44,3 +44,64 @@ I was introduced to pydy in march 2016,Since then I have been consistently contr
 
 ## Issue reported to pydy
 * [PR #334](https://github.com/pydy/pydy/issues/334) : I notice that when we select Foil material option then it's can't display any object.
+
+
+# The Project
+## Overview
+The basic idea of this project will be to make the pythreejs library as a new backend 
+and add new features in PyDy visualization web app. Pythreejs is Interactive 3d graphics for the Jupyter notebook, using Three.js from IPython widgets. I will add more functionality in current GUI. currently, in Pydy light, scene, camera, shapes, visualization_ frame already implemented so i need to focus on making interactive GUI using this thing. I will also add some new functionality in viz code. I will make responsive and mobile supported UI. I will add test cases in viz and write documentation for new implementation.
+
+## Why this project?
+
+I like to do animation. I develop game using javascript mvc framework cocos2d and phaser. I develop mario type game during my one month internship. I also good knowledge of mechanics and mathematics. I also familiar with sympy.
+
+
+## Implementation details
+First, I focus on implement new pythreejs backend in pydy. We can add to affect the pythreejs state totally on the client side, it may be best to use the widget infrastructure and jslink to hook things that will change state on the client side with pythreejs state. example, if we write a widget that sweeps through a range of values, totally on the client side, then we can hook the values to the state of the pythreejs object. 
+
+I add this functionality in GUI ::
+
+1) add light button: add multiple light in GUI. User can add more than one light multi angle light , user can change position of light. Currently,user can’t change position light and light is at constant position in universal coordinates.
+
+2) add camera button : add multiple camera in UI. currently user can’t add more than one camera. I add this option so that user can set camera or viewpoint to scene. more useful in animation. Currently, pydy have one type of orthographic camera so i directly use this for add multiple camera in GUI.
+
+3) Material file upload button : Currently, Pydy have some of predefined material.
+ I add one button for file upload option so user can  change material of object to upload JPEG file.
+
+4) Remove All button : Remove all objects on frame using “_removeAll” function.
+
+5 ) Save Scene button and load scene button: save scene and load scene from json file using “getbasepath”, “getfileextention”, “getQuerystring”, “loadScene”, “loadSimulation” function
+
+6) Rotate object : Implement function “Rotate object” so user can rotate individual object. “scale object” can scale individual object. this functionality change object's coordinate orientation in world coordinate w.r.t. origin and X,Y Z-axis. I add this option in sidebar with every object.
+(TODO)
+
+##Timeline:
+I have no other plans for this summer and I am quite sure that I'll be able to give 45-55 hours a week for the project. I am familiar with pydy codebase and development workflow. My classes starts in August but that won't be an issue as it will be beginning of the semester and academics load will be less and I'll be working with same pace. I'll be writing tests and documentation along with implementation.
+
+22 Apr - 22 May: Community Bonding Period. Discuss more about the project with mentors, know the community.
+
+23 May - 29 May : 
+
+30 May - 5 June : 
+
+6 June - 12 June :
+
+13 June - 19 June :
+
+20 June - 26 June :  Mid term evaluation
+
+27 June - 3 July :
+
+4 July - 10 July :
+
+11 July - 17 July : 
+
+18 July - 24 July :  
+
+25 July - 31 July : 
+
+1 August - 7 August : Making the necessary changes to ensure everything continues to work in pydy. Implementing a more complete test suite for pydy GUI.
+
+8 August - 14 August : Write documentation.
+
+15 August - 23 August: Final week. clean code. add comments in code.
