@@ -44,4 +44,4 @@ LINK - https://www.dropbox.com/sh/uuft7737iy3di1g/AADc2gukFQVliRSX64kzV0tza?dl=0
 My exams will be over in the first week of May. After that i will be devoting my full time to this project over the summers(working 6-7 hours a day). By the end of the project, i will be completely familiar with the methodology and codebase of pydy and hence, can contribute towards further development.
 
 **Contribution to pydy:**
-Still working on it.
+[Link to pull request](https://github.com/pydy/pydy/pull/342)
