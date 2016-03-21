@@ -4,6 +4,7 @@
 **University**: [Dhirubhai Ambani Institute of Information & Communication Technology, Gandhinagar](http://www.daiict.ac.in/)<br/>
 **Email**: mavanibhautik@gmail.com<br/>
 **Github**: [mvnnn](https://github.com/mvnnn)<br/>
+**Blog** : [GSOC'16](http://pydybhautik.blogspot.in/2016/03/gsoc-2016.html)<br/>
 **Time-zone**: UTC + 5:30
 
 ##Personal Background
