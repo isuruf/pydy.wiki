@@ -29,7 +29,8 @@ year.
   - Oliver Lee | oliverlee
 
 - Applications
-  - Put your application link here.
+  - [[GSoC 2016 Application Bhautik Mavani: PyDy Simulation GUI Improvements]]
+  - [[GSoC 2016 Application Abhishek Garg: Efficient Equation of Motion Generation with Python]]
 
 # 2015
 
