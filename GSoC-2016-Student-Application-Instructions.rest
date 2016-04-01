@@ -10,7 +10,7 @@ Things to do
   working with the code base.
 
 * Write and submit a proposal to the Google Summer of Code website
-  (https://summerofcode.withgoogle.com). Please draft your project proposal on
+  (https://summerofcode.withgoogle.com). You can get ideas from the [[GSoC 2016 Ideas]]. Please draft your project proposal on
   our wiki (https://github.com/pydy/pydy/wiki/). This is required, so we will
   help you proofread it and provide feedback. See the section below for how to
   name and link to your application so we can easily find it.  You may take a
