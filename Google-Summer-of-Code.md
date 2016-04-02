@@ -20,6 +20,7 @@ year.
 - [[GSoc 2016 Student Application Instructions]]
 - [[GSoc 2016 Ideas]]
 - [[GSoC 2016 Student Application Template]]
+- [[GSoC 2016 Mentor Instructions]]
 - Potential Mentors [Name|github id|melange id]
   - Jim Crist | jcrist | jcrist
   - Ondrej Certik | certik
