@@ -41,6 +41,24 @@ Non-linear System Solving
    but sometimes they can. So it is useful to be able to solve non-linear
    systems of equations reasonably fast in the modeling process.
 
+An example of vector simplification that takes a super long time:
+
+.. code:: python
+
+   from sympy.abc import a, b, c, d, e, f
+   from sympy.physics.mechanics import ReferenceFrame
+
+   A = ReferenceFrame('A')
+   B = A.orientnew('B', 'Body', (a, b, c), 'XYZ')
+   C = B.orientnew('C', 'Body', (d, e, f), 'ZXZ')
+   D = C.orientnew('D', 'Body', (a, b, c), 'YZX')
+
+   v = 10 * D.x + 5 * C.y + 5 * B.z + 7 * D.z
+   w = 22 * A.x + 7 * B.x + 8 * C.x + 12 * D.y
+   x = v.cross(w)
+
+   x.express(A).simplify()
+
 Step 2: Form the equations of motion
 ====================================
 
@@ -70,6 +88,32 @@ of fewer than ~20 bodies this step can take minutes. For very large systems
 this can take hours of computation time. This can be seen from the results of::
 
    $ python pydy/bin/benchmark_pydy_code_gen.py 30 100
+
+Or simply:
+
+.. code:: ipython
+
+   In [1]: from pydy.models import n_link_pendulum_on_cart
+
+   In [2]: %time sys = n_link_pendulum_on_cart(1)
+   CPU times: user 124 ms, sys: 4 ms, total: 128 ms
+   Wall time: 135 ms
+
+   In [3]: %time sys = n_link_pendulum_on_cart(5)
+   CPU times: user 1.1 s, sys: 4 ms, total: 1.11 s
+   Wall time: 1.11 s
+
+   In [4]: %time sys = n_link_pendulum_on_cart(10)
+   CPU times: user 7.56 s, sys: 12 ms, total: 7.58 s
+   Wall time: 7.57 s
+
+   In [5]: %time sys = n_link_pendulum_on_cart(20)
+   CPU times: user 1min 9s, sys: 40 ms, total: 1min 9s
+   Wall time: 1min 9s
+
+   In [6]: %time sys = n_link_pendulum_on_cart(30)
+   CPU times: user 4min 1s, sys: 132 ms, total: 4min 1s
+   Wall time: 4min 1s
 
 The above computes the equations of motion of the classic 2D multi-link
 pendulum problem for 1 to 30 links. The first plot shows the time to form the
@@ -101,8 +145,8 @@ rewritten into this form:
 
 Note that the "mass matrix" M is linear in the acceleration scalar quantities.
 Computationally, one must extract the mass matrix and then solve the linear
-system for the u' values. This operation is bound computationally by O(n**3),
-i.e. Guassian Elimination bounds, where n is the rank of the mass matrix and
+system for the u' values. This operation is bound computationally by O(n**3)
+[2]_, i.e. Guassian Elimination bounds, where n is the rank of the mass matrix and
 equivalent to the number of degrees of freedom of the system. The computation
 time can be reduced for most system because the mass matrix is usually positive
 definite and Cholesky decomposition can be used.
@@ -123,7 +167,31 @@ Implementing this algorithm symbolically will guarantee a huge speed up in
 numerical execution time of the first order equations for systems with large
 numbers of bodies (> 20 or so).
 
+The mass matrix and the right hand side can be obtained from PyDy models:
+
+.. code:: ipython
+
+   In [18]: from pydy.models import n_link_pendulum_on_cart
+
+   In [19]: sys = n_link_pendulum_on_cart(15)
+
+   In [20]: M = sys.eom_method.mass_matrix
+
+   In [21]: F = sys.eom_method.forcing
+
+   In [22]: %time u_dot = M.LUsolve(F)
+   CPU times: user 8.98 s, sys: 0 ns, total: 8.98 s
+   Wall time: 8.97 s
+
+   In [23]: %time u_dot = M.cholesky_solve(F)
+   CPU times: user 1min 28s, sys: 4 ms, total: 1min 28s
+   Wall time: 1min 28s
+
+The Cholesky solve O(n*3/3) should be twice as fast as LU decomposition O(2 *
+n**3 / 3).
+
 .. [1] Some integrators allow the implicit form.
+.. [2] https://en.wikipedia.org/wiki/Gaussian_elimination#Computational_efficiency
 
 Numerically Evaluating the Equations of Motion
 ==============================================
