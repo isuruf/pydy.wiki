@@ -188,15 +188,44 @@ The mass matrix and the right hand side can be obtained from PyDy models:
    Wall time: 1min 28s
 
 The Cholesky solve O(n*3/3) should be twice as fast as LU decomposition O(2 *
-n**3 / 3).
+n**3 / 3) [3]_.
 
 .. [1] Some integrators allow the implicit form.
 .. [2] https://en.wikipedia.org/wiki/Gaussian_elimination#Computational_efficiency
+.. [3] https://en.wikipedia.org/wiki/Cholesky_decomposition#Computation
 
 Numerically Evaluating the Equations of Motion
 ==============================================
 
-TBA
+For any non-trivial system the non-linear equations of motion must be evaluated
+numerically. The most common example would be to numerically evaluate M and F.
+Both of these are functions of:
+
+- q : a 1d array of floating point generalized coordinate values
+- u : a 1d array of floating point generalized speed values
+- r : a 1d array of floating point specified exogenous inputs
+- p : a 1d array of floating point model constants
+- t : a floating point scalr value of time
+
+where:
+
+.. math::
+
+   \dot{u} = M(q, p, t){-1} F(q, u, r, p, t)
+
+M is an n x n matrix where most of the entries are long complicated
+expressions. These expressions probably have some patterns that are commond to
+all systems. F is an n x 1 matrix that contains entries that are long
+expressions. These may have some patterns but they are likley to have any
+general transcedental mathematical functions in addition to algebraic and
+polynomial elements.
+
+It is worth noting that the p array may not need to be an input to a funciton
+that evaluates M and F in the most general use case, but it typically is needed
+to be an input, for example for optimization problems.
+
+Once floating point numerical versions of M and F are obtained, efficient
+linear solvers can be used to find the derivative of u.
 
 Code Generation and Pre-optimizations
 =====================================
