@@ -287,6 +287,25 @@ The computational speed of forming the Jacobian is quite excessive when calling
 the basic algorithms. The time to compute the Jacobian seems to go up
 exponentially wrt to the number of degrees of freedom in the system.
 
+Here is an example of using the Jacobian with ``odeint``:
+
+.. code:: pycon
+
+   >>> from pydy.models import n_link_pendulum_on_cart
+   >>> import numpy as np
+   >>> from scipy.integrate import odeint
+   >>> from sympy import lambdify
+   >>> sys = n_link_pendulum_on_cart(2)
+   >>> rhs = sys.eom_method.rhs()
+   >>> jac = sys.eom_method.rhs().jacobian(sys.states).T
+   >>> sys.constants = {k: 1.0 for k in sys.constants_symbols}
+   >>> sp = sys.specifieds_symbols.pop()
+   >>> f = lambdify(sys.states, rhs.xreplace(sys.constants).xreplace({sp: 0.0}), modules='numpy')
+   >>> df = lambdify(sys.states, jac.xreplace(sys.constants).xreplace({sp: 0.0}), modules='numpy')
+   >>> eval_derivs = lambda x, t: f(*x).squeeze()
+   >>> eval_jac = lambda x, t: df(*x)
+   >>> y = odeint(eval_derivs, np.ones(6), np.linspace(0, 100, 500), Dfun=eval_jac, col_deriv=True)
+
 Furthermore, optimization problems that involve evaluating the equations of
 motion typically require extremely fast evaluation of the gradient of the
 objective function, the Jacobian of the equations of motion, and the Hessian of
