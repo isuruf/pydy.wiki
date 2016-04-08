@@ -303,8 +303,8 @@ Here is an example of using the Jacobian with ``odeint``:
    >>> sp = sys.specifieds_symbols.pop()
    >>> f = lambdify(sys.states, rhs.xreplace(sys.constants).xreplace({sp: 0.0}), modules='numpy')
    >>> df = lambdify(sys.states, jac.xreplace(sys.constants).xreplace({sp: 0.0}), modules='numpy')
-   >>> eval_derivs = lambda x, t: f(\*x).squeeze()
-   >>> eval_jac = lambda x, t: df(\*x)
+   >>> eval_derivs = lambda x, t: f(*x).squeeze()
+   >>> eval_jac = lambda x, t: df(*x)
    >>> y = odeint(eval_derivs, np.ones(6), np.linspace(0, 100, 500), Dfun=eval_jac, col_deriv=True)
 
 Furthermore, optimization problems that involve evaluating the equations of
