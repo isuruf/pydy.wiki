@@ -281,7 +281,8 @@ SciPy's ``odeint`` function you can optionally provide :math:`\frac{\partial
    Out[10]: 128286
 
 Note that line [7] doesn't complete for me in 20 minutes. Something is wrong
-there. I thought it used to work.
+there. I thought it used to work. The SymPy cache size may need to be set to a
+larger than default value for this to complete.
 
 The computational speed of forming the Jacobian is quite excessive when calling
 the basic algorithms. The time to compute the Jacobian seems to go up
@@ -302,8 +303,8 @@ Here is an example of using the Jacobian with ``odeint``:
    >>> sp = sys.specifieds_symbols.pop()
    >>> f = lambdify(sys.states, rhs.xreplace(sys.constants).xreplace({sp: 0.0}), modules='numpy')
    >>> df = lambdify(sys.states, jac.xreplace(sys.constants).xreplace({sp: 0.0}), modules='numpy')
-   >>> eval_derivs = lambda x, t: f(*x).squeeze()
-   >>> eval_jac = lambda x, t: df(*x)
+   >>> eval_derivs = lambda x, t: f(\*x).squeeze()
+   >>> eval_jac = lambda x, t: df(\*x)
    >>> y = odeint(eval_derivs, np.ones(6), np.linspace(0, 100, 500), Dfun=eval_jac, col_deriv=True)
 
 Furthermore, optimization problems that involve evaluating the equations of
@@ -381,6 +382,371 @@ equations of motion using Python and Cython using:
 
    In [8]: %timeit rhs(x, 0.0, r, p)
    1000 loops, best of 3: 611 µs per loop
+
+The ``ODEFunctionGenerator`` classes support evaluating the equations of motion
+using three different cases. These allow for more or less efficient execution
+speeds. To see the differences in the three the timings and profiling are shown
+below.
+
+.. code:: python
+
+   import sympy as sm
+   from numpy.random import random
+   from pydy.models import n_link_pendulum_on_cart
+   from pydy.codegen.ode_function_generators import CythonODEFunctionGenerator
+
+   sys = n_link_pendulum_on_cart(5)
+
+   # Case one: M, F form of dynamical equations and pass in the explicit
+   # kinematical equations
+   M = sys.eom_method.mass_matrix
+   F = sys.eom_method.forcing
+
+   g = CythonODEFunctionGenerator(F, sys.coordinates, sys.speeds,
+                                 sys.constants_symbols,  mass_matrix=M,
+                                 coordinate_derivatives=sm.Matrix(sys.speeds),
+                                 specifieds=sys.specifieds_symbols,
+                                 constants_arg_type='array',
+                                 specifieds_arg_type='array')
+   f = g.generate()
+
+   # Case two: solve the full first order state equations
+   M_star = sys.eom_method.mass_matrix_full
+   F_star = sys.eom_method.forcing_full
+
+   g_star = CythonODEFunctionGenerator(F_star, sys.coordinates, sys.speeds,
+                                       sys.constants_symbols, mass_matrix=M_star,
+                                       specifieds=sys.specifieds_symbols,
+                                       constants_arg_type='array',
+                                       specifieds_arg_type='array')
+   f_star = g_star.generate()
+
+   # Case three: Solve for x' symbolically and then pass in.
+   rhs = sys.eom_method.rhs()
+
+   g_star_star = CythonODEFunctionGenerator(rhs, sys.coordinates, sys.speeds,
+                                          sys.constants_symbols,
+                                          specifieds=sys.specifieds_symbols,
+                                          constants_arg_type='array',
+                                          specifieds_arg_type='array')
+   f_star_star = g_star_star.generate()
+
+   x = random(len(sys.states))
+   t = 0.0
+   r = random(1)
+   p = random(len(sys.constants_symbols))
+
+.. code::
+
+   In [2]: %timeit f(x, t, r, p)
+   The slowest run took 16.94 times longer than the fastest. This could mean that an intermediate result is being cached.
+   10000 loops, best of 3: 28 µs per loop
+
+   In [3]: %timeit f_star(x, t, r, p)
+   10000 loops, best of 3: 28.7 µs per loop
+
+   In [4]: %timeit f_star_star(x, t, r, p)
+   The slowest run took 5.20 times longer than the fastest. This could mean that an intermediate result is being cached.
+   100000 loops, best of 3: 4.26 µs per loop
+
+Here it is interesting that the symbolic rhs evaluates signficantly faster than
+the ones that solve for x'. I'm not sure why. Also for this small degree of
+freedom problem there is not really much difference in case 1 and 2. This is
+likely due to the linear solve dominating the calculation.
+
+The profiles show this:
+
+.. code:: ipython
+
+   In [5]: %prun for n in range(10000): f(x, t, r, p)
+
+         350003 function calls in 0.415 seconds
+
+   Ordered by: internal time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    10000    0.125    0.000    0.270    0.000 linalg.py:296(solve)
+    10000    0.051    0.000    0.051    0.000 {pydy_codegen_0.eval}
+    10000    0.048    0.000    0.373    0.000 ode_function_generators.py:723(base_rhs)
+    10000    0.028    0.000    0.050    0.000 linalg.py:139(_commonType)
+    10000    0.018    0.000    0.018    0.000 {method 'astype' of 'numpy.ndarray' objects}
+        1    0.017    0.017    0.415    0.415 <string>:1(<module>)
+    20000    0.017    0.000    0.037    0.000 linalg.py:106(_makearray)
+    10000    0.016    0.000    0.398    0.000 ode_function_generators.py:606(rhs)
+    20000    0.013    0.000    0.017    0.000 numeric.py:406(asarray)
+    10000    0.011    0.000    0.017    0.000 linalg.py:209(_assertNdSquareness)
+    30000    0.010    0.000    0.013    0.000 linalg.py:111(isComplexType)
+    10000    0.009    0.000    0.010    0.000 linalg.py:198(_assertRankAtLeast2)
+    10000    0.008    0.000    0.008    0.000 ode_function_generators.py:528(slice_x)
+    20000    0.008    0.000    0.011    0.000 linalg.py:124(_realType)
+    10000    0.007    0.000    0.007    0.000 linalg.py:101(get_linalg_error_extobj)
+    50000    0.006    0.000    0.006    0.000 {built-in method builtins.issubclass}
+    10000    0.005    0.000    0.056    0.000 ode_function_generators.py:789(<lambda>)
+    10000    0.004    0.000    0.004    0.000 {built-in method builtins.max}
+    20000    0.004    0.000    0.004    0.000 {built-in method numpy.core.multiarray.array}
+    20000    0.003    0.000    0.003    0.000 {built-in method builtins.getattr}
+    20000    0.003    0.000    0.003    0.000 {method 'get' of 'dict' objects}
+    10000    0.002    0.000    0.002    0.000 {built-in method builtins.min}
+    10000    0.002    0.000    0.002    0.000 {method '__array_prepare__' of 'numpy.ndarray' objects}
+    10000    0.001    0.000    0.001    0.000 {built-in method builtins.len}
+
+Note that solving the 5 x 5 linear system takes about 5.2 times longer than
+evaluating M and F with ``pydy_codegen_0.eval``. Note that the difference in
+tottime and cumtime for numpy.linalg.solve is time spent in the Fortran
+routine, so the numpy overhead is about half the computation time for this
+problem. It would be nice to call Lapack's solvers directly in the generated C
+code. This could also be sped up using scipy.linalg.solve and setting the flags
+to avoid some of the array creation.
+
+ .. code:: ipython
+
+   In [6] : %prun for n in range(10000): f_star(x, t, r, p)
+
+         350003 function calls in 0.400 seconds
+
+   Ordered by: internal time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    10000    0.148    0.000    0.290    0.000 linalg.py:296(solve)
+    10000    0.047    0.000    0.047    0.000 {pydy_codegen_1.eval}
+    10000    0.028    0.000    0.049    0.000 linalg.py:139(_commonType)
+        1    0.018    0.018    0.400    0.400 <string>:1(<module>)
+    10000    0.017    0.000    0.017    0.000 {method 'astype' of 'numpy.ndarray' objects}
+    20000    0.017    0.000    0.037    0.000 linalg.py:106(_makearray)
+    10000    0.017    0.000    0.382    0.000 ode_function_generators.py:606(rhs)
+    10000    0.013    0.000    0.354    0.000 ode_function_generators.py:712(base_rhs)
+    20000    0.012    0.000    0.016    0.000 numeric.py:406(asarray)
+    10000    0.012    0.000    0.012    0.000 ode_function_generators.py:528(slice_x)
+    10000    0.011    0.000    0.017    0.000 linalg.py:209(_assertNdSquareness)
+    30000    0.009    0.000    0.013    0.000 linalg.py:111(isComplexType)
+    10000    0.008    0.000    0.009    0.000 linalg.py:198(_assertRankAtLeast2)
+    20000    0.008    0.000    0.010    0.000 linalg.py:124(_realType)
+    10000    0.007    0.000    0.007    0.000 linalg.py:101(get_linalg_error_extobj)
+    50000    0.006    0.000    0.006    0.000 {built-in method builtins.issubclass}
+    10000    0.004    0.000    0.051    0.000 ode_function_generators.py:789(<lambda>)
+    20000    0.004    0.000    0.004    0.000 {built-in method builtins.getattr}
+    10000    0.004    0.000    0.004    0.000 {built-in method builtins.max}
+    20000    0.004    0.000    0.004    0.000 {built-in method numpy.core.multiarray.array}
+    20000    0.003    0.000    0.003    0.000 {method 'get' of 'dict' objects}
+    10000    0.002    0.000    0.002    0.000 {built-in method builtins.min}
+    10000    0.002    0.000    0.002    0.000 {method '__array_prepare__' of 'numpy.ndarray' objects}
+    10000    0.001    0.000    0.001    0.000 {built-in method builtins.len}
+
+For solving the 10 x 10 numerically, we see that the overall speed is similar
+to the previous example.
+
+.. code:: ipython
+
+   In [7] : %prun for n in range(10000): f_star_star(x, t, r, p)
+
+         40003 function calls in 0.055 seconds
+
+   Ordered by: internal time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    10000    0.025    0.000    0.025    0.000 {pydy_codegen_2.eval}
+        1    0.010    0.010    0.055    0.055 <string>:1(<module>)
+    10000    0.008    0.000    0.045    0.000 ode_function_generators.py:606(rhs)
+    10000    0.008    0.000    0.008    0.000 ode_function_generators.py:528(slice_x)
+    10000    0.003    0.000    0.029    0.000 ode_function_generators.py:789(<lambda>)
+        1    0.000    0.000    0.055    0.055 {built-in method builtins.exec}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+
+Finally, we see that the evaluation of the symbolically solved right hand side
+is close to 7 times faster than the other methods and that the evaluation of
+the right hand side is twice as fast as evaluating M and F. That is odd because
+M and F are simpler expressions than M^-1 * F. I would have thought tht
+``pydy_codegen_X.eval`` would be faster for the previous example because the
+expressions are simpler there.
+
+Now for a larger degree of freedom system, say 20 links you can exposed speed
+differences in the first two cases.
+
+.. code:: ipython
+
+   In [2]: %timeit f(x, t, r, p)
+   The slowest run took 603.20 times longer than the fastest. This could mean that an intermediate result is being cached.
+   10000 loops, best of 3: 48.3 µs per loop
+
+   In [3]: %timeit f_star(x, t, r, p)
+   The slowest run took 104.80 times longer than the fastest. This could mean that an intermediate result is being cached.
+   10000 loops, best of 3: 62.1 µs per loop
+
+.. code:: ipython
+
+   In [4]: %prun for i in range(10000): f(x, t, r, p)
+
+         350003 function calls in 0.657 seconds
+
+   Ordered by: internal time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    10000    0.204    0.000    0.360    0.000 linalg.py:296(solve)
+    10000    0.187    0.000    0.187    0.000 {pydy_codegen_0.eval}
+    10000    0.059    0.000    0.613    0.000 ode_function_generators.py:723(base_rhs)
+    10000    0.030    0.000    0.054    0.000 linalg.py:139(_commonType)
+    10000    0.021    0.000    0.021    0.000 {method 'astype' of 'numpy.ndarray' objects}
+        1    0.018    0.018    0.657    0.657 <string>:1(<module>)
+    10000    0.018    0.000    0.639    0.000 ode_function_generators.py:606(rhs)
+    20000    0.017    0.000    0.039    0.000 linalg.py:106(_makearray)
+    20000    0.014    0.000    0.018    0.000 numeric.py:406(asarray)
+    10000    0.012    0.000    0.018    0.000 linalg.py:209(_assertNdSquareness)
+    30000    0.010    0.000    0.014    0.000 linalg.py:111(isComplexType)
+    10000    0.009    0.000    0.010    0.000 linalg.py:198(_assertRankAtLeast2)
+    10000    0.008    0.000    0.008    0.000 linalg.py:101(get_linalg_error_extobj)
+    10000    0.008    0.000    0.008    0.000 ode_function_generators.py:528(slice_x)
+    20000    0.008    0.000    0.011    0.000 linalg.py:124(_realType)
+    50000    0.007    0.000    0.007    0.000 {built-in method builtins.issubclass}
+    10000    0.006    0.000    0.193    0.000 ode_function_generators.py:789(<lambda>)
+    10000    0.004    0.000    0.004    0.000 {built-in method builtins.max}
+    20000    0.004    0.000    0.004    0.000 {built-in method numpy.core.multiarray.array}
+    20000    0.004    0.000    0.004    0.000 {built-in method builtins.getattr}
+    20000    0.003    0.000    0.003    0.000 {method 'get' of 'dict' objects}
+    10000    0.002    0.000    0.002    0.000 {built-in method builtins.min}
+    10000    0.002    0.000    0.002    0.000 {method '__array_prepare__' of 'numpy.ndarray' objects}
+    10000    0.001    0.000    0.001    0.000 {built-in method builtins.len}
+
+.. code:: ipython
+
+   In [4]: %prun for i in range(10000): f_star(x, t, r, p)
+
+         350003 function calls in 0.746 seconds
+
+   Ordered by: internal time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    10000    0.336    0.000    0.488    0.000 linalg.py:296(solve)
+    10000    0.187    0.000    0.187    0.000 {pydy_codegen_1.eval}
+    10000    0.029    0.000    0.052    0.000 linalg.py:139(_commonType)
+    10000    0.020    0.000    0.020    0.000 {method 'astype' of 'numpy.ndarray' objects}
+        1    0.019    0.019    0.746    0.746 <string>:1(<module>)
+    10000    0.017    0.000    0.727    0.000 ode_function_generators.py:606(rhs)
+    20000    0.017    0.000    0.037    0.000 linalg.py:106(_makearray)
+    10000    0.017    0.000    0.698    0.000 ode_function_generators.py:712(base_rhs)
+    20000    0.013    0.000    0.017    0.000 numeric.py:406(asarray)
+    10000    0.012    0.000    0.012    0.000 ode_function_generators.py:528(slice_x)
+    10000    0.011    0.000    0.017    0.000 linalg.py:209(_assertNdSquareness)
+    30000    0.010    0.000    0.013    0.000 linalg.py:111(isComplexType)
+    10000    0.009    0.000    0.010    0.000 linalg.py:198(_assertRankAtLeast2)
+    10000    0.008    0.000    0.008    0.000 linalg.py:101(get_linalg_error_extobj)
+    20000    0.008    0.000    0.011    0.000 linalg.py:124(_realType)
+    50000    0.006    0.000    0.006    0.000 {built-in method builtins.issubclass}
+    10000    0.006    0.000    0.193    0.000 ode_function_generators.py:789(<lambda>)
+    10000    0.004    0.000    0.004    0.000 {built-in method builtins.max}
+    20000    0.004    0.000    0.004    0.000 {built-in method numpy.core.multiarray.array}
+    20000    0.003    0.000    0.003    0.000 {built-in method builtins.getattr}
+    20000    0.003    0.000    0.003    0.000 {method 'get' of 'dict' objects}
+    10000    0.002    0.000    0.002    0.000 {built-in method builtins.min}
+    10000    0.002    0.000    0.002    0.000 {method '__array_prepare__' of 'numpy.ndarray' objects}
+    10000    0.001    0.000    0.001    0.000 {built-in method builtins.len}
+
+Here we see that ``numpy.linalg.solve`` is taking 1.3X longer to compute for
+the 40 x 40 matrix as compared to the 20 x 20 matrix. But if tottime represents
+the numpy overhead to calling Lapack's functions then the 40x40 matrix takes
+1.6X longer than for the 20x20. If cumtime-tottime is the time in the Lapack
+function then we get 0.122s for the 40x40 and 0.156s for the 20x20, which
+doesn't make much sense as it should take longer to solve Ax=b if A is larger.
+
+The above examples all used the defaults from ``numpy.linalg.solve``. SciPy
+offers some optimizations for solving a linear system, so a custom solver can
+be passed to ``CythonODEFunctionGenerator``:
+
+.. code:: python
+
+   my_solve = lambda a, b: solve(a, b, sym_pos=True, overwrite_a=True,
+                                 overwrite_b=True, check_finite=False)
+
+Giving these results for num links = 20:
+
+.. code:: ipython
+
+   In [2]: %timeit f(x, t, r, p)
+   The slowest run took 100.34 times longer than the fastest. This could mean that an intermediate result is being cached.
+   10000 loops, best of 3: 72.5 µs per loop
+
+   In [3]: %timeit f_star(x, t, r, p)
+   The slowest run took 8.39 times longer than the fastest. This could mean that an intermediate result is being cached.
+   10000 loops, best of 3: 89.7 µs per loop
+
+   In [4]: %prun -s cumtime for i in range(10000): f(x, t, r, p)
+
+         680003 function calls in 0.965 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.965    0.965 {built-in method builtins.exec}
+        1    0.019    0.019    0.965    0.965 <string>:1(<module>)
+    10000    0.018    0.000    0.946    0.000 ode_function_generators.py:606(rhs)
+    10000    0.044    0.000    0.920    0.000 ode_function_generators.py:723(base_rhs)
+    10000    0.015    0.000    0.671    0.000 profile_eom_form.py:7(<lambda>)
+    10000    0.162    0.000    0.656    0.000 basic.py:25(solve)
+    10000    0.008    0.000    0.360    0.000 lapack.py:405(get_lapack_funcs)
+    10000    0.057    0.000    0.352    0.000 blas.py:223(_get_funcs)
+    10000    0.039    0.000    0.271    0.000 blas.py:177(find_best_blas_type)
+    10000    0.020    0.000    0.220    0.000 numerictypes.py:964(find_common_type)
+    10000    0.007    0.000    0.205    0.000 ode_function_generators.py:789(<lambda>)
+    10000    0.198    0.000    0.198    0.000 {pydy_codegen_0.eval}
+    20000    0.144    0.000    0.190    0.000 numerictypes.py:942(_can_coerce_all)
+    20000    0.090    0.000    0.133    0.000 _util.py:141(_asarray_validated)
+   140000    0.035    0.000    0.035    0.000 numerictypes.py:951(<listcomp>)
+    20000    0.014    0.000    0.018    0.000 numeric.py:406(asarray)
+    20000    0.018    0.000    0.018    0.000 {built-in method builtins.getattr}
+    20000    0.008    0.000    0.014    0.000 base.py:887(isspmatrix)
+   170000    0.011    0.000    0.011    0.000 {built-in method builtins.len}
+    50000    0.011    0.000    0.011    0.000 {built-in method builtins.isinstance}
+    20000    0.008    0.000    0.011    0.000 core.py:5960(isMaskedArray)
+    10000    0.009    0.000    0.009    0.000 numerictypes.py:1015(<listcomp>)
+    10000    0.008    0.000    0.008    0.000 ode_function_generators.py:528(slice_x)
+    10000    0.005    0.000    0.005    0.000 blas.py:206(<listcomp>)
+    20000    0.004    0.000    0.004    0.000 {method 'get' of 'dict' objects}
+    20000    0.004    0.000    0.004    0.000 {built-in method numpy.core.multiarray.array}
+    10000    0.003    0.000    0.003    0.000 {method 'index' of 'list' objects}
+    10000    0.002    0.000    0.002    0.000 {method 'append' of 'list' objects}
+    10000    0.002    0.000    0.002    0.000 numerictypes.py:1016(<listcomp>)
+
+   In [5]: %prun -s for i in range(10000): f_star(x, t, r, p)
+
+         680003 function calls in 1.113 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    1.113    1.113 {built-in method builtins.exec}
+        1    0.018    0.018    1.113    1.113 <string>:1(<module>)
+    10000    0.017    0.000    1.094    0.000 ode_function_generators.py:606(rhs)
+    10000    0.015    0.000    1.064    0.000 ode_function_generators.py:712(base_rhs)
+    10000    0.015    0.000    0.845    0.000 profile_eom_form.py:7(<lambda>)
+    10000    0.344    0.000    0.830    0.000 basic.py:25(solve)
+    10000    0.008    0.000    0.354    0.000 lapack.py:405(get_lapack_funcs)
+    10000    0.054    0.000    0.345    0.000 blas.py:223(_get_funcs)
+    10000    0.038    0.000    0.267    0.000 blas.py:177(find_best_blas_type)
+    10000    0.021    0.000    0.219    0.000 numerictypes.py:964(find_common_type)
+    10000    0.006    0.000    0.203    0.000 ode_function_generators.py:789(<lambda>)
+    10000    0.197    0.000    0.197    0.000 {pydy_codegen_1.eval}
+    20000    0.143    0.000    0.188    0.000 numerictypes.py:942(_can_coerce_all)
+    20000    0.090    0.000    0.131    0.000 _util.py:141(_asarray_validated)
+   140000    0.035    0.000    0.035    0.000 numerictypes.py:951(<listcomp>)
+    20000    0.017    0.000    0.017    0.000 {built-in method builtins.getattr}
+    20000    0.013    0.000    0.017    0.000 numeric.py:406(asarray)
+    20000    0.008    0.000    0.014    0.000 base.py:887(isspmatrix)
+    10000    0.013    0.000    0.013    0.000 ode_function_generators.py:528(slice_x)
+   170000    0.011    0.000    0.011    0.000 {built-in method builtins.len}
+    50000    0.010    0.000    0.010    0.000 {built-in method builtins.isinstance}
+    20000    0.008    0.000    0.010    0.000 core.py:5960(isMaskedArray)
+    10000    0.009    0.000    0.009    0.000 numerictypes.py:1015(<listcomp>)
+    10000    0.005    0.000    0.005    0.000 blas.py:206(<listcomp>)
+    20000    0.004    0.000    0.004    0.000 {method 'get' of 'dict' objects}
+    20000    0.004    0.000    0.004    0.000 {built-in method numpy.core.multiarray.array}
+    10000    0.003    0.000    0.003    0.000 {method 'index' of 'list' objects}
+    10000    0.002    0.000    0.002    0.000 {method 'append' of 'list' objects}
+    10000    0.002    0.000    0.002    0.000 numerictypes.py:1016(<listcomp>)
+
+Here the evaluation of ``M``, ``F``, ``M*``, and ``F*`` take about the same
+amount of time but the solve for the 20x20 is about 1.3 time faster than the
+40x40 solve. Also solve is about 3.3 and 4.2 times slower than the numerical
+evaluation of the matrices. But these SciPy flags don't seem to speed up the
+linear solver relative to the NumPy version. This needs more investigation.
 
 Code Generation and Pre-optimizations
 =====================================
