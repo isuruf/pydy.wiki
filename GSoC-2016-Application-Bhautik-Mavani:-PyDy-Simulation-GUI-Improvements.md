@@ -59,49 +59,120 @@ I like to do animation. I develop game using javascript mvc framework cocos2d an
 ## Implementation details
 First, I focus on implement new pythreejs backend in pydy. We can add to affect the pythreejs state totally on the client side, it may be best to use the widget infrastructure and jslink to hook things that will change state on the client side with pythreejs state. example, if we write a widget that sweeps through a range of values, totally on the client side, then we can hook the values to the state of the pythreejs object. 
 
-I add this functionality in GUI ::
+I will add this functionality in GUI :
 
-1) add light button: add multiple light in GUI. User can add more than one light multi angle light , user can change position of light. Currently,user can’t change position light and light is at constant position in universal coordinates.
+1) Add light button: add multiple lights in GUI. The user can add more than one light multi-angle light , the user can change the position of light. Currently, the user can’t change position light and light is at a constant position in universal coordinates. I use point light which is already pydy have. I add this button in the sidebar.
 
-2) add camera button : add multiple camera in UI. currently user can’t add more than one camera. I add this option so that user can set camera or viewpoint to scene. more useful in animation. Currently, pydy have one type of orthographic camera so i directly use this for add multiple camera in GUI.
+2) Add camera button : add multiple cameras in UI. currently, the user can’t add more than one camera. I add this option so that user can set camera or viewpoint to scene. more useful in animation. Currently, pydy have orthographic camera so I directly use this for add multiple cameras in GUI. I add this button in sidebar.
 
-3) Material file upload button : Currently, Pydy have some of predefined material.
- I add one button for file upload option so user can  change material of object to upload JPEG file.
+3) Material file upload button : Currently, Pydy has some of the predefined material.
+ I add one button for file upload option so user can  change material of object to upload .JPEG file. I add this button in sidebar.
 
-4) Remove All button : Remove all objects on frame using “_removeAll” function.
+4) Deformable objects : I would add linear and torsional springs deformation for object.so that user can deform object and can make objects very easily that are hard to make.for this ill implement some methods and null objects.user can use this objects like simple objects.
+i.e. twist(object, strength),here twist will give twist deformation in object that is passed as parameter and also how many users want deformation .
 
-5 ) Save Scene button and load scene button: save scene and load scene from json file using “getbasepath”, “getfileextention”, “getQuerystring”, “loadScene”, “loadSimulation” function
+5) Add basic shapes : Add more shapes .i.e, Diamond, triangle, spiral, square, spring shapes.etc.For this, I will add related functions.
 
-6) Rotate object : Implement function “Rotate object” so user can rotate individual object. “scale object” can scale individual object. this functionality change object's coordinate orientation in world coordinate w.r.t. origin and X,Y Z-axis. I add this option in sidebar with every object.
-(TODO)
+6) Add backgrounds button : User can add background.this will make rendering more interesting and real like. For the background I'll implement a button through which user can upload image file to set as background.background will render each time.
+7) Export the visualization :  I add ability to export the visualization so that we can include it in a web page  so we can use this in future example gallery on pydy.org.user can save animation too. For that, I'll need to implement a function. Which will generate output file of format of .gif.
+ I.e. save_viz(scene) this will give .gif or other video format and this takes whole scene as its argument
 
-##Timeline:
-I have no other plans for this summer and I am quite sure that I'll be able to give 45-55 hours a week for the project. I am familiar with pydy codebase and development workflow. My classes starts in August but that won't be an issue as it will be beginning of the semester and academics load will be less and I'll be working with same pace. I'll be writing tests and documentation along with implementation.
+8) Add function to GUI : Currently, pydy have option for change initial conditions and constants but it does not have to ability to include variable function so I will add ability to include functions as inputs to the specified coordinates in the GUI, for example, set a force to be 5 * sin(0.9 * t).
+ I.e. implement a function which will change argument given to object . change_arg(function, object) which will give args applied to an object according to a function.
 
-22 Apr - 22 May: Community Bonding Period. Discuss more about the project with mentors, know the community.
+9) Show display rate : I’ll implement a function which will show fps and display rate of ongoing animation.display rate/fps can be shown in one of the corner or in another box as well. 
+I.e. fps() which will display a frame being rendered in animation
+
+10) Improve visualize : I add ability to visualize vectors with arrows and show the labels of bodies.
+
+11) Remove All button : Remove all objects on frame using “_removeAll” function.this will clear entire scene with only one click.
+
+12) Save/load simulations: save scene and load scene from json file using “getbasepath”, “getfileextension”, “getQuerystring”, “loadScene”, “loadSimulation” function. 
+I.e. load_simulation(.json file), save_simulation(scene) both functions are used accordingly to load and save scene from /to json file
+
+13) Display graphs : This graph shows the generalized coordinates, speeds, and other outputs as a function of time in the GUI.
+
+14) Rotate object : Implement function “Rotate object” so user can rotate individual object. “scale object” can scale individual object. this functionality change object's coordinate orientation in world coordinates w.r.t. origin and X,Y Z-axis. I add this option in sidebar with every object and I display rotational arrows for the coordinates.
+I.e rotate(object) which will rotate the object which is passed through its argument
+
+15)Import objects from CAD files: Currently user can’t import .iges file or another CAD file into scene, but via this user can import and load simulation from .iges file or any CAD file.For this, I will implement a function or method.
+I.e. load_CAD(CAD file) this function will take CAD file as its argument and load the scene from it .
+
+
+
+
+## Timeline:
+I have no other plans for this summer and I am quite sure that I'll be able to give 45-55 hours a week for the project. I am familiar with pydy, sympy codebase and development workflow. My collage vacation starts date is 5th may so I will start to work on the project from 10th may. My classes at my University start in August but that won't be an issue. I'll be working with same pace. I'll be writing tests and documentation along with implementation.
+
+22 Apr - 22 May: Community Bonding Period. Discuss more about the project with mentors, know the community, solve some bugs and learn more about pythreejs.
 
 23 May - 29 May : 
+Goal : Implement pythreejs backend
+I will start to implement pythreejs backend. I will add some functionality in trajectory_link file. 
 
 30 May - 5 June : 
+	Goal : Replace display_ipython to display_pythreejs
+	I will replace display_ipython. Makes all necessary changes in scene.py file.
 
 6 June - 12 June :
+Goal : Change code of pydy
+I will change the example code which is dependent on pythreejs.
 
 13 June - 19 June :
+	Goal : Complete implementation of pythreejs backend
+Making the necessary changes to ensure everything continues to work in pydy.
 
 20 June - 26 June :  Mid term evaluation
+Goal : Add test suits
+Currently, Pydy have no test suit for widgets so I will Implement test suit for	widgets.
 
 27 June - 3 July :
+	Goal : Implement [1], [2], [3], [6]
 
 4 July - 10 July :
+	Goal : Implement [4], [5]
 
 11 July - 17 July : 
+	Goal : Implement [7], [8]
 
-18 July - 24 July :  
+18 July - 24 July : 
+	Goal : Implement [9], [10], [11], [12]
 
-25 July - 31 July : 
+25 July - 31 July :
+	Goal : Implement [13],[14],[15]
 
-1 August - 7 August : Making the necessary changes to ensure everything continues to work in pydy. Implementing a more complete test suite for pydy GUI.
+1 August - 7 August : 
+	Goal : Add documentation, Add test suits,
+Implementing a more complete test suite for new implementation. Finish writing documentations for new implementation. I will try to make a responsive and mobile supported UI.
 
-8 August - 14 August : Write documentation.
+8 August - 14 August : 
+	Goal : Bug fix
+I will fix the bugs and improve GUI.
 
-15 August - 23 August: Final week. clean code. add comments in code.
+15 August - 23 August : Final week. Document the code properly after duly cleaning the code.
+
+### My projects
+Cyberoam: Tools : Python2.7, BeautifulSoup
+once you login it's proceed auto-login each time intervals and show how many data you used if any error happen then it will notify you. if you shutdown your computer then the application will log you out automatically.
+
+
+Sublime-text-plugin : Tools : Python3.5
+you can run your code or submit your code using Sublime Text 3 on online programming contest site.
+
+
+dawebsite : Tools : React, Material-UI, Javascript(es6)
+That's my college website project for teacher. Teacher can update marks, discussion forum, see student submission, gitter type chat with student.etc.
+
+
+Library: Tools : Django
+This is a Django app which is basically a E-library or a online bookstore.In this app you can view books of different sections and you can add books also if you are a registered user 
+
+### Post GSoC
+I will continue my contribution to PyDy even after GSoC. My desire is to become one of the mentors in the next GSoC. Though I may not do a great job, I can actively participate in testing part of the Software, that is I try my max to solve the bugs which can be solved with my level of knowledge.
+
+
+### References
+* https://github.com/jovyan/pythreejs/blob/master/examples/Examples.ipynb
+* https://github.com/pydy/pydy/pull/297/files
+* http://doc.sagemath.org/html/en/tutorial/index.html
+* https://github.com/jovyan/pythreejs
