@@ -1,10 +1,10 @@
 PyDy, short for Python Dynamics, is a tool kit written in the Python programming language to enable the study of multibody dynamics. The goal is to have a modular framework and eventually a physics abstraction layer which utilizes a variety of backends that can provide the user with their desired workflow, including:
 
-Model specification
-Equations of motion generation
-Simulation
-Visualization
-Publication
+- Model specification
+- Equations of motion generation
+- Simulation
+- Visualization
+- Publication
 
 Purpose of this project is to speed up the steps of equations of motion generation and simulation. Equations of motion generation is done at model building time (compile time) and simulation part is done in real time. (run time)
 
